@@ -124,6 +124,11 @@ Stage 4.4 check list (all done, see above):
 
 Next stages after 4.4: 4.5 evaluation + graph ML (pace Gemini calls: 5/min), 4.6 unit tests + README + agent README + demo script.
 
+### PAUSED here by the user (2026-12-09, end of session), after stage 4.4
+- Stage 4.4 is done and committed (`1881f7d`); the user has not verified it in their own browser yet.
+- **Open decision before stage 4.5:** how to run the evaluation given Gemini's free tier (20 requests/day/model, 5/min). Proposed to the user: main eval on the **local** model (paper method, no quota), plus a small Gemini comparison on the 5 slide questions (Q1, Q2, Q3, Q4, Q8 → ~15 calls) as a quality reference; alternative: wait for the quota and run everything on Gemini. Ask again when resuming.
+- On resume: no servers or browsers are left running; ports 8000 and 5500 are free.
+
 ## User decisions (2026-12-09)
 
 1. **Model:** use `Qwen/Qwen2.5-1.5B-Instruct` on this laptop (set in local `.env` as `AGENT_MODEL`; the code default stays the brief's `Qwen/Qwen2.5-3B-Instruct`). In fp16 it needs ~3.1 GB, which fits the 6 GB GPU without 4-bit.
