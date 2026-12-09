@@ -52,6 +52,11 @@ class CAGEngine:
         self.knowledge = self.kb.cag_knowledge()
         self.system = CAG_SYSTEM.format(knowledge=self.knowledge)
         self.prefix_text = self.llm.chat_text([{"role": "system", "content": self.system}], add_generation_prompt=False)
+        if self.knowledge not in self.prefix_text:
+            raise RuntimeError(
+                f"The chat template of {self.llm.model_name} does not render a system message on its own, "
+                "so the knowledge cannot be cached as a prefix"
+            )
         self.prefix_ids = self.llm.encode(self.prefix_text)
         self.knowledge_len = int(self.prefix_ids.shape[1])
         self.cache_path = self.cache_dir / f"kv_{_safe(self.llm.model_name)}_{self._hash()}.pt"

@@ -57,9 +57,11 @@ class LLM:
             kwargs["quantization_config"] = BitsAndBytesConfig(
                 load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=self.dtype
             )
+        if self.device == "cuda":
+            # stream the weights straight to the GPU instead of holding a full copy in CPU RAM first
             kwargs["device_map"] = "cuda"
         self.model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
-        if not self.load_4bit:
+        if self.device != "cuda":
             self.model.to(self.device)
         self.model.eval()
         self.load_seconds = time.perf_counter() - t0

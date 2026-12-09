@@ -52,10 +52,19 @@ Working notes for Claude Code on this project. The full brief is [claude_code_pr
 - Replaced `longshan_ontology_kg/`, `data/longshan_ontology_kg.zip` and `claude_code_prompt.md` with the versions from `new_update/`, then removed `new_update/` (its `scenes.json` is identical to `tour/scenes.json`). Re-ran `python -m agent.kg`: 1423 triples, 9/9 queries OK.
 - Brief changes to apply in later stages: 18 scenes from `KG_DIR/tour/scenes.json` (no `web/scenes.example.json` any more), `GET /scenes` endpoint, scene tests (all 18 resolve; `guansheng-yuelao-hall` → two halls), Yue Lao answer names the Tiger Gate / Drum Tower side and scene `guansheng-yuelao-hall`, and graph ML drops `TourScene`/`SourceDocument`.
 
-### Next: Stage 4.2, engines one by one (CAG, RAG, GraphRAG + CLI)
+### Stage 4.2: engines (code written, model runs blocked by low memory)
+- User committed the first half of this work as `0deaf61 "Update 1.1 Fix scenes"` (config, kg, knowledge, llm, text, types, engines/base, engines/cag) after a session crash.
+- Modules: `agent/text.py` (pipeline `norm`/`words`, tags, BM25 tokens), `agent/types.py` (`AgentResult`, `Turn`, `EngineUnavailable`), `agent/kg.py` (`KnowledgeGraph`: res:-only triples, entity linking, scenes, claims, sentences, 2-hop neighbourhood without hubs, paths, recommendations), `agent/knowledge.py` (chunks with tag inheritance, BM25 / optional dense retrieval, similarity, CAG text), `agent/llm.py` (device/dtype pick, optional 4-bit, chat templates, greedy generate, lazy `get_llm()` that keeps load errors), `agent/engines/{base,cag,rag,graphrag}.py`, `agent/cli.py` (`--context-only` shows retrieval without the LLM), `agent/tests/test_cag_cache.py` (slow).
+- Entity linking decisions: exact pass before fuzzy pass (fuzzy n-grams swallowed qualifiers: "Lugang Longshan Temple" linked to this temple); short forms of figure names without titles ("Guanyin", "Huatuo"); KG ids as exact-only aliases ("guan_yu" → "Guan Yu"); "the/this temple" → `lungshan_temple`; another place before/after "Longshan Temple" → `other_temple` (not linked); Jinan/Fujian qualifiers → `lungshan_jinan`. Blessing domains are linked only through `DOMAIN_KEYWORDS` (so "weather" in an off-topic question doesn't link `dom_weather`).
+- CAG edge sentences carry tags (shared `dcterms:source` of both ends), so CAG can cite KG facts.
+- GraphRAG context order: seed paths + recommendation chains → seed literals → level-1 facts → neighbours' literals → level-1 structure (partOf/locatedIn) → level 2; cap 60.
+- Gotcha: the tiny test model's Llama-2 chat template folds the system message into the first user turn, so a system-only prefix renders empty; the test sets its own template, and `CAGEngine` raises if the knowledge isn't in the rendered prefix.
+- Gotcha: transformers 5.27 warns `past_key_values` is deprecated in `forward` (renamed `cache`, removal in 5.40); still works.
+- **Blocker (2026-12-09 ~22:30):** after the crash the machine had only ~2.5 GB of commit memory free (21 of 23.7 GB committed; visible apps ~7 GB). The weight download (hf_xet) and even pytest died with out-of-memory errors. Asked the user to restart / close apps. Model loading now streams weights straight to CUDA (`device_map="cuda"`) to lower the RAM peak.
 
-## Open questions for the user
+## User decisions (2026-12-09)
 
-1. With 6 GB VRAM, Qwen2.5-3B in fp16 (~6.2 GB of weights) does not fit with its KV cache. Plan: default to 4-bit on this laptop (`AGENT_LOAD_4BIT=true` in `.env`).
-2. `LIVETOUR_URL`: not provided yet.
-3. Llama-3.2-3B: does the user have `HF_TOKEN` with access approved?
+1. **Model:** use `Qwen/Qwen2.5-1.5B-Instruct` on this laptop (set in local `.env` as `AGENT_MODEL`; the code default stays the brief's `Qwen/Qwen2.5-3B-Instruct`). In fp16 it needs ~3.1 GB, which fits the 6 GB GPU without 4-bit.
+2. **LiveTour:** `LIVETOUR_URL=https://livetour.istaging.com/cfd55da3-fcc0-412a-9f1c-93eebf409abd` (in `.env`; also fine to mention in docs since it is the public tour link).
+3. **HF token:** the user's read-only token is in `.env` only (git-ignored, verified with `git check-ignore`). Access checked: `meta-llama/Llama-3.2-3B-Instruct` OK. Llama 3B in fp16 won't fit 6 GB VRAM, so test it with `AGENT_LOAD_4BIT=true`.
+- Hugging Face Hub downloads work here without extra TLS setup (huggingface-hub uses truststore itself).
