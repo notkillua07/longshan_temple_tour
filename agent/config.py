@@ -86,3 +86,59 @@ def load_settings() -> Settings:
 
 
 settings = load_settings()
+
+CACHE_DIR = PROJECT_ROOT / "cache"
+
+# Generation and retrieval knobs (not secrets, so plain constants)
+MAX_NEW_TOKENS = 320
+RAG_TOP_K = 4
+GRAPH_MAX_TRIPLES = 60
+FUZZY_THRESHOLD = 82  # same as the KG pipeline's entity resolution
+
+# Everyday words -> KG blessing domains (brief 1.4). The KG has no "exam" concept, so this map
+# bridges visitor language to lst:BlessingDomain nodes. Keys are matched against question words
+# (a trailing plural "s" is ignored).
+DOMAIN_KEYWORDS: dict[str, list[str]] = {
+    # learning
+    "exam": ["dom_learning"],
+    "test": ["dom_learning"],
+    "study": ["dom_learning"],
+    "studie": ["dom_learning"],
+    "studying": ["dom_learning"],
+    "school": ["dom_learning"],
+    "student": ["dom_learning"],
+    "learning": ["dom_learning"],
+    "university": ["dom_learning"],
+    "college": ["dom_learning"],
+    # marriage
+    "wedding": ["dom_marriage"],
+    "partner": ["dom_marriage"],
+    "love": ["dom_marriage"],
+    "marriage": ["dom_marriage"],
+    "marry": ["dom_marriage"],
+    "boyfriend": ["dom_marriage"],
+    "girlfriend": ["dom_marriage"],
+    "soulmate": ["dom_marriage"],
+    # childbirth
+    "pregnant": ["dom_childbirth"],
+    "pregnancy": ["dom_childbirth"],
+    "baby": ["dom_childbirth"],
+    "babie": ["dom_childbirth"],
+    "childbirth": ["dom_childbirth"],
+    # medicine and health
+    "sick": ["dom_medicine", "dom_health"],
+    "illness": ["dom_medicine", "dom_health"],
+    "doctor": ["dom_medicine", "dom_health"],
+    "medicine": ["dom_medicine", "dom_health"],
+    "health": ["dom_medicine", "dom_health"],
+    "healthy": ["dom_medicine", "dom_health"],
+    # career and promotion
+    "job": ["dom_career_and_promotion"],
+    "promotion": ["dom_career_and_promotion"],
+    "career": ["dom_career_and_promotion"],
+    # business
+    "business": ["dom_business"],
+}
+
+# Phrases that make a question a recommendation request even without a domain word.
+RECOMMEND_PHRASES = ("where should i pray", "where to pray", "where can i pray", "which hall should", "who should i pray")
