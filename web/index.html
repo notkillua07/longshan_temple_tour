@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bangka Lungshan Temple – Virtual Tour Guide</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 12 16 4l13 8z' fill='%23a3261b'/%3E%3Crect x='7' y='13' width='18' height='3' fill='%23b7862a'/%3E%3Crect x='9' y='16' width='3' height='12' fill='%23a3261b'/%3E%3Crect x='20' y='16' width='3' height='12' fill='%23a3261b'/%3E%3Crect x='5' y='27' width='22' height='2' fill='%23231c17'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="tour" aria-label="Virtual tour">
+      <iframe id="tour-frame" title="Bangka Lungshan Temple virtual tour"
+              allow="autoplay; gyroscope; accelerometer" allowfullscreen></iframe>
+      <div id="tour-empty" class="tour-empty" hidden>
+        <p>The virtual tour is not configured.</p>
+        <p class="muted">Set <code>LIVETOUR_URL</code> in the backend's <code>.env</code>.</p>
+      </div>
+    </section>
+
+    <aside id="guide" class="guide" aria-label="Temple guide">
+      <header class="guide-head">
+        <div>
+          <h1>Temple Guide</h1>
+          <p class="muted">Bangka Lungshan Temple, Taipei</p>
+        </div>
+        <button id="close-guide" class="icon-btn mobile-only" aria-label="Close the guide">×</button>
+      </header>
+
+      <div class="controls">
+        <label class="field">
+          <span>You are at</span>
+          <select id="scene-select">
+            <option value="">(no scene)</option>
+          </select>
+        </label>
+        <div class="row">
+          <label class="field compact">
+            <span>Answer model</span>
+            <select id="llm-select">
+              <option value="">Server default</option>
+              <option value="gemini">Gemini</option>
+              <option value="local">Local (Qwen)</option>
+            </select>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="compare-toggle">
+            <span>Compare CAG · RAG · GraphRAG</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="msg bot intro">
+          Ask me about the temple: its history, the deities and where to find them, or where to pray.
+        </div>
+      </div>
+
+      <div id="suggestions" class="suggestions" aria-label="Example questions"></div>
+
+      <form id="ask-form" class="ask">
+        <input id="question" type="text" autocomplete="off" maxlength="1000"
+               placeholder="Ask the guide…" aria-label="Your question" required>
+        <button type="submit" id="send">Ask</button>
+      </form>
+    </aside>
+  </main>
+
+  <button id="open-guide" class="fab mobile-only" aria-label="Open the temple guide">Ask the guide</button>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -92,6 +92,27 @@ Working notes for Claude Code on this project. The full brief is [claude_code_pr
 - `finalize()`: "I don't know" answers cite no sources.
 - Final stage 4.3 curl run (Gemini 3.6 default): 1.1 cag ✓, 1.2 cag ✓ + location line, 1.3 graphrag (hops ✓, answer ✓ mostly), 1.4 graphrag ✓, 1.5 cag ✓ (Mazu first + Taiyin, Zhusheng, Chitou), 1.6 claims ✓, 1.8 clarify → graphrag Shunfenger ✓, 1.9 refusal ✓ ×2 (weather, Lugang), 1.10 cag "I do not know" with no sources ✓. `/health` ok.
 - `docs/cag_progress.md`: write-up of the CAG method, its mapping to the code, measurements and findings, for the presentation (section 6 to be filled after the evaluation).
+- User verified stage 4.3 with `/health` and two `/ask` requests (2026-12-09). Their PowerShell is 7.3+: `curl.exe -d '{\"...\"}'` breaks there; use `Invoke-RestMethod -Method Post -Uri http://localhost:8000/ask -ContentType "application/json" -Body '{"question":"..."}' | ConvertTo-Json` (works in every PowerShell) in README and the demo script.
+- Start-up notice for Gemini caching reduced to one line ("Gemini CAG ready: ..., automatic (implicit) context caching; ...").
+
+### Stage 4.4: web page (PAUSED by the user on 2026-12-09, to be continued)
+Done so far:
+- `web/index.html`, `web/styles.css`, `web/app.js`, `web/config.js` (`apiBase`, default `http://localhost:8000`). Plain HTML/JS, no build; serve with `uv run python -m http.server 5500 --directory web`.
+- Left: LiveTour iframe from `GET /config` + `ui=true&hideLTName=true&hideComment=true`, `allow="autoplay; gyroscope; accelerometer"`, `allowfullscreen`. Right: chat panel (mobile ≤ 900 px: full-screen overlay opened by a floating "Ask the guide" button). Scene picker filled from `GET /scenes` (all 18 team names verified in the browser); `?scene=<id>` preselects the scene and opens the guide; picking a scene updates the URL. Answer cards: text (Sources line stripped, shown as chips), engine badge, Gemini/local chip, latency, hops list (GraphRAG), related scenes as "Go to:" buttons that switch the picker. Compare toggle: same question in cag/rag/graphrag side by side (no session). "Answer model" select: server default / Gemini / local. Session id in `sessionStorage`. Suggestion chips. Inline SVG favicon.
+- `?tour=off` skips the iframe (tests, screenshots, slow machines).
+- CORS default now allows `http://localhost:5500,http://127.0.0.1:5500` (config, `.env`, `.env.example`).
+- Checked with Playwright: page loads with no errors from our code (only iStaging's own CSP notices inside the iframe); the real LiveTour loads in the iframe; CORS preflight OK; the picker shows all 18 scenes.
+- Gotcha: Playwright screenshots time out (5 s) while the WebGL panorama renders, even element screenshots; use `?tour=off` for screenshots.
+- Gotcha: the user's own API server was already on port 8000, so mine failed to bind (exit 3); the page used theirs.
+
+Still to do (stage 4.4 check):
+1. With `?tour=off`: pick a scene, ask a question (GraphRAG one, to show hops), screenshot the answer with sources and hops → `docs/screenshots/`.
+2. Turn on Compare, ask, screenshot the three answers side by side (Gemini free tier: 3 calls at once fits the 5/min limit).
+3. Open `?scene=tianshang-shengmu-hall-1&tour=off`, check the picker is preselected and "Who is this goddess?" answers with Mazu first.
+4. Mobile width check (≤ 900 px) of the floating button and overlay.
+5. Commit, then tell the user what to do and what they should see.
+
+Next stages after 4.4: 4.5 evaluation + graph ML (pace Gemini calls: 5/min), 4.6 unit tests + README + agent README + demo script.
 
 ## User decisions (2026-12-09)
 

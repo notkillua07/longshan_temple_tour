@@ -90,7 +90,7 @@ def load_settings() -> Settings:
         embed_model=os.getenv("EMBED_MODEL") or None,
         hf_token=os.getenv("HF_TOKEN") or None,
         livetour_url=os.getenv("LIVETOUR_URL") or "",
-        web_origin=os.getenv("WEB_ORIGIN") or "http://localhost:5500",
+        web_origin=os.getenv("WEB_ORIGIN") or "http://localhost:5500,http://127.0.0.1:5500",
         offtopic_threshold=float(os.getenv("OFFTOPIC_THRESHOLD") or 0.6),
         offtopic_embed_threshold=float(os.getenv("OFFTOPIC_EMBED_THRESHOLD") or 0.35),
         api_url=os.getenv("API_URL") or "http://localhost:8000",
