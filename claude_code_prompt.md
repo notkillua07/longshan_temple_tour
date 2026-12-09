@@ -6,16 +6,17 @@ The project already contains the following. Use them as they are and do not rewr
 
 - **Ontology and knowledge graph**: the folder `longshan_ontology_kg/` (unzipped from `longshan_ontology_kg.zip`). Code must read it through the environment variable `KG_DIR` (default `longshan_ontology_kg`); every path below is relative to `KG_DIR`.
   - `ontology/longshan_ontology.ttl`: OWL 2 ontology, prefix `lst:` = `http://example.org/longshan/ontology#`.
-  - `kg/longshan_kg.ttl`: asserted triples only (669).
+  - `kg/longshan_kg.ttl`: asserted triples only (811).
   - `kg/longshan_full.ttl`: ontology + asserted + inferred triples in one file (prefix `res:` = `http://example.org/longshan/resource/`). Load this one for GraphRAG.
   - `kg/neo4j_nodes.csv`, `kg/neo4j_edges.csv`, `kg/longshan_kg.graphml`: the same graph in other formats. Each edge has `kind` = `asserted` or `inferred`.
   - `data/longshan_knowledge.md`: the knowledge base (about 20,700 characters, roughly 5k tokens). Facts carry source tags such as `[B]` (temple brochure) or `[W1]` (Wikipedia), either at the end of the line or once for a whole section (the deity section says "[B] unless tagged otherwise"). The tag meanings are listed under `## Sources` at the end of the file.
   - `data/eval_questions.csv`: 9 test questions with gold answers and KG paths (2 single-hop, 6 multi-hop, 1 source conflict). `kg_path` uses KG ids and relation names, e.g. `shier_pozhe -attendantOf-> zhusheng`; it is `n/a` for Q8.
   - `reports/multihop_queries.json`: SPARQL queries with their expected result rows. The queries are stored **without** PREFIX lines; prepend `lst:`, `res:` and `rdfs:` prefixes before running them.
   - Useful KG facts for the agent: figures are linked to halls with `lst:enshrinedIn`; names and aliases are `rdfs:label` and `skos:altLabel`; each entity's sources are `dcterms:source` → a node with `lst:sourceTag` ("B", "W1", ...). Conflicting values are `lst:Claim` nodes on `res:lungshan_temple` (via `lst:hasClaim`) with `lst:claimProperty` (`openingHours`, `incense`, `bellDrumTiming`), `lst:claimValue` and `lst:claimSource`. Halls have inferred `lst:recommendedFor` → `lst:BlessingDomain` (e.g. `res:dom_learning`, `res:dom_marriage`, `res:dom_childbirth`, `res:dom_medicine`).
+  - `tour/scenes.json`: the 18 iStaging panoramas: `[{"id", "label", "spaces": ["res:..."], "note", "match"}]`. `label` is the team's name for the panorama, `spaces` lists the KG spaces it shows (one or more), and `match` says how sure the mapping is (e.g. "confirmed by team map", "assumption"). The same scenes are in the KG as `lst:TourScene` nodes with `lst:sceneId` and `lst:depictsSpace`. Left and right in the names follow the team's visitor map: left = Drum Tower / Tiger Gate side, right = Bell Tower / Dragon Gate side, as seen from the street.
   - `scripts/pipeline.py`: rebuilds the KG. It is a script, not an importable module. Do not change it; if the KG must change, stop and ask me first.
 - **CAG reference**: https://github.com/hhhuang/CAG (paper: "Don't Do RAG: When Cache-Augmented Generation is All You Need for Knowledge Tasks", WWW '25). Clone it into `third_party/CAG/` as a read-only reference. Follow the paper's method: preload the whole knowledge into a KV cache once, answer by appending only the question, and truncate the cache back to the knowledge length after each answer. Reuse its BERTScore evaluation idea (`--similarity bertscore`). Do not copy its dataset code, and don't pin its old library versions if newer ones work.
-- **iStaging LiveTour**: the team's tour URL will be provided as `LIVETOUR_URL` (format `https://livetour.istaging.com/<tour-id>`). The tour has 17 panoramas that are not named yet; see section 2.7 for how scenes are handled until then.
+- **iStaging LiveTour**: the team's tour URL will be provided as `LIVETOUR_URL` (format `https://livetour.istaging.com/<tour-id>`). The tour has 18 panoramas, listed in `tour/scenes.json`. Each will get one "Ask the guide" tag (iStaging allows 20 tags per tour).
 
 Your only job: build the agent backend in `agent/`, the tour web page in `web/`, and the evaluation in `eval/`, all wired to the files above.
 
@@ -25,13 +26,13 @@ A visitor asks questions in English through the web page. The agent answers from
 
 1.1. Fact question: "When was the temple founded?" → 1738, when Guanyin's spirit was divided from the Lungshan Temple in Jinan, Fujian, and brought to Taiwan.
 
-1.2. Location question: "Where is Yue Lao?" → Yuelao Hall, plus the scene to go to if a scene shows that hall.
+1.2. Location question: "Where is Yue Lao?" → Yuelao Hall, on the Tiger Gate / Drum Tower side of the rear hall, plus the scene to go to (`guansheng-yuelao-hall`, "Guan sheng dijun - Yue lao hall").
 
 1.3. Multi-hop question: "Who attends the goddess of childbirth, and who else in that hall protects women in childbirth?" → Shier Pozhe attend Zhusheng Niang Niang in the Tianshang Shengmu Hall; Chitou Furen is also there. The response must include the KG path used (the `hops` field, section 2.5).
 
 1.4. Recommendation question: "I have exams next week, where should I pray?" → Wenchang Dijun Hall, through the inferred `lst:recommendedFor res:dom_learning`. The KG has no "exam" concept, so keep a small keyword map from everyday words to blessing domains in config (exam, study, school → learning; wedding, partner, love → marriage; pregnant, baby → childbirth; sick, doctor → medicine and health; job, promotion → career and promotion; business → business). Answer only with what the KG supports.
 
-1.5. Scene-aware question: when the page sends `scene=tianshang-shengmu-hall`, "Who is this goddess?" is resolved to the figures enshrined in that scene's hall. The answer names Tianshang Shengmu (Mazu), the hall's namesake, first and mentions the other goddesses there.
+1.5. Scene-aware question: when the page sends `scene=tianshang-shengmu-hall-1`, "Who is this goddess?" is resolved through the scene's `spaces` to the figures enshrined in that hall. The answer names Tianshang Shengmu (Mazu), the hall's namesake, first and mentions the other goddesses there. The three Tianshang Shengmu Hall scenes all point to the whole hall, so the answer must not claim which statue is in which view. Scenes that only show `res:lungshan_temple` ("Outside the temple") get general answers. For the souvenir shop, the side gates and the restroom, the KG knows only their location (from the team, not the brochure); say so rather than inventing details.
 
 1.6. Conflicting sources: "What are the opening hours?" → give both values with their sources (brochure: 06:00–22:00; Taipei Travel: 06:00–21:30) and suggest confirming. Never pick one silently. Do the same for incense and for bell and drum timing.
 
@@ -71,6 +72,7 @@ A visitor asks questions in English through the web page. The agent answers from
 - Response: `{"answer": str, "engine": str, "hops": [str], "scenes": [str], "sources": [str], "refused": bool, "clarify": bool, "latency_ms": int}`. `engine` is one of `cag`, `rag`, `graphrag`, `claims`, `refusal`, `clarify`.
 - `GET /health` returns model name, device, knowledge token count and KG triple count.
 - `GET /config` returns `{"livetour_url": LIVETOUR_URL}` so the web page doesn't need its own copy of the URL.
+- `GET /scenes` returns the scene list (section 2.7).
 - Enable CORS for the web page origin (`WEB_ORIGIN`, default `http://localhost:5500`).
 - If the model fails to load, the server must still start; `/health` reports the error, and `/ask` returns a clear error message instead of crashing (the claims route still works).
 
@@ -80,7 +82,7 @@ A visitor asks questions in English through the web page. The agent answers from
 
 - Left: the LiveTour in an `<iframe>` whose URL comes from `GET /config`, with the iStaging URL variables `ui=true&hideLTName=true&hideComment=true` and `allow="autoplay; gyroscope; accelerometer"` plus `allowfullscreen`, as in iStaging's own embed code.
 - Right (desktop) or a floating button (mobile): a chat panel that calls `POST /ask`. The API base URL is set in `web/config.js` (default `http://localhost:8000`).
-- Scenes: a picker filled from `web/scenes.json` (`[{"id": "...", "label": "...", "space": "res:..."}]`). Until the team names the 17 panoramas, ship `web/scenes.example.json` with one scene per hall or area that exists in the KG (ids such as `front-hall`, `yuantong-hall`, `tianshang-shengmu-hall`, `wenchang-dijun-hall`, `guan-sheng-di-jun-hall`, `yuelao-hall`, `huatuo-hall`, each with its `res:` id), and load it when `scenes.json` is missing. The backend reads the same file to turn a scene id into a KG space.
+- Scenes: the backend serves `GET /scenes`, which returns `KG_DIR/tour/scenes.json` as it is, so there is one source of truth. The page fills a scene picker from it (label = the team's name) and the backend uses the same file to turn a scene id into KG spaces. Don't copy or edit the list by hand.
 - Read `?scene=<id>` from the page URL, so that an "Ask the guide" tag inside each iStaging panorama can open the page at the right scene.
 - Show the answer, the engine used, the sources, and, for GraphRAG, the hops as a small list. Show related scenes as buttons that switch the picker.
 - A "Compare" toggle sends the same question in `cag`, `rag` and `graphrag` modes and shows the three answers side by side.
@@ -96,11 +98,11 @@ A visitor asks questions in English through the web page. The agent answers from
 - Save the results to `eval/results/<timestamp>.csv` and to `eval/results/comparison.md`, a side-by-side table for the 5 questions picked for the slides (Q1, Q2, Q3, Q4, Q8; Q2 to Q4 are multi-hop), with a one-line explanation per row of why each engine did or didn't get it right.
 - Put 3 off-topic cases (one of them a different Longshan temple) and 1 clarify-then-complete case in `eval/guardrails.json`, run them through `mode=auto`, and check `refused` and `clarify`.
 
-2.9. **Graph ML** (`eval/graph_ml.py`): load `kg/longshan_kg.graphml` and keep only `kind = asserted` edges, so the inferred `hasPart`/`locatedIn` edges don't dominate. Run PageRank on the directed graph and Louvain community detection (`networkx.community.louvain_communities`, seed fixed) on its undirected version. Write `eval/results/graph_ml.md` with the top 10 nodes, the communities, one insight in plain words (for example which halls serve the most blessing domains, using the inferred `recommendedFor` edges), and limitations.
+2.9. **Graph ML** (`eval/graph_ml.py`): load `kg/longshan_kg.graphml` and keep only `kind = asserted` edges, so the inferred `hasPart`/`locatedIn` edges don't dominate. Drop `TourScene` and `SourceDocument` nodes, which describe the tour and the sources rather than the temple. Run PageRank on the directed graph and Louvain community detection (`networkx.community.louvain_communities`, seed fixed) on its undirected version. Write `eval/results/graph_ml.md` with the top 10 nodes, the communities, one insight in plain words (for example which halls serve the most blessing domains, using the inferred `recommendedFor` edges), and limitations.
 
 2.10. **Tests** (`agent/tests/`, `pytest`):
 
-- Unit tests with the LLM mocked, so they run without a GPU: entity linking (aliases such as "Mazu" → Tianshang Shengmu; "Lugang Longshan Temple" must NOT link), every router rule in 2.4 in order, the claim lookup for opening hours, scene resolution, and the API schema.
+- Unit tests with the LLM mocked, so they run without a GPU: entity linking (aliases such as "Mazu" → Tianshang Shengmu; "Lugang Longshan Temple" must NOT link), every router rule in 2.4 in order, the claim lookup for opening hours, scene resolution (all 18 scene ids resolve; `guansheng-yuelao-hall` resolves to both Guan Sheng Di Jun Hall and Yuelao Hall), and the API schema.
 - An integration test marked `@pytest.mark.slow`, skipped by default, for the CAG cache reset: with a tiny model (e.g. `hf-internal-testing/tiny-random-LlamaForCausalLM`), the cache length goes back to the knowledge length after each answer, and with greedy decoding the second of two questions gets the same output as when asked alone.
 
 2.11. Do not modify anything in `longshan_ontology_kg/` or `third_party/CAG/`. If you believe a change is needed, stop and explain why first.
@@ -123,7 +125,7 @@ Work in this order. After each stage, stop and let me verify before moving on. F
 
 4.3. **Router and API.** Start the server and send the questions from section 1 with `curl`, including one off-topic question, the Lugang Longshan Temple question, and a two-turn clarify-then-complete pair. Check: tell me in advance which `engine`, `refused` and `clarify` value each request should return, then show me the actual JSON.
 
-4.4. **Web page.** Serve `web/` and open it. Use Playwright MCP to click through: pick a scene, ask a question, use "Compare". Check: screenshots of an answer showing sources and hops, and of the compare view; the page also works when opened with `?scene=tianshang-shengmu-hall`. (Without a real `LIVETOUR_URL` the iframe may be empty; that is fine for this check.)
+4.4. **Web page.** Serve `web/` and open it. Use Playwright MCP to click through: pick a scene, ask a question, use "Compare". Check: screenshots of an answer showing sources and hops, and of the compare view; the page also works when opened with `?scene=tianshang-shengmu-hall-1`, and the picker shows all 18 scenes with the team's names. (Without a real `LIVETOUR_URL` the iframe may be empty; that is fine for this check.)
 
 4.5. **Evaluation and graph ML.** Run `eval/run_eval.py` and `eval/graph_ml.py`. Check: paste the comparison table and the graph-ML insight, and point out any question where all three engines fail.
 

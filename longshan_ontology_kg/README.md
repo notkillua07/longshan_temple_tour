@@ -6,16 +6,17 @@ Ontology (OWL 2, Turtle) and knowledge graph (RDF) for Bangka Lungshan Temple, T
 
 | Folder | File | What it is |
 | --- | --- | --- |
-| ontology | longshan_ontology.ttl | The ontology: 31 classes (under reused schema.org, FOAF, SKOS, PROV classes), 29 object properties, 13 data properties, property chain, disjointness |
-| ontology | shapes.ttl | SHACL constraints C1 to C7 |
+| ontology | longshan_ontology.ttl | The ontology: 31 classes (under reused schema.org, FOAF, SKOS, PROV classes), 29 object properties, 14 data properties, property chain, disjointness |
+| ontology | shapes.ttl | SHACL constraints C1 to C8 |
 | ontology | rule_R2.rq | Rule R2 (hall recommendation) as SPARQL CONSTRUCT |
-| kg | longshan_kg.ttl | Asserted KG (669 triples) |
-| kg | longshan_kg_inferred.ttl | Triples added by the reasoner and rule R2 (289) |
+| kg | longshan_kg.ttl | Asserted KG (811 triples, including the 18 tour scenes) |
+| kg | longshan_kg_inferred.ttl | Triples added by the reasoner and rule R2 (298) |
 | kg | longshan_full.ttl | Ontology + asserted + inferred, one file (load this in Protégé or GraphDB) |
 | kg | neo4j_nodes.csv, neo4j_edges.csv | Same graph for Neo4j; `kind` = asserted or inferred |
 | kg | longshan_kg.graphml | Same graph for NetworkX or Gephi |
 | data | longshan_knowledge.md | Source-tagged knowledge base built from the temple brochure (+ web sources for gaps) |
 | data | eval_questions.csv | 9 test questions with gold answers and KG paths |
+| tour | scenes.json | The 18 iStaging panoramas: scene id, team's name, the KG spaces each shows, how sure the match is |
 | reports | pipeline_report.json | Counts, extraction score, entity resolution, validation, inference examples |
 | reports | entity_resolution.csv | Every name mention and the entity it was linked to |
 | reports | shacl_report.txt | SHACL validation report (conforms) |
@@ -67,6 +68,10 @@ Multi-hop example (who attends the goddess of childbirth, and where):
 MATCH (a)-[:attendantOf]->(g {id:'zhusheng'})-[:enshrinedIn]->(h)
 RETURN a.label, g.label, h.label;
 ```
+
+## Tour scenes
+
+The 18 panoramas are `lst:TourScene` nodes (`res:scene_<id>`) linked to the spaces they show with `lst:depictsSpace`; `tour/scenes.json` is the same list for the web page. Left and right follow the team's visitor map (left = Drum Tower / Tiger Gate side). "Left- Middle hall way" is an assumed match (west corridor). The souvenir shop (before the Tiger Gate exit), the side gate on the Yue Lao Hall side and the restroom (B1) come from the team's tour and visitor map, not the brochure.
 
 ## Audit
 

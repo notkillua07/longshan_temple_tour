@@ -1,0 +1,175 @@
+[
+  {
+    "id": "outside-temple",
+    "label": "Outside the temple",
+    "spaces": [
+      "res:lungshan_temple"
+    ],
+    "note": "Street-side view of the temple; the brochure has no facts about the street itself",
+    "match": "named by team"
+  },
+  {
+    "id": "main-gate-front-yard",
+    "label": "Main Gate front yard",
+    "spaces": [
+      "res:sanchuan_hall",
+      "res:front_hall"
+    ],
+    "note": "In front of the Sanchuan Hall: copper and bronze dragon pillars, carved front wall",
+    "match": "confirmed by team map"
+  },
+  {
+    "id": "tiger-gate-exit",
+    "label": "Tiger Gate Exit",
+    "spaces": [
+      "res:humen"
+    ],
+    "note": "Exit (Humen Hall)",
+    "match": "confirmed by brochure and team map"
+  },
+  {
+    "id": "dragon-gate-entrance",
+    "label": "Dragon Gate entrance",
+    "spaces": [
+      "res:longmen"
+    ],
+    "note": "Entrance (Longmen Hall)",
+    "match": "confirmed by brochure and team map"
+  },
+  {
+    "id": "offerings-entrance",
+    "label": "Entrance (place where to buy offerings)",
+    "spaces": [
+      "res:incense_vendor",
+      "res:longmen"
+    ],
+    "note": "Brochure map puts the Incense Vendor beside Longmen",
+    "match": "matched to brochure map"
+  },
+  {
+    "id": "mid-right",
+    "label": "Mid-Right of temple",
+    "spaces": [
+      "res:courtyard",
+      "res:bell_tower"
+    ],
+    "note": "Courtyard on the Bell Tower side (green mark on the team map)",
+    "match": "confirmed by team map"
+  },
+  {
+    "id": "mid-central-praying-area",
+    "label": "Mid-Central Praying area",
+    "spaces": [
+      "res:courtyard",
+      "res:yuantong_hall"
+    ],
+    "note": "Courtyard facing the main hall, where the brochure map draws the Guanyin Incense Burner",
+    "match": "confirmed by team"
+  },
+  {
+    "id": "wenchang-huatuo-hall",
+    "label": "Wenchang Dijun - Huatuo Hall",
+    "spaces": [
+      "res:wenchang_hall",
+      "res:huatuo_hall"
+    ],
+    "note": "Deities 7 to 10 and 25",
+    "match": "named by team"
+  },
+  {
+    "id": "tianshang-shengmu-hall-1",
+    "label": "Tianshang Shengmu Hall 1",
+    "spaces": [
+      "res:tianshang_hall"
+    ],
+    "note": "Deities 11 to 20 with Qianliyan and Shunfenger; which deities each of the 3 views shows is not recorded",
+    "match": "named by team"
+  },
+  {
+    "id": "tianshang-shengmu-hall-2",
+    "label": "Tianshang Shengmu Hall 2",
+    "spaces": [
+      "res:tianshang_hall"
+    ],
+    "note": "Deities 11 to 20 with Qianliyan and Shunfenger; which deities each of the 3 views shows is not recorded",
+    "match": "named by team"
+  },
+  {
+    "id": "tianshang-shengmu-hall-3",
+    "label": "Tianshang Shengmu Hall 3",
+    "spaces": [
+      "res:tianshang_hall"
+    ],
+    "note": "Deities 11 to 20 with Qianliyan and Shunfenger; which deities each of the 3 views shows is not recorded",
+    "match": "named by team"
+  },
+  {
+    "id": "guansheng-yuelao-hall",
+    "label": "Guan sheng dijun - Yue lao hall",
+    "spaces": [
+      "res:guansheng_hall",
+      "res:yuelao_hall"
+    ],
+    "note": "Deities 21 to 24",
+    "match": "named by team"
+  },
+  {
+    "id": "left-middle-hallway",
+    "label": "Left- Middle hall way",
+    "spaces": [
+      "res:west_wing"
+    ],
+    "note": "Assumed: the corridor on the Drum Tower (west) side between the front and rear halls",
+    "match": "assumption"
+  },
+  {
+    "id": "mid-left",
+    "label": "Mid-left",
+    "spaces": [
+      "res:courtyard",
+      "res:drum_tower"
+    ],
+    "note": "Courtyard on the Drum Tower side (red mark on the team map)",
+    "match": "confirmed by team map"
+  },
+  {
+    "id": "souvenir-shop",
+    "label": "Souvenir shop",
+    "spaces": [
+      "res:souvenir_shop",
+      "res:humen"
+    ],
+    "note": "Souvenir shop just before the Tiger Gate exit",
+    "match": "location from team"
+  },
+  {
+    "id": "side-gate-1",
+    "label": "side gate 1",
+    "spaces": [
+      "res:side_gate",
+      "res:yuelao_hall"
+    ],
+    "note": "Side gate on the Yue Lao Hall side, toward the restroom",
+    "match": "location from team"
+  },
+  {
+    "id": "side-gate-2",
+    "label": "side gate 2",
+    "spaces": [
+      "res:side_gate",
+      "res:yuelao_hall"
+    ],
+    "note": "Side gate on the Yue Lao Hall side, toward the restroom",
+    "match": "location from team"
+  },
+  {
+    "id": "side-gate-3",
+    "label": "side gate 3",
+    "spaces": [
+      "res:side_gate",
+      "res:yuelao_hall"
+    ],
+    "note": "Side gate on the Yue Lao Hall side, toward the restroom",
+    "match": "location from team"
+  }
+]

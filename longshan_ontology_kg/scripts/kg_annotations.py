@@ -258,3 +258,39 @@ CLAIMS = [
     ("claim_bell_B", "lungshan_temple", "bellDrumTiming", "Drum struck at dawn, bell at dusk", "B"),
     ("claim_bell_T1", "lungshan_temple", "bellDrumTiming", "Bell greets the morning, drum announces dusk (general temple guide)", "T1"),
 ]
+
+# ---------------- iStaging tour scenes (18 panoramas, named by the team) ----------------
+SOURCES["TOUR"] = ("Team iStaging LiveTour: panorama names and locations (2026-12-09)", "")
+SOURCES["MAP2"] = ("Temple visitor map (isometric drawing supplied by the team)", "")
+# (scene id, team's panorama name, spaces it shows, note, how sure)
+# Left/right follow the team's visitor map: left = Drum Tower / Tiger Gate side (west),
+# right = Bell Tower / Dragon Gate side (east), as seen from the street.
+SCENES = [
+    ("outside-temple", "Outside the temple", ["lungshan_temple"], "Street-side view of the temple; the brochure has no facts about the street itself", "named by team"),
+    ("main-gate-front-yard", "Main Gate front yard", ["sanchuan_hall", "front_hall"], "In front of the Sanchuan Hall: copper and bronze dragon pillars, carved front wall", "confirmed by team map"),
+    ("tiger-gate-exit", "Tiger Gate Exit", ["humen"], "Exit (Humen Hall)", "confirmed by brochure and team map"),
+    ("dragon-gate-entrance", "Dragon Gate entrance", ["longmen"], "Entrance (Longmen Hall)", "confirmed by brochure and team map"),
+    ("offerings-entrance", "Entrance (place where to buy offerings)", ["incense_vendor", "longmen"], "Brochure map puts the Incense Vendor beside Longmen", "matched to brochure map"),
+    ("mid-right", "Mid-Right of temple", ["courtyard", "bell_tower"], "Courtyard on the Bell Tower side (green mark on the team map)", "confirmed by team map"),
+    ("mid-central-praying-area", "Mid-Central Praying area", ["courtyard", "yuantong_hall"], "Courtyard facing the main hall, where the brochure map draws the Guanyin Incense Burner", "confirmed by team"),
+    ("wenchang-huatuo-hall", "Wenchang Dijun - Huatuo Hall", ["wenchang_hall", "huatuo_hall"], "Deities 7 to 10 and 25", "named by team"),
+    ("tianshang-shengmu-hall-1", "Tianshang Shengmu Hall 1", ["tianshang_hall"], "Deities 11 to 20 with Qianliyan and Shunfenger; which deities each of the 3 views shows is not recorded", "named by team"),
+    ("tianshang-shengmu-hall-2", "Tianshang Shengmu Hall 2", ["tianshang_hall"], "Deities 11 to 20 with Qianliyan and Shunfenger; which deities each of the 3 views shows is not recorded", "named by team"),
+    ("tianshang-shengmu-hall-3", "Tianshang Shengmu Hall 3", ["tianshang_hall"], "Deities 11 to 20 with Qianliyan and Shunfenger; which deities each of the 3 views shows is not recorded", "named by team"),
+    ("guansheng-yuelao-hall", "Guan sheng dijun - Yue lao hall", ["guansheng_hall", "yuelao_hall"], "Deities 21 to 24", "named by team"),
+    ("left-middle-hallway", "Left- Middle hall way", ["west_wing"], "Assumed: the corridor on the Drum Tower (west) side between the front and rear halls", "assumption"),
+    ("mid-left", "Mid-left", ["courtyard", "drum_tower"], "Courtyard on the Drum Tower side (red mark on the team map)", "confirmed by team map"),
+    ("souvenir-shop", "Souvenir shop", ["souvenir_shop", "humen"], "Souvenir shop just before the Tiger Gate exit", "location from team"),
+    ("side-gate-1", "side gate 1", ["side_gate", "yuelao_hall"], "Side gate on the Yue Lao Hall side, toward the restroom", "location from team"),
+    ("side-gate-2", "side gate 2", ["side_gate", "yuelao_hall"], "Side gate on the Yue Lao Hall side, toward the restroom", "location from team"),
+    ("side-gate-3", "side gate 3", ["side_gate", "yuelao_hall"], "Side gate on the Yue Lao Hall side, toward the restroom", "location from team"),
+]
+# Spaces known only from the team's tour and visitor map (not in the brochure)
+n("souvenir_shop", "Souvenir shop", "Facility", "Just before the Tiger Gate exit", src="TOUR")
+e("souvenir_shop", "partOf", "front_hall", "TOUR")
+e("souvenir_shop", "adjacentTo", "humen", "TOUR")
+n("side_gate", "Side gate (Yue Lao side)", "Gate", "Side gate on the Yue Lao Hall side of the temple, leading toward the restroom", src="TOUR")
+e("side_gate", "partOf", "lungshan_temple", "TOUR")
+e("side_gate", "adjacentTo", "yuelao_hall", "TOUR")
+n("restroom", "Restroom (B1)", "Facility", "Marked B1 on the visitor map, on the Tiger Gate / Yue Lao side", src="MAP2")
+e("side_gate", "leadsTo", "restroom", "TOUR")

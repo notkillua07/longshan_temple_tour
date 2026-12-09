@@ -264,6 +264,18 @@ DT = {"integer": XSD.integer, "decimal": XSD.decimal, "gYear": XSD.gYear, "strin
 for s, p, v, dt, src in A.LITERALS:
     pred = SCHEMA[p] if p in ("address", "telephone") else LST[p]
     kg.add((RES[s], pred, Literal(v, datatype=DT[dt]) if dt != "string" else Literal(v)))
+for sid, name, spaces, note, conf in A.SCENES:
+    sc = RES["scene_" + sid.replace("-", "_")]
+    kg.add((sc, RDF.type, LST.TourScene))
+    kg.add((sc, RDFS.label, Literal(name, lang="en")))
+    kg.add((sc, LST.sceneId, Literal(sid)))
+    kg.add((sc, SCHEMA.description, Literal(f"{note} ({conf})", lang="en")))
+    kg.add((sc, DCTERMS.source, src_iri["TOUR"]))
+    for sp in spaces:
+        kg.add((sc, LST.depictsSpace, RES[sp]))
+scenes_out = [{"id": sid, "label": name, "spaces": ["res:" + sp for sp in spaces], "note": note, "match": conf}
+              for sid, name, spaces, note, conf in A.SCENES]
+(OUT / "scenes.json").write_text(json.dumps(scenes_out, ensure_ascii=False, indent=2), encoding="utf-8")
 for cid, subj, prop, val, src in A.CLAIMS:
     c = RES[cid]
     kg.add((RES[subj], LST.hasClaim, c))
@@ -487,6 +499,11 @@ QUERIES = {
         SELECT ?value ?sourceLabel WHERE {
           res:lungshan_temple lst:hasClaim ?c . ?c lst:claimProperty "openingHours" ;
              lst:claimValue ?value ; lst:claimSource ?src . ?src rdfs:label ?sourceLabel }""",
+    "Scene: figures visible in panorama 'Guan sheng dijun - Yue lao hall'": """
+        SELECT ?figLabel ?num ?hallLabel WHERE {
+          ?sc lst:sceneId "guansheng-yuelao-hall" ; lst:depictsSpace ?h .
+          ?f lst:enshrinedIn ?h ; rdfs:label ?figLabel . ?h rdfs:label ?hallLabel .
+          OPTIONAL { ?f lst:mapNumber ?num } }""",
     "Everything located in the rear hall (uses rule R1)": """
         SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { ?x lst:locatedIn res:rear_hall }""",
 }

@@ -391,6 +391,12 @@ lst:claimValue a owl:DatatypeProperty ;
     rdfs:domain lst:Claim ;
     rdfs:range xsd:string .
 
+lst:sceneId a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "scene id"@en ;
+    rdfs:comment "Id of the iStaging panorama, as used in the tour page URL (?scene=<id>)."@en ;
+    rdfs:domain lst:TourScene ;
+    rdfs:range xsd:string .
+
 lst:sourceTag a owl:DatatypeProperty ;
     rdfs:label "source tag"@en ;
     rdfs:domain lst:SourceDocument ;

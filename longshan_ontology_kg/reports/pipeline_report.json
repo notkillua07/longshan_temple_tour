@@ -58,21 +58,21 @@
     "conforms": true
   },
   "inference": {
-    "asserted_triples": 669,
-    "inferred_triples": 289,
+    "asserted_triples": 811,
+    "inferred_triples": 298,
     "by_property": {
-      "rdf:type": 98,
-      "lst:hasPart": 46,
+      "lst:partOf": 21,
+      "rdf:type": 101,
       "lst:locatedIn": 85,
+      "lst:hasPart": 49,
       "lst:recommendedFor": 19,
-      "lst:partOf": 20,
-      "lst:attendantOf": 2,
-      "schema:creator": 3,
-      "prov:wasDerivedFrom": 6,
-      "schema:attendee": 1,
       "lst:hasAttendant": 5,
-      "lst:adjacentTo": 2,
-      "lst:madeBy": 2
+      "lst:adjacentTo": 4,
+      "prov:wasDerivedFrom": 6,
+      "lst:attendantOf": 2,
+      "lst:madeBy": 2,
+      "schema:creator": 3,
+      "schema:attendee": 1
     }
   },
   "inferred_examples": [
@@ -135,40 +135,41 @@
     "ontology": {
       "classes": 31,
       "object_properties": 29,
-      "datatype_properties": 13
+      "datatype_properties": 14
     },
     "kg": {
-      "entities": 117,
-      "asserted_triples": 669,
-      "asserted_object_edges": 133,
-      "inferred_object_edges": 181,
+      "entities": 140,
+      "asserted_triples": 811,
+      "asserted_object_edges": 167,
+      "inferred_object_edges": 187,
       "entities_by_class": {
+        "TourScene": 18,
         "BlessingDomain": 17,
         "Deity": 16,
         "Hall": 13,
         "HistoricalEvent": 8,
+        "Facility": 8,
+        "SourceDocument": 7,
         "ArchitecturalElement": 6,
-        "Facility": 6,
         "Claim": 6,
-        "DeifiedHuman": 5,
         "Area": 5,
-        "SourceDocument": 5,
+        "DeifiedHuman": 5,
         "Bodhisattva": 4,
         "DeityGroup": 4,
-        "CelestialDeity": 3,
         "GuardianDeity": 3,
-        "Festival": 3,
-        "GeographicPlace": 3,
         "Artisan": 3,
+        "CelestialDeity": 3,
+        "GeographicPlace": 3,
+        "Festival": 3,
+        "Gate": 3,
+        "Statue": 2,
         "RitualObject": 2,
         "Temple": 2,
-        "LiteraryWork": 2,
-        "Gate": 2,
         "Tower": 2,
-        "Statue": 2,
-        "Organization": 1,
+        "LiteraryWork": 2,
+        "Person": 1,
         "Buddha": 1,
-        "Person": 1
+        "Organization": 1
       }
     },
     "kb_mentions_top": {

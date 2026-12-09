@@ -52,14 +52,14 @@ great_bell,Bell of the Bell Tower,RitualObject,,,
 guan_yu,Guan Sheng Di Jun,DeifiedHuman,Yunchang,22,
 guansheng_hall,Guan Sheng Di Jun Hall,Hall,,,West section of the rear hall
 guansheng_oracle_seat,Guan Sheng Di Jun Hall Oracle Seat,Facility,關聖帝君籤詩座,,
-guanyin,Guanyin Bodhisattva,Bodhisattva,Guanyin Ma|Guanyin Buddha,1,
+guanyin,Guanyin Bodhisattva,Bodhisattva,Guanyin Buddha|Guanyin Ma,1,
 guanyin_burner,Guanyin Incense Burner,RitualObject,,,Shown on the brochure map in the front courtyard
 guanyin_mountain,Guanyin Mountain,GeographicPlace,,,
 guanyin_oracle_seat,Guanyin Bodhisattva Oracle Seat,Facility,觀音菩薩籤詩座,,
 guanyin_statue,Guanyin statue (Yuantong Hall),Statue,,,"Survived the 1945 destruction of the main hall, seated on its lotus seat"
 huatuo,Huatuo Xianshi,DeifiedHuman,Yuanhua,25,
 huatuo_hall,Huatuo Hall,Hall,,,East side hall next to the rear hall
-humen,Humen Hall,Hall,Humen|Tiger Gate,,"Exit, at the west end of the front hall"
+humen,Humen Hall,Hall,Tiger Gate|Humen,,"Exit, at the west end of the front hall"
 hung_kunfu,Hung Kun-fu,Artisan,,,Engraver from Xiamen
 imperial_road,Yun-Long imperial road,ArchitecturalElement,,,"Cloud dragon carving; figure with seal on the right, bead necklace on the left, carp, shrimps and crabs"
 incense_vendor,Incense Vendor,Facility,香販賣處,,Shown on the brochure map
@@ -68,38 +68,61 @@ kaishan_hall,Kaishan Hall,Hall,開山廳,,In the west wing near the Drum Tower
 ksitigarbha,Ksitigarbha Bodhisattva,Bodhisattva,Dayuan Dizang Pusa,23,
 li_luhsing,Li Lu-hsing,Artisan,,,Cast the copper pillar at Taipei Iron Factory
 long_ye,Long Ye,Deity,,13,
-longmen,Longmen Hall,Hall,Longmen|Dragon Gate,,"Entrance, at the east end of the front hall"
+longmen,Longmen Hall,Hall,Dragon Gate|Longmen,,"Entrance, at the east end of the front hall"
 lu_dongbin,Lu Dongbin,Deity,,,Listed among the five Wenchang deities
 lungshan_jinan,"Lungshan Temple, Jinan, Fujian",Temple,,,Ancestral temple of Guanyin's divided spirit
-lungshan_temple,Banka Lungshan Temple,Temple,Lungshan Temple|Longshan Temple|Bangka Lungshan Temple|Banga Lungshan Temple|Lungshan Temple of Manka|Mengjia Longshan Temple,,"Temple in Wanhua, Taipei; main deity Guanyin; National Historic Monument since 2018"
+lungshan_temple,Banka Lungshan Temple,Temple,Lungshan Temple|Mengjia Longshan Temple|Bangka Lungshan Temple|Banga Lungshan Temple|Longshan Temple|Lungshan Temple of Manka,,"Temple in Wanhua, Taipei; main deity Guanyin; National Historic Monument since 2018"
 ma_ye,Ma Ye,Deity,,9,
 mahasthamaprapta,Mahāsthāmaprāpta,Deity,,,One of the Three Sages in the West
 manjusri,Mañjuśrī,Bodhisattva,,2,
-mazu,Tianshang Shengmu,Deity,Mazu|Tianhou,16,
+mazu,Tianshang Shengmu,Deity,Tianhou|Mazu,16,
 mingong,Mingong,Deity,,,Attendant god of Ksitigarbha
 monk_fuzhi,Monk Fuzhi,Person,,,Abbot who led the 1919 rebuild
 oracle_interp,Oracle Interpretations,Facility,解籤處,,
 qianliyan,Qianliyan,Deity,,,
 quanzhou,Quanzhou,GeographicPlace,,,
 rear_hall,Rear hall,Hall,back hall,,Double eave roof with single eaves at each side; three shrine sections
+restroom,Restroom (B1),Facility,,,"Marked B1 on the visitor map, on the Tiger Gate / Yue Lao side"
 roof_cut_paste,Cut-and-pasted glass flying dragons,ArchitecturalElement,,,Roof decoration
 samantabhadra,Samantabhadra,Bodhisattva,,3,
 samgharama,Samghārāma,GuardianDeity,,5,
 sanchuan_hall,Sanchuan Hall,Hall,,,"Central part of the front hall, along the street"
 sanguan,Sanguan Dadi,Deity,Sanjie Gong,21,
+scene_dragon_gate_entrance,Dragon Gate entrance,TourScene,,,Entrance (Longmen Hall) (confirmed by brochure and team map)
+scene_guansheng_yuelao_hall,Guan sheng dijun - Yue lao hall,TourScene,,,Deities 21 to 24 (named by team)
+scene_left_middle_hallway,Left- Middle hall way,TourScene,,,Assumed: the corridor on the Drum Tower (west) side between the front and rear halls (assumption)
+scene_main_gate_front_yard,Main Gate front yard,TourScene,,,"In front of the Sanchuan Hall: copper and bronze dragon pillars, carved front wall (confirmed by team map)"
+scene_mid_central_praying_area,Mid-Central Praying area,TourScene,,,"Courtyard facing the main hall, where the brochure map draws the Guanyin Incense Burner (confirmed by team)"
+scene_mid_left,Mid-left,TourScene,,,Courtyard on the Drum Tower side (red mark on the team map) (confirmed by team map)
+scene_mid_right,Mid-Right of temple,TourScene,,,Courtyard on the Bell Tower side (green mark on the team map) (confirmed by team map)
+scene_offerings_entrance,Entrance (place where to buy offerings),TourScene,,,Brochure map puts the Incense Vendor beside Longmen (matched to brochure map)
+scene_outside_temple,Outside the temple,TourScene,,,Street-side view of the temple; the brochure has no facts about the street itself (named by team)
+scene_side_gate_1,side gate 1,TourScene,,,"Side gate on the Yue Lao Hall side, toward the restroom (location from team)"
+scene_side_gate_2,side gate 2,TourScene,,,"Side gate on the Yue Lao Hall side, toward the restroom (location from team)"
+scene_side_gate_3,side gate 3,TourScene,,,"Side gate on the Yue Lao Hall side, toward the restroom (location from team)"
+scene_souvenir_shop,Souvenir shop,TourScene,,,Souvenir shop just before the Tiger Gate exit (location from team)
+scene_tianshang_shengmu_hall_1,Tianshang Shengmu Hall 1,TourScene,,,Deities 11 to 20 with Qianliyan and Shunfenger; which deities each of the 3 views shows is not recorded (named by team)
+scene_tianshang_shengmu_hall_2,Tianshang Shengmu Hall 2,TourScene,,,Deities 11 to 20 with Qianliyan and Shunfenger; which deities each of the 3 views shows is not recorded (named by team)
+scene_tianshang_shengmu_hall_3,Tianshang Shengmu Hall 3,TourScene,,,Deities 11 to 20 with Qianliyan and Shunfenger; which deities each of the 3 views shows is not recorded (named by team)
+scene_tiger_gate_exit,Tiger Gate Exit,TourScene,,,Exit (Humen Hall) (confirmed by brochure and team map)
+scene_wenchang_huatuo_hall,Wenchang Dijun - Huatuo Hall,TourScene,,,Deities 7 to 10 and 25 (named by team)
 shakyamuni_statue,Śākyamuni Statue after Completing his Meditation,Statue,釋迦出山像,,
 shier_pozhe,Shier Pozhe,Deity,,20,
 shuixian,Shuixian Zunwang,Deity,,14,
 shunfenger,Shunfenger,Deity,,,
+side_gate,Side gate (Yue Lao side),Gate,,,"Side gate on the Yue Lao Hall side of the temple, leading toward the restroom"
 skanda,Skanda,GuardianDeity,Idaten,4,
 source_B,"Banka Lungshan Temple: A brief introduction (temple brochure, English)",SourceDocument,,,
+source_MAP2,Temple visitor map (isometric drawing supplied by the team),SourceDocument,,,
 source_N4,Focus Taiwan: Longshan Temple to ban incense burning from March 13 (2020-02-28),SourceDocument,,,
 source_T1,Taipei Travel: 10 things to pay attention to when visiting a Taiwanese temple,SourceDocument,,,
 source_T2,Taipei Travel: Lungshan Temple attraction page,SourceDocument,,,
+source_TOUR,Team iStaging LiveTour: panorama names and locations (2026-12-09),SourceDocument,,,
 source_W1,Wikipedia: Longshan Temple (Taipei),SourceDocument,,,
+souvenir_shop,Souvenir shop,Facility,,,Just before the Tiger Gate exit
 taisui_hall,Tai Sui Hall,Hall,,,In the west wing
 taiyang,Taiyang Xingjun,CelestialDeity,Taiyang Gong|Rishen,15,
-taiyin,Taiyin Xingjun,CelestialDeity,Yueniang|Yueshen,17,
+taiyin,Taiyin Xingjun,CelestialDeity,Yueshen|Yueniang,17,
 three_kingdoms_novel,Romance of the Three Kingdoms,LiteraryWork,,,
 three_sages_west,Three Sages in the West,DeityGroup,,,Mahayana grouping
 tianshang_hall,Tianshang Shengmu Hall,Hall,,,Centre section of the rear hall
@@ -111,7 +134,7 @@ west_wing,West wing,Area,,,
 wu_wenchang,Wu Wenchang,DeityGroup,five Wenchang|five Wenchang deities,,The five Wenchang deities of Daoism
 xiamen,Xiamen,GeographicPlace,,,
 yuantong_hall,Yuantong Hall,Hall,main hall,,"Main hall: double eave roof, verandah, 42 pillars, nail-free spiral caisson"
-yuelao,Yuelao Shenjun,Deity,Yuexia Laoren|Yue Lao,24,
+yuelao,Yuelao Shenjun,Deity,Yue Lao|Yuexia Laoren,24,
 yuelao_hall,Yuelao Hall,Hall,,,West side hall next to the rear hall
 zhu_xi,Zhu Xi,DeifiedHuman,,,Listed among the five Wenchang deities
 zhusheng,Zhusheng Niang Niang,Deity,Songzi Niang Niang,18,

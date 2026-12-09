@@ -60,6 +60,10 @@ class Settings:
         return self.kg_dir / "data" / "eval_questions.csv"
 
     @property
+    def scenes_json(self) -> Path:
+        return self.kg_dir / "tour" / "scenes.json"
+
+    @property
     def multihop_queries_json(self) -> Path:
         return self.kg_dir / "reports" / "multihop_queries.json"
 

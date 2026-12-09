@@ -79,6 +79,31 @@
       ]
     ]
   },
+  "Scene: figures visible in panorama 'Guan sheng dijun - Yue lao hall'": {
+    "query": "SELECT ?figLabel ?num ?hallLabel WHERE {\n          ?sc lst:sceneId \"guansheng-yuelao-hall\" ; lst:depictsSpace ?h .\n          ?f lst:enshrinedIn ?h ; rdfs:label ?figLabel . ?h rdfs:label ?hallLabel .\n          OPTIONAL { ?f lst:mapNumber ?num } }",
+    "rows": [
+      [
+        "Guan Sheng Di Jun",
+        "22",
+        "Guan Sheng Di Jun Hall"
+      ],
+      [
+        "Ksitigarbha Bodhisattva",
+        "23",
+        "Guan Sheng Di Jun Hall"
+      ],
+      [
+        "Sanguan Dadi",
+        "21",
+        "Guan Sheng Di Jun Hall"
+      ],
+      [
+        "Yuelao Shenjun",
+        "24",
+        "Yuelao Hall"
+      ]
+    ]
+  },
   "Everything located in the rear hall (uses rule R1)": {
     "query": "SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { ?x lst:locatedIn res:rear_hall }",
     "rows": [

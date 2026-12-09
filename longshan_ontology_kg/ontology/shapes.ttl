@@ -67,3 +67,9 @@ lst:ClaimShape a sh:NodeShape ;
     sh:targetClass lst:Claim ;
     sh:property [ sh:path lst:claimValue ; sh:minCount 1 ] ;
     sh:property [ sh:path lst:claimSource ; sh:minCount 1 ; sh:class lst:SourceDocument ] .
+
+# C8. Every tour scene has one id and shows at least one space.
+lst:TourSceneShape a sh:NodeShape ;
+    sh:targetClass lst:TourScene ;
+    sh:property [ sh:path lst:sceneId ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path lst:depictsSpace ; sh:minCount 1 ; sh:class lst:Space ] .

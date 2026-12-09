@@ -125,6 +125,8 @@ res:manjusri a lst:Deity,
     lst:locatedIn res:lungshan_temple,
         res:yuantong_hall .
 
+res:restroom a lst:Space .
+
 res:roof_cut_paste a lst:Artwork ;
     schema:creator res:chang_tienfa .
 
@@ -251,6 +253,7 @@ res:east_wing a lst:Space ;
         res:oracle_interp .
 
 res:humen a lst:Space ;
+    lst:adjacentTo res:souvenir_shop ;
     lst:partOf res:lungshan_temple .
 
 res:hung_kunfu a lst:Person .
@@ -280,6 +283,8 @@ res:sanchuan_hall a lst:Space ;
     lst:hasPart res:guanyin_oracle_seat ;
     lst:partOf res:lungshan_temple .
 
+res:side_gate a lst:Space .
+
 res:taisui_hall a lst:Space ;
     lst:partOf res:lungshan_temple .
 
@@ -301,7 +306,11 @@ res:huatuo_hall a lst:Space ;
     lst:recommendedFor res:dom_health,
         res:dom_medicine .
 
+res:souvenir_shop a lst:Space ;
+    lst:partOf res:lungshan_temple .
+
 res:yuelao_hall a lst:Space ;
+    lst:adjacentTo res:side_gate ;
     lst:recommendedFor res:dom_marriage .
 
 res:front_hall a lst:Space ;
@@ -310,6 +319,7 @@ res:front_hall a lst:Space ;
         res:incense_vendor,
         res:longmen,
         res:sanchuan_hall,
+        res:souvenir_shop,
         res:visitor_center .
 
 res:guansheng_hall a lst:Space ;
@@ -367,6 +377,8 @@ res:lungshan_temple a lst:Space ;
         res:oracle_interp,
         res:rear_hall,
         res:sanchuan_hall,
+        res:side_gate,
+        res:souvenir_shop,
         res:taisui_hall,
         res:tianshang_hall,
         res:visitor_center,

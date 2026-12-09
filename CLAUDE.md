@@ -21,8 +21,14 @@ Working notes for Claude Code on this project. The full brief is [claude_code_pr
 
 - The zip `data/longshan_ontology_kg.zip` was extracted to `longshan_ontology_kg/` at the project root (committed, minus `__pycache__`).
 - `data/eval_questions.csv` (loose copy at the root) is **older** than `longshan_ontology_kg/data/eval_questions.csv`: Q5 says `depictsFrom` instead of the KG's real relation `depictsCharactersFrom`, and Q7's path differs. Code uses the `KG_DIR` copy. `data/longshan_knowledge.md` is identical in both places.
-- `kg/longshan_full.ttl` loads as **1266 triples** with rdflib.
-- `neo4j_edges.csv`: 314 edges. Inferred edges are dominated by `locatedIn` (85) and `hasPart` (46).
+- **KG update (2026-12-09, from `new_update/`)**: the zip, folder and brief were replaced with the team's new versions. `longshan_knowledge.md` and `eval_questions.csv` did not change.
+  - `kg/longshan_full.ttl` loads as **1423 triples**; `kg/longshan_kg.ttl` has **811** asserted triples.
+  - New `tour/scenes.json`: 18 panoramas `{id, label, spaces[], note, match}`. They are also in the KG as `lst:TourScene` (`res:scene_<id>`) with `lst:sceneId` and `lst:depictsSpace`. Verified: every `spaces` entry is a KG node with a label, and the KG scene ids equal the file's. This file is the single source of truth: the backend serves it via `GET /scenes`, and the web page must not copy it.
+  - Scene ids referenced in the brief: `tianshang-shengmu-hall-1/-2/-3` (all → whole `res:tianshang_hall`, so never claim which statue is in which view), `guansheng-yuelao-hall` (→ `guansheng_hall` + `yuelao_hall`), `outside-temple` (→ `lungshan_temple`, general answers only).
+  - New nodes `souvenir_shop`, `side_gate`, `restroom` come from the team (source tags `TOUR`, `MAP2`), not the brochure. The KG knows only their location; say so.
+  - **Source tags:** the KG's `lst:sourceTag` values are B, W1, T1, T2, N4, TOUR, MAP2. `TOUR` and `MAP2` are **not** in the knowledge base's `## Sources` list. Valid citation tags = KB tags ∪ KG source tags.
+  - `neo4j_edges.csv`: 354 edges (29 are `depictsSpace`). Graph ML must drop `TourScene` and `SourceDocument` nodes.
+  - `reports/multihop_queries.json` now has 9 queries, including "figures visible in panorama 'Guan sheng dijun - Yue lao hall'". All 9 return their expected rows.
 
 ## API gotchas found
 
@@ -39,6 +45,12 @@ Working notes for Claude Code on this project. The full brief is [claude_code_pr
 ### Stage 4.1: environment and data (done, awaiting user verification)
 - `agent/config.py`: `Settings` from env / `.env`, with paths inside `KG_DIR`.
 - `agent/kg.py`: `load_full_graph()`, `run_query()` (adds `lst:`, `res:`, `rdfs:`, `skos:`, `dcterms:` prefixes). Running `uv run python -m agent.kg` prints the triple count and runs every query in `reports/multihop_queries.json` against its expected rows: all 8 OK.
+
+- User verified stage 4.1 (`uv` OK).
+
+### KG / brief update applied (done)
+- Replaced `longshan_ontology_kg/`, `data/longshan_ontology_kg.zip` and `claude_code_prompt.md` with the versions from `new_update/`, then removed `new_update/` (its `scenes.json` is identical to `tour/scenes.json`). Re-ran `python -m agent.kg`: 1423 triples, 9/9 queries OK.
+- Brief changes to apply in later stages: 18 scenes from `KG_DIR/tour/scenes.json` (no `web/scenes.example.json` any more), `GET /scenes` endpoint, scene tests (all 18 resolve; `guansheng-yuelao-hall` → two halls), Yue Lao answer names the Tiger Gate / Drum Tower side and scene `guansheng-yuelao-hall`, and graph ML drops `TourScene`/`SourceDocument`.
 
 ### Next: Stage 4.2, engines one by one (CAG, RAG, GraphRAG + CLI)
 

@@ -171,6 +171,13 @@ ns1:reignPeriod a owl:DatatypeProperty ;
     rdfs:domain ns1:HistoricalEvent ;
     rdfs:range xsd:string .
 
+ns1:sceneId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "scene id"@en ;
+    rdfs:comment "Id of the iStaging panorama, as used in the tour page URL (?scene=<id>)."@en ;
+    rdfs:domain ns1:TourScene ;
+    rdfs:range xsd:string .
+
 ns1:servantOf a owl:ObjectProperty ;
     rdfs:label "servant of"@en ;
     rdfs:subPropertyOf ns1:attendantOf .
@@ -525,6 +532,143 @@ ns1:year a owl:DatatypeProperty ;
     dcterms:source <http://example.org/longshan/resource/source_B> ;
     skos:altLabel "Sanjie Gong" .
 
+<http://example.org/longshan/resource/scene_dragon_gate_entrance> a ns1:TourScene ;
+    rdfs:label "Dragon Gate entrance"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/longmen> ;
+    ns1:sceneId "dragon-gate-entrance" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Entrance (Longmen Hall) (confirmed by brochure and team map)"@en .
+
+<http://example.org/longshan/resource/scene_guansheng_yuelao_hall> a ns1:TourScene ;
+    rdfs:label "Guan sheng dijun - Yue lao hall"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/guansheng_hall>,
+        <http://example.org/longshan/resource/yuelao_hall> ;
+    ns1:sceneId "guansheng-yuelao-hall" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Deities 21 to 24 (named by team)"@en .
+
+<http://example.org/longshan/resource/scene_left_middle_hallway> a ns1:TourScene ;
+    rdfs:label "Left- Middle hall way"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/west_wing> ;
+    ns1:sceneId "left-middle-hallway" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Assumed: the corridor on the Drum Tower (west) side between the front and rear halls (assumption)"@en .
+
+<http://example.org/longshan/resource/scene_main_gate_front_yard> a ns1:TourScene ;
+    rdfs:label "Main Gate front yard"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/front_hall>,
+        <http://example.org/longshan/resource/sanchuan_hall> ;
+    ns1:sceneId "main-gate-front-yard" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "In front of the Sanchuan Hall: copper and bronze dragon pillars, carved front wall (confirmed by team map)"@en .
+
+<http://example.org/longshan/resource/scene_mid_central_praying_area> a ns1:TourScene ;
+    rdfs:label "Mid-Central Praying area"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/courtyard>,
+        <http://example.org/longshan/resource/yuantong_hall> ;
+    ns1:sceneId "mid-central-praying-area" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Courtyard facing the main hall, where the brochure map draws the Guanyin Incense Burner (confirmed by team)"@en .
+
+<http://example.org/longshan/resource/scene_mid_left> a ns1:TourScene ;
+    rdfs:label "Mid-left"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/courtyard>,
+        <http://example.org/longshan/resource/drum_tower> ;
+    ns1:sceneId "mid-left" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Courtyard on the Drum Tower side (red mark on the team map) (confirmed by team map)"@en .
+
+<http://example.org/longshan/resource/scene_mid_right> a ns1:TourScene ;
+    rdfs:label "Mid-Right of temple"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/bell_tower>,
+        <http://example.org/longshan/resource/courtyard> ;
+    ns1:sceneId "mid-right" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Courtyard on the Bell Tower side (green mark on the team map) (confirmed by team map)"@en .
+
+<http://example.org/longshan/resource/scene_offerings_entrance> a ns1:TourScene ;
+    rdfs:label "Entrance (place where to buy offerings)"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/incense_vendor>,
+        <http://example.org/longshan/resource/longmen> ;
+    ns1:sceneId "offerings-entrance" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Brochure map puts the Incense Vendor beside Longmen (matched to brochure map)"@en .
+
+<http://example.org/longshan/resource/scene_outside_temple> a ns1:TourScene ;
+    rdfs:label "Outside the temple"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/lungshan_temple> ;
+    ns1:sceneId "outside-temple" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Street-side view of the temple; the brochure has no facts about the street itself (named by team)"@en .
+
+<http://example.org/longshan/resource/scene_side_gate_1> a ns1:TourScene ;
+    rdfs:label "side gate 1"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/side_gate>,
+        <http://example.org/longshan/resource/yuelao_hall> ;
+    ns1:sceneId "side-gate-1" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Side gate on the Yue Lao Hall side, toward the restroom (location from team)"@en .
+
+<http://example.org/longshan/resource/scene_side_gate_2> a ns1:TourScene ;
+    rdfs:label "side gate 2"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/side_gate>,
+        <http://example.org/longshan/resource/yuelao_hall> ;
+    ns1:sceneId "side-gate-2" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Side gate on the Yue Lao Hall side, toward the restroom (location from team)"@en .
+
+<http://example.org/longshan/resource/scene_side_gate_3> a ns1:TourScene ;
+    rdfs:label "side gate 3"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/side_gate>,
+        <http://example.org/longshan/resource/yuelao_hall> ;
+    ns1:sceneId "side-gate-3" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Side gate on the Yue Lao Hall side, toward the restroom (location from team)"@en .
+
+<http://example.org/longshan/resource/scene_souvenir_shop> a ns1:TourScene ;
+    rdfs:label "Souvenir shop"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/humen>,
+        <http://example.org/longshan/resource/souvenir_shop> ;
+    ns1:sceneId "souvenir-shop" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Souvenir shop just before the Tiger Gate exit (location from team)"@en .
+
+<http://example.org/longshan/resource/scene_tianshang_shengmu_hall_1> a ns1:TourScene ;
+    rdfs:label "Tianshang Shengmu Hall 1"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:sceneId "tianshang-shengmu-hall-1" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Deities 11 to 20 with Qianliyan and Shunfenger; which deities each of the 3 views shows is not recorded (named by team)"@en .
+
+<http://example.org/longshan/resource/scene_tianshang_shengmu_hall_2> a ns1:TourScene ;
+    rdfs:label "Tianshang Shengmu Hall 2"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:sceneId "tianshang-shengmu-hall-2" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Deities 11 to 20 with Qianliyan and Shunfenger; which deities each of the 3 views shows is not recorded (named by team)"@en .
+
+<http://example.org/longshan/resource/scene_tianshang_shengmu_hall_3> a ns1:TourScene ;
+    rdfs:label "Tianshang Shengmu Hall 3"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:sceneId "tianshang-shengmu-hall-3" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Deities 11 to 20 with Qianliyan and Shunfenger; which deities each of the 3 views shows is not recorded (named by team)"@en .
+
+<http://example.org/longshan/resource/scene_tiger_gate_exit> a ns1:TourScene ;
+    rdfs:label "Tiger Gate Exit"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/humen> ;
+    ns1:sceneId "tiger-gate-exit" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Exit (Humen Hall) (confirmed by brochure and team map)"@en .
+
+<http://example.org/longshan/resource/scene_wenchang_huatuo_hall> a ns1:TourScene ;
+    rdfs:label "Wenchang Dijun - Huatuo Hall"@en ;
+    ns1:depictsSpace <http://example.org/longshan/resource/huatuo_hall>,
+        <http://example.org/longshan/resource/wenchang_hall> ;
+    ns1:sceneId "wenchang-huatuo-hall" ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Deities 7 to 10 and 25 (named by team)"@en .
+
 <http://example.org/longshan/resource/shakyamuni_statue> a ns1:Artwork,
         ns1:Statue ;
     rdfs:label "Śākyamuni Statue after Completing his Meditation"@en ;
@@ -620,11 +764,6 @@ ns1:Buddha a owl:Class ;
 ns1:Organization a owl:Class ;
     rdfs:label "Organization"@en ;
     rdfs:subClassOf schema:Organization .
-
-ns1:TourScene a owl:Class ;
-    rdfs:label "Tour scene"@en ;
-    rdfs:comment "One iStaging LiveTour panorama; linked to the Space it shows with lst:depictsSpace."@en ;
-    rdfs:subClassOf schema:CreativeWork .
 
 ns1:hasAttendant a owl:ObjectProperty ;
     rdfs:label "has attendant"@en .
@@ -757,6 +896,12 @@ ns1:partOf a owl:ObjectProperty,
     ns1:servantOf <http://example.org/longshan/resource/mazu> ;
     dcterms:source <http://example.org/longshan/resource/source_B> .
 
+<http://example.org/longshan/resource/restroom> a ns1:Facility,
+        ns1:Space ;
+    rdfs:label "Restroom (B1)"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_MAP2> ;
+    schema:description "Marked B1 on the visitor map, on the Tiger Gate / Yue Lao side"@en .
+
 <http://example.org/longshan/resource/shier_pozhe> a ns1:AttendantDeity,
         ns1:Deity,
         ns1:SacredFigure ;
@@ -781,6 +926,10 @@ ns1:partOf a owl:ObjectProperty,
         <http://example.org/longshan/resource/tianshang_hall> ;
     ns1:servantOf <http://example.org/longshan/resource/mazu> ;
     dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/source_MAP2> a ns1:SourceDocument ;
+    rdfs:label "Temple visitor map (isometric drawing supplied by the team)"@en ;
+    ns1:sourceTag "MAP2" .
 
 <http://example.org/longshan/resource/three_kingdoms_novel> a ns1:LiteraryWork ;
     rdfs:label "Romance of the Three Kingdoms"@en ;
@@ -818,10 +967,6 @@ ns1:partOf a owl:ObjectProperty,
     ns1:mapNumber 18 ;
     dcterms:source <http://example.org/longshan/resource/source_B> ;
     skos:altLabel "Songzi Niang Niang" .
-
-ns1:Gate a owl:Class ;
-    rdfs:label "Gate"@en ;
-    rdfs:subClassOf ns1:Space .
 
 ns1:RitualObject a owl:Class ;
     rdfs:label "Ritual object"@en ;
@@ -922,29 +1067,12 @@ ns1:madeBy a owl:ObjectProperty ;
         <http://example.org/longshan/resource/lungshan_temple> ;
     dcterms:source <http://example.org/longshan/resource/source_B> .
 
-<http://example.org/longshan/resource/drum_tower> a ns1:Space,
-        ns1:Tower ;
-    rdfs:label "Drum Tower"@en ;
-    ns1:partOf <http://example.org/longshan/resource/lungshan_temple>,
-        <http://example.org/longshan/resource/west_wing> ;
-    dcterms:source <http://example.org/longshan/resource/source_B> ;
-    schema:description "Flat hexagonal sedan-chair roof, the only one of its kind in Taiwan"@en .
-
 <http://example.org/longshan/resource/east_chamber> a ns1:Area,
         ns1:Space ;
     rdfs:label "East Chamber"@en ;
     ns1:partOf <http://example.org/longshan/resource/east_wing>,
         <http://example.org/longshan/resource/lungshan_temple> ;
     dcterms:source <http://example.org/longshan/resource/source_B> .
-
-<http://example.org/longshan/resource/incense_vendor> a ns1:Facility,
-        ns1:Space ;
-    rdfs:label "Incense Vendor"@en ;
-    ns1:partOf <http://example.org/longshan/resource/front_hall>,
-        <http://example.org/longshan/resource/lungshan_temple> ;
-    dcterms:source <http://example.org/longshan/resource/source_B> ;
-    skos:altLabel "香販賣處" ;
-    schema:description "Shown on the brochure map"@en .
 
 <http://example.org/longshan/resource/investiture_gods> a ns1:LiteraryWork ;
     rdfs:label "Investiture of the Gods"@en ;
@@ -973,18 +1101,6 @@ ns1:madeBy a owl:ObjectProperty ;
     ns1:memberOf <http://example.org/longshan/resource/four_bodhisattvas> ;
     dcterms:source <http://example.org/longshan/resource/source_B> ;
     skos:altLabel "Dayuan Dizang Pusa" .
-
-<http://example.org/longshan/resource/longmen> a ns1:Gate,
-        ns1:Hall,
-        ns1:Space ;
-    rdfs:label "Longmen Hall"@en ;
-    ns1:leadsTo <http://example.org/longshan/resource/courtyard> ;
-    ns1:partOf <http://example.org/longshan/resource/front_hall>,
-        <http://example.org/longshan/resource/lungshan_temple> ;
-    dcterms:source <http://example.org/longshan/resource/source_B> ;
-    skos:altLabel "Dragon Gate",
-        "Longmen" ;
-    schema:description "Entrance, at the east end of the front hall"@en .
 
 <http://example.org/longshan/resource/oracle_interp> a ns1:Facility,
         ns1:Space ;
@@ -1040,6 +1156,10 @@ ns1:CelestialDeity a owl:Class ;
     rdfs:comment "Personifies a star, the sun or the moon."@en ;
     rdfs:subClassOf ns1:Deity .
 
+ns1:Gate a owl:Class ;
+    rdfs:label "Gate"@en ;
+    rdfs:subClassOf ns1:Space .
+
 ns1:GuardianDeity a owl:Class ;
     rdfs:label "Guardian deity"@en ;
     rdfs:comment "Protects temples, the Dharma or a city."@en ;
@@ -1053,26 +1173,17 @@ ns1:Statue a owl:Class ;
     rdfs:label "Statue"@en ;
     rdfs:subClassOf ns1:Artwork .
 
-<http://example.org/longshan/resource/bell_tower> a ns1:Space,
-        ns1:Tower ;
-    rdfs:label "Bell Tower"@en ;
-    ns1:partOf <http://example.org/longshan/resource/east_wing>,
-        <http://example.org/longshan/resource/lungshan_temple> ;
-    dcterms:source <http://example.org/longshan/resource/source_B> ;
-    schema:description "Flat hexagonal sedan-chair roof, the only one of its kind in Taiwan"@en .
-
-<http://example.org/longshan/resource/courtyard> a ns1:Area,
-        ns1:Space ;
-    rdfs:label "Front courtyard"@en ;
-    ns1:leadsTo <http://example.org/longshan/resource/humen>,
-        <http://example.org/longshan/resource/yuantong_hall> ;
-    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
-    dcterms:source <http://example.org/longshan/resource/source_B> ;
-    schema:description "Open area between the front hall and Yuantong Hall where the brochure map draws the Guanyin Incense Burner; the brochure does not name it"@en .
-
 <http://example.org/longshan/resource/dom_career_and_promotion> a ns1:BlessingDomain ;
     rdfs:label "career and promotion"@en ;
     skos:prefLabel "career and promotion"@en .
+
+<http://example.org/longshan/resource/drum_tower> a ns1:Space,
+        ns1:Tower ;
+    rdfs:label "Drum Tower"@en ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple>,
+        <http://example.org/longshan/resource/west_wing> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Flat hexagonal sedan-chair roof, the only one of its kind in Taiwan"@en .
 
 <http://example.org/longshan/resource/four_bodhisattvas> a ns1:DeityGroup,
         ns1:SacredFigure ;
@@ -1099,23 +1210,21 @@ ns1:Statue a owl:Class ;
     dcterms:source <http://example.org/longshan/resource/source_B> ;
     skos:altLabel "觀音菩薩籤詩座" .
 
-<http://example.org/longshan/resource/humen> a ns1:Gate,
-        ns1:Hall,
-        ns1:Space ;
-    rdfs:label "Humen Hall"@en ;
-    ns1:partOf <http://example.org/longshan/resource/front_hall>,
-        <http://example.org/longshan/resource/lungshan_temple> ;
-    dcterms:source <http://example.org/longshan/resource/source_B> ;
-    skos:altLabel "Humen",
-        "Tiger Gate" ;
-    schema:description "Exit, at the west end of the front hall"@en .
-
 <http://example.org/longshan/resource/hung_kunfu> a ns1:Artisan,
         ns1:Person ;
     rdfs:label "Hung Kun-fu"@en ;
     ns1:originatedFrom <http://example.org/longshan/resource/xiamen> ;
     dcterms:source <http://example.org/longshan/resource/source_B> ;
     schema:description "Engraver from Xiamen"@en .
+
+<http://example.org/longshan/resource/incense_vendor> a ns1:Facility,
+        ns1:Space ;
+    rdfs:label "Incense Vendor"@en ;
+    ns1:partOf <http://example.org/longshan/resource/front_hall>,
+        <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "香販賣處" ;
+    schema:description "Shown on the brochure map"@en .
 
 <http://example.org/longshan/resource/li_luhsing> a ns1:Artisan,
         ns1:Person ;
@@ -1143,6 +1252,14 @@ ns1:Bodhisattva a owl:Class ;
     rdfs:label "Bodhisattva"@en ;
     rdfs:subClassOf ns1:Deity .
 
+<http://example.org/longshan/resource/bell_tower> a ns1:Space,
+        ns1:Tower ;
+    rdfs:label "Bell Tower"@en ;
+    ns1:partOf <http://example.org/longshan/resource/east_wing>,
+        <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Flat hexagonal sedan-chair roof, the only one of its kind in Taiwan"@en .
+
 <http://example.org/longshan/resource/dom_childbirth> a ns1:BlessingDomain ;
     rdfs:label "childbirth"@en ;
     skos:prefLabel "childbirth"@en .
@@ -1155,15 +1272,17 @@ ns1:Bodhisattva a owl:Class ;
     rdfs:label "marriage"@en ;
     skos:prefLabel "marriage"@en .
 
-<http://example.org/longshan/resource/huatuo_hall> a ns1:Hall,
+<http://example.org/longshan/resource/longmen> a ns1:Gate,
+        ns1:Hall,
         ns1:Space ;
-    rdfs:label "Huatuo Hall"@en ;
-    ns1:adjacentTo <http://example.org/longshan/resource/wenchang_hall> ;
-    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
-    ns1:recommendedFor <http://example.org/longshan/resource/dom_health>,
-        <http://example.org/longshan/resource/dom_medicine> ;
+    rdfs:label "Longmen Hall"@en ;
+    ns1:leadsTo <http://example.org/longshan/resource/courtyard> ;
+    ns1:partOf <http://example.org/longshan/resource/front_hall>,
+        <http://example.org/longshan/resource/lungshan_temple> ;
     dcterms:source <http://example.org/longshan/resource/source_B> ;
-    schema:description "East side hall next to the rear hall"@en .
+    skos:altLabel "Dragon Gate",
+        "Longmen" ;
+    schema:description "Entrance, at the east end of the front hall"@en .
 
 <http://example.org/longshan/resource/mazu> a ns1:Deity,
         ns1:SacredFigure ;
@@ -1179,6 +1298,15 @@ ns1:Bodhisattva a owl:Class ;
     skos:altLabel "Mazu",
         "Tianhou" .
 
+<http://example.org/longshan/resource/souvenir_shop> a ns1:Facility,
+        ns1:Space ;
+    rdfs:label "Souvenir shop"@en ;
+    ns1:adjacentTo <http://example.org/longshan/resource/humen> ;
+    ns1:partOf <http://example.org/longshan/resource/front_hall>,
+        <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Just before the Tiger Gate exit"@en .
+
 <http://example.org/longshan/resource/wu_wenchang> a ns1:DeityGroup,
         ns1:SacredFigure ;
     rdfs:label "Wu Wenchang"@en ;
@@ -1186,15 +1314,6 @@ ns1:Bodhisattva a owl:Class ;
     skos:altLabel "five Wenchang",
         "five Wenchang deities" ;
     schema:description "The five Wenchang deities of Daoism"@en .
-
-<http://example.org/longshan/resource/yuelao_hall> a ns1:Hall,
-        ns1:Space ;
-    rdfs:label "Yuelao Hall"@en ;
-    ns1:adjacentTo <http://example.org/longshan/resource/guansheng_hall> ;
-    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
-    ns1:recommendedFor <http://example.org/longshan/resource/dom_marriage> ;
-    dcterms:source <http://example.org/longshan/resource/source_B> ;
-    schema:description "West side hall next to the rear hall"@en .
 
 ns1:Area a owl:Class ;
     rdfs:label "Area"@en ;
@@ -1223,15 +1342,24 @@ ns1:GeographicPlace a owl:Class ;
     rdfs:comment "A town, region or site outside the temple."@en ;
     rdfs:subClassOf schema:Place .
 
-<http://example.org/longshan/resource/west_wing> a ns1:Area,
+<http://example.org/longshan/resource/huatuo_hall> a ns1:Hall,
         ns1:Space ;
-    rdfs:label "West wing"@en ;
-    ns1:hasPart <http://example.org/longshan/resource/drum_tower>,
-        <http://example.org/longshan/resource/kaishan_hall>,
-        <http://example.org/longshan/resource/taisui_hall>,
-        <http://example.org/longshan/resource/west_chamber> ;
+    rdfs:label "Huatuo Hall"@en ;
+    ns1:adjacentTo <http://example.org/longshan/resource/wenchang_hall> ;
     ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
-    dcterms:source <http://example.org/longshan/resource/source_B> .
+    ns1:recommendedFor <http://example.org/longshan/resource/dom_health>,
+        <http://example.org/longshan/resource/dom_medicine> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "East side hall next to the rear hall"@en .
+
+<http://example.org/longshan/resource/side_gate> a ns1:Gate,
+        ns1:Space ;
+    rdfs:label "Side gate (Yue Lao side)"@en ;
+    ns1:adjacentTo <http://example.org/longshan/resource/yuelao_hall> ;
+    ns1:leadsTo <http://example.org/longshan/resource/restroom> ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_TOUR> ;
+    schema:description "Side gate on the Yue Lao Hall side of the temple, leading toward the restroom"@en .
 
 ns1:ArchitecturalElement a owl:Class ;
     rdfs:label "Architectural element"@en ;
@@ -1243,10 +1371,14 @@ ns1:DeityGroup a owl:Class ;
     rdfs:comment "A named set of deities, enshrined together or grouped by tradition."@en ;
     rdfs:subClassOf ns1:SacredFigure .
 
-ns1:Facility a owl:Class ;
-    rdfs:label "Facility"@en ;
-    rdfs:comment "A visitor service point: information desk, oracle seat, donation booth."@en ;
-    rdfs:subClassOf ns1:Space .
+<http://example.org/longshan/resource/courtyard> a ns1:Area,
+        ns1:Space ;
+    rdfs:label "Front courtyard"@en ;
+    ns1:leadsTo <http://example.org/longshan/resource/humen>,
+        <http://example.org/longshan/resource/yuantong_hall> ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Open area between the front hall and Yuantong Hall where the brochure map draws the Guanyin Incense Burner; the brochure does not name it"@en .
 
 <http://example.org/longshan/resource/east_wing> a ns1:Area,
         ns1:Space ;
@@ -1258,6 +1390,33 @@ ns1:Facility a owl:Class ;
     ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
     dcterms:source <http://example.org/longshan/resource/source_B> .
 
+<http://example.org/longshan/resource/humen> a ns1:Gate,
+        ns1:Hall,
+        ns1:Space ;
+    rdfs:label "Humen Hall"@en ;
+    ns1:adjacentTo <http://example.org/longshan/resource/souvenir_shop> ;
+    ns1:partOf <http://example.org/longshan/resource/front_hall>,
+        <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Humen",
+        "Tiger Gate" ;
+    schema:description "Exit, at the west end of the front hall"@en .
+
+<http://example.org/longshan/resource/west_wing> a ns1:Area,
+        ns1:Space ;
+    rdfs:label "West wing"@en ;
+    ns1:hasPart <http://example.org/longshan/resource/drum_tower>,
+        <http://example.org/longshan/resource/kaishan_hall>,
+        <http://example.org/longshan/resource/taisui_hall>,
+        <http://example.org/longshan/resource/west_chamber> ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+ns1:Temple a owl:Class ;
+    rdfs:label "Temple"@en ;
+    rdfs:subClassOf ns1:Space,
+        schema:PlaceOfWorship .
+
 <http://example.org/longshan/resource/sanchuan_hall> a ns1:Hall,
         ns1:Space ;
     rdfs:label "Sanchuan Hall"@en ;
@@ -1267,37 +1426,34 @@ ns1:Facility a owl:Class ;
     dcterms:source <http://example.org/longshan/resource/source_B> ;
     schema:description "Central part of the front hall, along the street"@en .
 
-ns1:SourceDocument a owl:Class ;
-    rdfs:label "Source document"@en ;
-    rdfs:subClassOf prov:Entity,
-        schema:CreativeWork .
-
-ns1:Temple a owl:Class ;
-    rdfs:label "Temple"@en ;
-    rdfs:subClassOf ns1:Space,
-        schema:PlaceOfWorship .
+ns1:Facility a owl:Class ;
+    rdfs:label "Facility"@en ;
+    rdfs:comment "A visitor service point: information desk, oracle seat, donation booth."@en ;
+    rdfs:subClassOf ns1:Space .
 
 ns1:Person a owl:Class ;
     rdfs:label "Person"@en ;
     rdfs:subClassOf foaf:Person,
         schema:Person .
 
+ns1:SourceDocument a owl:Class ;
+    rdfs:label "Source document"@en ;
+    rdfs:subClassOf prov:Entity,
+        schema:CreativeWork .
+
+<http://example.org/longshan/resource/yuelao_hall> a ns1:Hall,
+        ns1:Space ;
+    rdfs:label "Yuelao Hall"@en ;
+    ns1:adjacentTo <http://example.org/longshan/resource/guansheng_hall>,
+        <http://example.org/longshan/resource/side_gate> ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
+    ns1:recommendedFor <http://example.org/longshan/resource/dom_marriage> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "West side hall next to the rear hall"@en .
+
 ns1:Claim a owl:Class ;
     rdfs:label "Claim"@en ;
     rdfs:comment "A value stated by one source, kept separate when sources disagree."@en .
-
-<http://example.org/longshan/resource/front_hall> a ns1:Hall,
-        ns1:Space ;
-    rdfs:label "Front hall"@en ;
-    ns1:hasPart <http://example.org/longshan/resource/guanyin_oracle_seat>,
-        <http://example.org/longshan/resource/humen>,
-        <http://example.org/longshan/resource/incense_vendor>,
-        <http://example.org/longshan/resource/longmen>,
-        <http://example.org/longshan/resource/sanchuan_hall>,
-        <http://example.org/longshan/resource/visitor_center> ;
-    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
-    dcterms:source <http://example.org/longshan/resource/source_B> ;
-    schema:description "11 chambers comprising the Sanchuan Hall, Longmen Hall and Humen Hall; standard sanchuan layout with a sichui roof with hanging gable and a hip roof with eight eaves"@en .
 
 <http://example.org/longshan/resource/guansheng_hall> a ns1:Hall,
         ns1:Space ;
@@ -1309,6 +1465,20 @@ ns1:Claim a owl:Class ;
     ns1:recommendedFor <http://example.org/longshan/resource/dom_business> ;
     dcterms:source <http://example.org/longshan/resource/source_B> ;
     schema:description "West section of the rear hall"@en .
+
+<http://example.org/longshan/resource/front_hall> a ns1:Hall,
+        ns1:Space ;
+    rdfs:label "Front hall"@en ;
+    ns1:hasPart <http://example.org/longshan/resource/guanyin_oracle_seat>,
+        <http://example.org/longshan/resource/humen>,
+        <http://example.org/longshan/resource/incense_vendor>,
+        <http://example.org/longshan/resource/longmen>,
+        <http://example.org/longshan/resource/sanchuan_hall>,
+        <http://example.org/longshan/resource/souvenir_shop>,
+        <http://example.org/longshan/resource/visitor_center> ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "11 chambers comprising the Sanchuan Hall, Longmen Hall and Humen Hall; standard sanchuan layout with a sichui roof with hanging gable and a hip roof with eight eaves"@en .
 
 <http://example.org/longshan/resource/wenchang_hall> a ns1:Hall,
         ns1:Space ;
@@ -1351,6 +1521,15 @@ ns1:BlessingDomain a owl:Class ;
     rdfs:label "Blessing domain"@en ;
     rdfs:comment "A life area worshippers pray about: learning, marriage, childbirth, health."@en ;
     rdfs:subClassOf skos:Concept .
+
+ns1:TourScene a owl:Class ;
+    rdfs:label "Tour scene"@en ;
+    rdfs:comment "One iStaging LiveTour panorama; linked to the Space it shows with lst:depictsSpace."@en ;
+    rdfs:subClassOf schema:CreativeWork .
+
+<http://example.org/longshan/resource/source_TOUR> a ns1:SourceDocument ;
+    rdfs:label "Team iStaging LiveTour: panorama names and locations (2026-12-09)"@en ;
+    ns1:sourceTag "TOUR" .
 
 <http://example.org/longshan/resource/rear_hall> a ns1:Hall,
         ns1:Space ;
@@ -1424,6 +1603,8 @@ ns1:Space a owl:Class ;
         <http://example.org/longshan/resource/oracle_interp>,
         <http://example.org/longshan/resource/rear_hall>,
         <http://example.org/longshan/resource/sanchuan_hall>,
+        <http://example.org/longshan/resource/side_gate>,
+        <http://example.org/longshan/resource/souvenir_shop>,
         <http://example.org/longshan/resource/taisui_hall>,
         <http://example.org/longshan/resource/tianshang_hall>,
         <http://example.org/longshan/resource/visitor_center>,
