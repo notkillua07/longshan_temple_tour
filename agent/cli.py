@@ -21,6 +21,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--mode", choices=["cag", "rag", "graphrag"], default="cag")
     p.add_argument("--scene", default=None, help="scene id from tour/scenes.json, e.g. guansheng-yuelao-hall")
     p.add_argument("--context-only", action="store_true", help="print what RAG/GraphRAG retrieve, without the LLM")
+    p.add_argument("--llm", choices=["local", "gemini"], default="local", help="answer with the local model (default) or the optional Gemini backend")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
 
@@ -31,10 +32,11 @@ def main(argv: list[str] | None = None) -> int:
     from agent.engines import get_engine
     from agent.llm import get_llm
 
-    get_llm()  # prints device, dtype and memory
-    engine = get_engine(args.mode)
-    print(f"Engine '{args.mode}' ready in {time.perf_counter() - t0:.1f} s (model load included)")
-    if args.mode == "cag":
+    if args.llm == "local":
+        get_llm()  # prints device, dtype and memory
+    engine = get_engine(args.mode, args.llm)
+    print(f"Engine '{args.mode}' on {args.llm} ready in {time.perf_counter() - t0:.1f} s (model load included)")
+    if args.mode == "cag" and args.llm == "local":
         print(
             f"CAG: knowledge {engine.knowledge_len} tokens; cache file {engine.cache_path} "
             f"({engine.cache_bytes / 1024**2:.1f} MB, {'loaded from disk' if engine.cache_from_disk else 'built now'} "
@@ -52,7 +54,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"scenes: {r.scenes}")
         print(f"sources: {r.sources}")
         print(f"latency: {r.latency_ms} ms")
-        if args.mode == "cag":
+        if args.llm == "gemini":
+            print(f"gemini usage: {engine.llm.last_usage}")
+        if args.mode == "cag" and args.llm == "local":
             print(f"cache length after answer: {engine.cache_length} (knowledge length {engine.knowledge_len})")
     return 0
 

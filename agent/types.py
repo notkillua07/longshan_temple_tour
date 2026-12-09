@@ -28,6 +28,7 @@ class AgentResult:
     refused: bool = False
     clarify: bool = False
     latency_ms: int = 0
+    llm: str = "local"  # local | gemini | none (claims, refusal, clarify need no LLM)
 
     def to_dict(self) -> dict:
         return asdict(self)

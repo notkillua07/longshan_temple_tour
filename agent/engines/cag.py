@@ -181,3 +181,52 @@ class CAGEngine:
 
 def _safe(model_name: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "--", model_name)
+
+
+class GeminiCAGEngine:
+    """CAG on the Gemini backend: the same knowledge, cached on Google's side.
+
+    Explicit context caching when the API key allows it (the knowledge is uploaded once, each
+    question refers to the cache by name: the hosted counterpart of the local KV cache); otherwise
+    implicit caching, where the knowledge goes in the system instruction on every call and Gemini
+    reuses the repeated prefix itself (`llm.last_usage["cached_tokens"]`). The cache can't be
+    inspected or cropped, so the local CAGEngine remains the paper's reference implementation.
+    """
+
+    name = "cag"
+
+    def __init__(self, llm=None, kb: KnowledgeBase | None = None, kg: KnowledgeGraph | None = None):
+        from agent.gemini import GeminiKnowledgeCache, get_gemini
+
+        self.llm = llm or get_gemini()
+        self.kb = kb or get_kb()
+        self.kg = kg or get_kg()
+        self.knowledge = self.kb.cag_knowledge()
+        self.system = CAG_SYSTEM.format(knowledge=self.knowledge)
+        key = hashlib.sha256(f"{self.llm.model_name}\n{self.system}".encode("utf-8")).hexdigest()[:16]
+        self.cache = GeminiKnowledgeCache(self.llm, self.system, key)
+        print(f"Gemini CAG: {self.llm.model_name}, {self.cache.mode} context caching"
+              + (f" (explicit not available: {self.cache.reason})" if self.cache.reason else f" ({self.cache.name})"), flush=True)
+
+    def answer(self, question: str, scene: str | None = None, history: list[Turn] | None = None) -> AgentResult:
+        t0 = time.perf_counter()
+        user = {"role": "user", "content": user_message(question, scene_context(self.kg, scene))}
+        raw = None
+        if self.cache.mode == "explicit" and self.cache.ensure():
+            try:
+                raw = self.llm.chat([user], cached_content=self.cache.name)
+            except Exception:  # cache expired or deleted: recreate once, else fall back
+                self.cache.invalidate()
+                if self.cache.ensure():
+                    raw = self.llm.chat([user], cached_content=self.cache.name)
+        if raw is None:
+            raw = self.llm.chat([{"role": "system", "content": self.system}, user])
+        text, sources = finalize(raw, self.kb, allowed=None, fallback=self.kb.best_chunk_tags(raw))
+        linked = self.kg.link(question).ids + self.kg.link(raw).ids
+        return AgentResult(
+            answer=text,
+            engine="cag",
+            scenes=self.kg.scenes_for(list(dict.fromkeys(linked))),
+            sources=sources,
+            latency_ms=int((time.perf_counter() - t0) * 1000),
+        )

@@ -38,6 +38,8 @@ def pick_dtype(device: str) -> torch.dtype:
 
 
 class LLM:
+    backend = "local"
+
     def __init__(self, model_name: str, load_4bit: bool = False, hf_token: str | None = None, device: str | None = None):
         from transformers import AutoModelForCausalLM, AutoTokenizer
 

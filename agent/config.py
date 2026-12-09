@@ -36,6 +36,10 @@ class Settings:
     offtopic_embed_threshold: float
     api_url: str
     preload_model: bool = True
+    gemini_api_key: str | None = None
+    gemini_model: str = "gemini-3.6-flash"
+    answer_llm: str = "local"  # default backend for /ask: local | gemini
+    gemini_max_wait: float = 0.0  # seconds to wait out Gemini rate limits before giving up
 
     # Paths inside KG_DIR
     @property
@@ -91,6 +95,10 @@ def load_settings() -> Settings:
         offtopic_embed_threshold=float(os.getenv("OFFTOPIC_EMBED_THRESHOLD") or 0.35),
         api_url=os.getenv("API_URL") or "http://localhost:8000",
         preload_model=_bool(os.getenv("AGENT_PRELOAD"), default=True),
+        gemini_api_key=os.getenv("GEMINI_API_KEY") or None,
+        gemini_model=os.getenv("GEMINI_MODEL") or "gemini-3.6-flash",
+        answer_llm=(os.getenv("ANSWER_LLM") or "local").strip().lower(),
+        gemini_max_wait=float(os.getenv("GEMINI_MAX_WAIT") or 0),
     )
 
 

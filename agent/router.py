@@ -184,12 +184,12 @@ class Router:
         self.sessions: dict[str, Session] = defaultdict(Session)
         self._lock = threading.Lock()
 
-    def engine(self, name: str):
+    def engine(self, name: str, llm: str = "local"):
         if self._engines is not None:
-            return self._engines[name]
+            return self._engines.get((name, llm)) or self._engines[name]
         from agent.engines import get_engine
 
-        return get_engine(name)
+        return get_engine(name, llm)
 
     # ------------------------------------------------------------------ decide
     def decide(self, question: str, scene: str | None = None, mode: str = "auto", history: list[Turn] | None = None, pending: str | None = None) -> Decision:
@@ -249,8 +249,9 @@ class Router:
         return Decision(7, "cag", engine_q, link, sim, f"resolved by {resolved_by}" if resolved_by else "")
 
     # ------------------------------------------------------------------ answer
-    def ask(self, question: str, scene: str | None = None, mode: str = "auto", session_id: str | None = None) -> AgentResult:
+    def ask(self, question: str, scene: str | None = None, mode: str = "auto", session_id: str | None = None, llm: str | None = None) -> AgentResult:
         t0 = time.perf_counter()
+        llm = (llm or settings.answer_llm or "local").lower()
         session = self.sessions[session_id] if session_id else Session()
         pending = session.pending if mode == "auto" else None
         d = self.decide(question, scene, mode, session.turns, pending)
@@ -267,10 +268,13 @@ class Router:
             text = claims_answer(self.kg, prop, claims) + "\n\nSources: " + ", ".join(f"[{t}]" for t in tags)
             result = AgentResult(answer=text, engine="claims", sources=tags, scenes=self.kg.scenes_for(CLAIM_SCENE_NODES[prop]))
         else:
-            result = self.engine(d.route).answer(d.question, scene, session.turns)
+            result = self.engine(d.route, llm).answer(d.question, scene, session.turns)
+            result.llm = llm
             if mode == "auto" and LOCATION_RE.search(question):
                 add_location(self.kg, self.kb, result, d.link)
 
+        if d.route in ("refusal", "clarify", "claims"):
+            result.llm = "none"
         result.latency_ms = int((time.perf_counter() - t0) * 1000)
         if session_id:
             with self._lock:

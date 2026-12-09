@@ -76,7 +76,12 @@ def user_message(question: str, scene_text: str) -> str:
     return question
 
 
-SOURCES_LINE_RE = re.compile(r"^\s*\**\s*(sources?|references?|citations?)\s*\**\s*[:：]", re.I)
+DONT_KNOW_RE = re.compile(
+    r"\b(i don'?t know|i do not know|does not (contain|mention|say|cover)|doesn'?t (contain|mention|say|cover)|"
+    r"no information (about|on)|not (mentioned|covered|stated) in)\b",
+    re.I,
+)
+SOURCES_LINE_RE =re.compile(r"^\s*\**\s*(sources?|references?|citations?)\s*\**\s*[:：]", re.I)
 
 
 def finalize(raw: str, kb: KnowledgeBase, allowed: list[str] | None, fallback: list[str] | None = None, use_cited: bool = True) -> tuple[str, list[str]]:
@@ -97,6 +102,8 @@ def finalize(raw: str, kb: KnowledgeBase, allowed: list[str] | None, fallback: l
     body = re.sub(r"[ \t]+([.,;:!?])", r"\1", body)
     body = re.sub(r"[ \t]{2,}", " ", body).strip()
     sources = kb.order_tags(cited) or kb.order_tags(fallback or [])
+    if DONT_KNOW_RE.search(body) and len(body) < 300:
+        sources = []  # an "I don't know" used no fact, so it cites none
     if not body:
         body = "I don't know; the temple knowledge doesn't cover that."
         sources = []

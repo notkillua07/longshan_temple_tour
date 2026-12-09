@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 from agent.config import settings
 from agent.kg import get_kg
 from agent.knowledge import get_kb
+from agent.gemini import gemini_available
 from agent.llm import llm_status
 from agent.router import Router
 from agent.types import EngineUnavailable
@@ -34,6 +35,7 @@ class AskRequest(BaseModel):
     scene: str | None = None
     mode: Literal["auto", "cag", "rag", "graphrag"] = "auto"
     session_id: str | None = None
+    llm: Literal["local", "gemini"] | None = None  # extension: answer with the optional Gemini backend
 
 
 class AskResponse(BaseModel):
@@ -45,30 +47,40 @@ class AskResponse(BaseModel):
     refused: bool
     clarify: bool
     latency_ms: int
+    llm: Literal["local", "gemini", "none"] = "local"
 
 
-state: dict = {"router": None, "warmup": "not started", "cag_tokens": None}
+state: dict = {"router": None, "warmup": "not started", "cag_tokens": None, "gemini_cache": None}
 
 
-def _warm_up() -> None:
-    """Load the model and build/load the CAG cache, so the first question is fast."""
+def _warm_up(local: bool, gemini: bool) -> None:
+    """Prepare the CAG caches so the first question is fast: the local KV cache (loads the model)
+    and/or the Gemini context cache."""
     state["warmup"] = "loading"
-    try:
-        from agent.engines import get_engine
+    errors = []
+    from agent.engines import get_engine
 
-        cag = get_engine("cag")
-        state["cag_tokens"] = cag.knowledge_len
-        state["warmup"] = "ready"
-    except Exception as exc:  # the server stays up; /health shows the error
-        state["warmup"] = f"failed: {type(exc).__name__}: {exc}"
-        log.exception("Warm-up failed")
+    if gemini:
+        try:
+            eng = get_engine("cag", "gemini")
+            state["gemini_cache"] = eng.cache.mode + (f" ({eng.cache.reason})" if eng.cache.reason else "")
+        except Exception as exc:
+            errors.append(f"gemini: {type(exc).__name__}: {exc}")
+    if local:
+        try:
+            state["cag_tokens"] = get_engine("cag", "local").knowledge_len
+        except Exception as exc:  # the server stays up; /health shows the error
+            errors.append(f"local: {type(exc).__name__}: {exc}")
+            log.exception("Local warm-up failed")
+    state["warmup"] = "ready" if not errors else "failed: " + "; ".join(errors)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     state["router"] = Router()
-    if settings.preload_model:
-        threading.Thread(target=_warm_up, name="warm-up", daemon=True).start()
+    gemini = settings.answer_llm == "gemini" and gemini_available()
+    if settings.preload_model or gemini:
+        threading.Thread(target=_warm_up, args=(settings.preload_model, gemini), name="warm-up", daemon=True).start()
     yield
 
 
@@ -90,7 +102,7 @@ def router() -> Router:
 @app.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest) -> AskResponse:
     try:
-        result = router().ask(req.question, req.scene, req.mode, req.session_id)
+        result = router().ask(req.question, req.scene, req.mode, req.session_id, req.llm)
     except EngineUnavailable as exc:
         raise HTTPException(status_code=503, detail=f"{exc} Questions about opening hours, incense and the bell and drum still work.")
     return AskResponse(**result.to_dict())
@@ -112,6 +124,10 @@ def health() -> dict:
         "kg_triples": get_kg().full_triple_count,
         "kg_resource_triples": len(get_kg().graph),
         "kb_chunks": len(get_kb().chunks),
+        "answer_llm_default": settings.answer_llm,
+        "gemini_available": gemini_available(),
+        "gemini_model": settings.gemini_model if gemini_available() else None,
+        "gemini_cache": state["gemini_cache"],
     }
 
 

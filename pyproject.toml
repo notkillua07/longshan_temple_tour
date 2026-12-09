@@ -19,6 +19,7 @@ dependencies = [
     "sentence-transformers>=3.3",
     "bert-score>=0.3.13",
     "pandas>=2.2",
+    "google-genai>=1.55",
 ]
 
 [dependency-groups]

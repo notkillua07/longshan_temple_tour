@@ -22,6 +22,16 @@ from agent.types import AgentResult, Turn
 GRAPH_SYSTEM = RULES + "\n- The facts below come from the temple's knowledge graph. Answer only from them."
 DEICTIC = {"this", "here", "these", "that", "she", "he", "her", "him", "they", "them", "it"}
 MAX_HOPS = 12
+# Question words naming an ontology class whose members become seeds
+CLASS_WORDS = {
+    "bodhisattva": "Bodhisattva",
+    "buddha": "Buddha",
+    "artisan": "Artisan",
+    "festival": "Festival",
+    "tower": "Tower",
+    "gate": "Gate",
+    "statue": "Statue",
+}
 
 
 @dataclass
@@ -79,13 +89,33 @@ class GraphRAGEngine:
                     seeds.append(e.s)
                     rec_chains.append([e])
         qwords = set(words(question))
+        # a class named in the question ("which bodhisattvas ...") seeds all its members
+        for w in qwords:
+            cls = CLASS_WORDS.get(w) or CLASS_WORDS.get(w[:-1] if w.endswith("s") else w)
+            if cls:
+                seeds += sorted(n for n, t in kg.types.items() if cls in t)
         if scene in kg.scene_by_id and (not seeds or qwords & DEICTIC):
             seeds += [s for s in kg.scene_spaces(scene) if s != "lungshan_temple"] or kg.scene_spaces(scene)
         if not seeds:
-            scores = np.asarray(self._node_bm25.get_scores(bm25_tokens(question))) if bm25_tokens(question) else np.zeros(1)
-            if scores.max(initial=0) > 0:
-                seeds = [self._node_ids[i] for i in np.argsort(-scores)[:2] if scores[i] > 0]
+            seeds = self._fallback_seeds(question)
         return list(dict.fromkeys(seeds)), rec_chains
+
+    def _fallback_seeds(self, question: str) -> list[str]:
+        """Nothing linked ("the sea goddess"): take the entities named in the best-matching KB passage
+        (the KB says who the sea goddess is), else the nodes whose label/description match best."""
+        hits = self.kb.retrieve(question, 1)
+        if hits:
+            chunk = hits[0][0]
+            ids = [e.id for e in self.kg.link(chunk.text).entities if e.id not in self.kg.hubs]
+            # keep the order of first appearance in the passage, at most 3 seeds
+            ids.sort(key=lambda n: chunk.text.lower().find(self.kg.label(n).lower().split()[0]))
+            if ids:
+                return ids[:3]
+        toks = bm25_tokens(question)
+        scores = np.asarray(self._node_bm25.get_scores(toks)) if toks else np.zeros(1)
+        if scores.max(initial=0) > 0:
+            return [self._node_ids[i] for i in np.argsort(-scores)[:2] if scores[i] > 0]
+        return []
 
     def retrieve(self, question: str, scene: str | None = None) -> GraphContext:
         kg = self.kg
