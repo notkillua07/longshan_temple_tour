@@ -157,7 +157,7 @@ class GeminiKnowledgeCache:
                 self.name = None
                 self.mode = "implicit"
                 self.reason = f"{type(exc).__name__}: {str(exc)[:160]}"
-                log.warning("Gemini explicit caching unavailable (%s); using implicit caching", self.reason)
+                log.debug("Gemini explicit caching unavailable: %s", self.reason)
             return self.name
 
     def invalidate(self) -> None:

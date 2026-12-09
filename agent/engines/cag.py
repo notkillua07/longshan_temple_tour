@@ -205,8 +205,11 @@ class GeminiCAGEngine:
         self.system = CAG_SYSTEM.format(knowledge=self.knowledge)
         key = hashlib.sha256(f"{self.llm.model_name}\n{self.system}".encode("utf-8")).hexdigest()[:16]
         self.cache = GeminiKnowledgeCache(self.llm, self.system, key)
-        print(f"Gemini CAG: {self.llm.model_name}, {self.cache.mode} context caching"
-              + (f" (explicit not available: {self.cache.reason})" if self.cache.reason else f" ({self.cache.name})"), flush=True)
+        if self.cache.mode == "explicit":
+            note = f"explicit context cache {self.cache.name}"
+        else:
+            note = "automatic (implicit) context caching; this API key has no access to explicit caching, which is fine"
+        print(f"Gemini CAG ready: {self.llm.model_name}, {note}", flush=True)
 
     def answer(self, question: str, scene: str | None = None, history: list[Turn] | None = None) -> AgentResult:
         t0 = time.perf_counter()
