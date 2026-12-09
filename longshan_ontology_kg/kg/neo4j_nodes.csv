@@ -1,0 +1,118 @@
+id,label,type,aliases,mapNumber,description
+amitabha,Amitābha Buddha,Buddha,,,One of the Three Sages in the West
+bell_tower,Bell Tower,Tower,,,"Flat hexagonal sedan-chair roof, the only one of its kind in Taiwan"
+bronze_pillars,Forged bronze dragon pillars,ArchitecturalElement,,,"A pair with curling dragon patterns, unique to Taiwan, in front of the Sanchuan Hall"
+caisson,Spiral caisson ceiling,ArchitecturalElement,,,"Nail-free, held by dougong brackets and 8 dragon-head patterns; symbolizes the Wheel of Fortune"
+chang_tienfa,Chang Tien-fa,Artisan,,,Cut-and-paste artisan
+chen_lai_zhang,"Chen, Lai, Zhang Exploration Company",Organization,,,"Formed by people from three counties in Quanzhou (Jinan, Nanan, Huian) and from Tongan"
+chenghuang,Chenghuang Ye,GuardianDeity,,12,
+chitou,Chitou Furen,DeifiedHuman,,19,
+copper_pillar,Molded Copper Pillar With Dragon Patterns,ArchitecturalElement,,,Only molded copper pillar with dragon patterns in Taiwan; at the entrance in front of the Sanchuan Hall
+courtyard,Front courtyard,Area,,,Open area between the front hall and Yuantong Hall where the brochure map draws the Guanyin Incense Burner; the brochure does not name it
+da_kui,Da Kui Xingjun,CelestialDeity,Wenkui Fuzi|Kui Xing,7,
+daoming,Daoming,Deity,,,Attendant god of Ksitigarbha
+dom_business,business,BlessingDomain,,,
+dom_career_and_promotion,career and promotion,BlessingDomain,,,
+dom_childbirth,childbirth,BlessingDomain,,,
+dom_commerce,commerce,BlessingDomain,,,
+dom_fishing,fishing,BlessingDomain,,,
+dom_good_fortune,good fortune,BlessingDomain,,,
+dom_harvest,harvest,BlessingDomain,,,
+dom_health,health,BlessingDomain,,,
+dom_learning,learning,BlessingDomain,,,
+dom_literary_careers,literary careers,BlessingDomain,,,
+dom_marriage,marriage,BlessingDomain,,,
+dom_medicine,medicine,BlessingDomain,,,
+dom_rain_for_farmers,rain for farmers,BlessingDomain,,,
+dom_safety,safety,BlessingDomain,,,
+dom_shipping,shipping,BlessingDomain,,,
+dom_weather,weather,BlessingDomain,,,
+dom_writing,writing,BlessingDomain,,,
+donation_booth,Donation Booth,Facility,,,
+drum_tower,Drum Tower,Tower,,,"Flat hexagonal sedan-chair roof, the only one of its kind in Taiwan"
+east_chamber,East Chamber,Area,,,
+east_wing,East wing,Area,,,
+eighteen_arhats,Eighteen Arhats,DeityGroup,Eighteen Venerable Sages,6,
+ev_1709,1709 exploration permit,HistoricalEvent,,,"Chen, Lai, Zhang Exploration Company permitted to explore the Taipei Basin"
+ev_1738,1738 founding,HistoricalEvent,,,"Guanyin's spirit divided from the Lungshan Temple in Jinan, Fujian; temple built"
+ev_1815,1815 refurbishment,HistoricalEvent,,,Refurbished after a major earthquake
+ev_1867,1867 refurbishment,HistoricalEvent,,,Refurbished after rainstorm damage
+ev_1919,1919 rebuild,HistoricalEvent,,,Rebuilt after termite damage [B]; Wikipedia dates the rebuild 1919 to 1924 [W1]
+ev_1945,1945 wartime destruction,HistoricalEvent,,,"Main hall totally ruined in World War II [B]; Wikipedia: Taihoku Air Raid, 31 May 1945 [W1]"
+ev_2018,2018 National Historic Monument designation,HistoricalEvent,,,Upgraded to National Historic Monument
+ev_2020,2020 incense ban,HistoricalEvent,,,Incense burning banned from 13 March 2020
+fest_buddha,Buddha's birthday,Festival,,,4th lunar month
+fest_lantern,Lantern Exhibition,Festival,,,Held during the Lunar New Year
+fest_yulan,Zhongyuan Yulan Festival,Festival,,,Listed as intangible cultural heritage in 2013
+four_bodhisattvas,Four major bodhisattvas,DeityGroup,four major bodhisattvas,,Mahayana grouping
+front_hall,Front hall,Hall,,,"11 chambers comprising the Sanchuan Hall, Longmen Hall and Humen Hall; standard sanchuan layout with a sichui roof with hanging gable and a hip roof with eight eaves"
+front_wall_stone,Front wall stone engravings,ArchitecturalElement,,,Stone engravings and inlays on the front wall
+fude,Fudezhengshen,Deity,Tudigong,11,
+great_bell,Bell of the Bell Tower,RitualObject,,,
+guan_yu,Guan Sheng Di Jun,DeifiedHuman,Yunchang,22,
+guansheng_hall,Guan Sheng Di Jun Hall,Hall,,,West section of the rear hall
+guansheng_oracle_seat,Guan Sheng Di Jun Hall Oracle Seat,Facility,關聖帝君籤詩座,,
+guanyin,Guanyin Bodhisattva,Bodhisattva,Guanyin Ma|Guanyin Buddha,1,
+guanyin_burner,Guanyin Incense Burner,RitualObject,,,Shown on the brochure map in the front courtyard
+guanyin_mountain,Guanyin Mountain,GeographicPlace,,,
+guanyin_oracle_seat,Guanyin Bodhisattva Oracle Seat,Facility,觀音菩薩籤詩座,,
+guanyin_statue,Guanyin statue (Yuantong Hall),Statue,,,"Survived the 1945 destruction of the main hall, seated on its lotus seat"
+huatuo,Huatuo Xianshi,DeifiedHuman,Yuanhua,25,
+huatuo_hall,Huatuo Hall,Hall,,,East side hall next to the rear hall
+humen,Humen Hall,Hall,Humen|Tiger Gate,,"Exit, at the west end of the front hall"
+hung_kunfu,Hung Kun-fu,Artisan,,,Engraver from Xiamen
+imperial_road,Yun-Long imperial road,ArchitecturalElement,,,"Cloud dragon carving; figure with seal on the right, bead necklace on the left, carp, shrimps and crabs"
+incense_vendor,Incense Vendor,Facility,香販賣處,,Shown on the brochure map
+investiture_gods,Investiture of the Gods,LiteraryWork,,,
+kaishan_hall,Kaishan Hall,Hall,開山廳,,In the west wing near the Drum Tower
+ksitigarbha,Ksitigarbha Bodhisattva,Bodhisattva,Dayuan Dizang Pusa,23,
+li_luhsing,Li Lu-hsing,Artisan,,,Cast the copper pillar at Taipei Iron Factory
+long_ye,Long Ye,Deity,,13,
+longmen,Longmen Hall,Hall,Longmen|Dragon Gate,,"Entrance, at the east end of the front hall"
+lu_dongbin,Lu Dongbin,Deity,,,Listed among the five Wenchang deities
+lungshan_jinan,"Lungshan Temple, Jinan, Fujian",Temple,,,Ancestral temple of Guanyin's divided spirit
+lungshan_temple,Banka Lungshan Temple,Temple,Lungshan Temple|Longshan Temple|Bangka Lungshan Temple|Banga Lungshan Temple|Lungshan Temple of Manka|Mengjia Longshan Temple,,"Temple in Wanhua, Taipei; main deity Guanyin; National Historic Monument since 2018"
+ma_ye,Ma Ye,Deity,,9,
+mahasthamaprapta,Mahāsthāmaprāpta,Deity,,,One of the Three Sages in the West
+manjusri,Mañjuśrī,Bodhisattva,,2,
+mazu,Tianshang Shengmu,Deity,Mazu|Tianhou,16,
+mingong,Mingong,Deity,,,Attendant god of Ksitigarbha
+monk_fuzhi,Monk Fuzhi,Person,,,Abbot who led the 1919 rebuild
+oracle_interp,Oracle Interpretations,Facility,解籤處,,
+qianliyan,Qianliyan,Deity,,,
+quanzhou,Quanzhou,GeographicPlace,,,
+rear_hall,Rear hall,Hall,back hall,,Double eave roof with single eaves at each side; three shrine sections
+roof_cut_paste,Cut-and-pasted glass flying dragons,ArchitecturalElement,,,Roof decoration
+samantabhadra,Samantabhadra,Bodhisattva,,3,
+samgharama,Samghārāma,GuardianDeity,,5,
+sanchuan_hall,Sanchuan Hall,Hall,,,"Central part of the front hall, along the street"
+sanguan,Sanguan Dadi,Deity,Sanjie Gong,21,
+shakyamuni_statue,Śākyamuni Statue after Completing his Meditation,Statue,釋迦出山像,,
+shier_pozhe,Shier Pozhe,Deity,,20,
+shuixian,Shuixian Zunwang,Deity,,14,
+shunfenger,Shunfenger,Deity,,,
+skanda,Skanda,GuardianDeity,Idaten,4,
+source_B,"Banka Lungshan Temple: A brief introduction (temple brochure, English)",SourceDocument,,,
+source_N4,Focus Taiwan: Longshan Temple to ban incense burning from March 13 (2020-02-28),SourceDocument,,,
+source_T1,Taipei Travel: 10 things to pay attention to when visiting a Taiwanese temple,SourceDocument,,,
+source_T2,Taipei Travel: Lungshan Temple attraction page,SourceDocument,,,
+source_W1,Wikipedia: Longshan Temple (Taipei),SourceDocument,,,
+taisui_hall,Tai Sui Hall,Hall,,,In the west wing
+taiyang,Taiyang Xingjun,CelestialDeity,Taiyang Gong|Rishen,15,
+taiyin,Taiyin Xingjun,CelestialDeity,Yueniang|Yueshen,17,
+three_kingdoms_novel,Romance of the Three Kingdoms,LiteraryWork,,,
+three_sages_west,Three Sages in the West,DeityGroup,,,Mahayana grouping
+tianshang_hall,Tianshang Shengmu Hall,Hall,,,Centre section of the rear hall
+visitor_center,Visitor Information Center,Facility,觀光服務處,,
+wenchang,Wenchang Dijun,Deity,Zitong Dijun,8,
+wenchang_hall,Wenchang Dijun Hall,Hall,,,East section of the rear hall
+west_chamber,West Chamber,Area,,,
+west_wing,West wing,Area,,,
+wu_wenchang,Wu Wenchang,DeityGroup,five Wenchang|five Wenchang deities,,The five Wenchang deities of Daoism
+xiamen,Xiamen,GeographicPlace,,,
+yuantong_hall,Yuantong Hall,Hall,main hall,,"Main hall: double eave roof, verandah, 42 pillars, nail-free spiral caisson"
+yuelao,Yuelao Shenjun,Deity,Yuexia Laoren|Yue Lao,24,
+yuelao_hall,Yuelao Hall,Hall,,,West side hall next to the rear hall
+zhu_xi,Zhu Xi,DeifiedHuman,,,Listed among the five Wenchang deities
+zhusheng,Zhusheng Niang Niang,Deity,Songzi Niang Niang,18,
+ziyang,Ziyang Fuzi,DeifiedHuman,,10,

@@ -1,0 +1,401 @@
+@prefix lst:     <http://example.org/longshan/ontology#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema:  <https://schema.org/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+
+# ======================================================================
+# Longshan Temple Ontology (LST)
+# Domain: Bangka Lungshan Temple, Taipei, for a virtual-tour QA agent.
+# Reused vocabularies: schema.org, FOAF, SKOS, Dublin Core Terms, PROV-O.
+# ======================================================================
+
+<http://example.org/longshan/ontology>
+    a owl:Ontology ;
+    rdfs:label "Longshan Temple Ontology"@en ;
+    dcterms:description "Classes and relations for the halls, deities, artworks, history and visitor facts of Bangka Lungshan Temple, built for a GraphRAG tour agent."@en ;
+    dcterms:created "2026-12-09"^^xsd:date ;
+    owl:versionInfo "1.0" .
+
+# ----------------------------------------------------------------------
+# Classes
+# ----------------------------------------------------------------------
+
+# Places and spaces
+lst:Space a owl:Class ;
+    rdfs:subClassOf schema:Place ;
+    rdfs:label "Space"@en ;
+    rdfs:comment "A physical part of the temple complex a visitor can stand in or look at."@en .
+
+lst:Temple a owl:Class ;
+    rdfs:subClassOf lst:Space , schema:PlaceOfWorship ;
+    rdfs:label "Temple"@en .
+
+lst:Hall a owl:Class ;
+    rdfs:subClassOf lst:Space ;
+    rdfs:label "Hall"@en ;
+    rdfs:comment "A roofed hall or shrine room where figures are enshrined."@en .
+
+lst:Gate a owl:Class ;
+    rdfs:subClassOf lst:Space ;
+    rdfs:label "Gate"@en .
+
+lst:Tower a owl:Class ;
+    rdfs:subClassOf lst:Space ;
+    rdfs:label "Tower"@en .
+
+lst:Area a owl:Class ;
+    rdfs:subClassOf lst:Space ;
+    rdfs:label "Area"@en ;
+    rdfs:comment "An open or partitioned zone: courtyard, wing, chamber."@en .
+
+lst:Facility a owl:Class ;
+    rdfs:subClassOf lst:Space ;
+    rdfs:label "Facility"@en ;
+    rdfs:comment "A visitor service point: information desk, oracle seat, donation booth."@en .
+
+lst:GeographicPlace a owl:Class ;
+    rdfs:subClassOf schema:Place ;
+    rdfs:label "Geographic place"@en ;
+    rdfs:comment "A town, region or site outside the temple."@en .
+
+lst:TourScene a owl:Class ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:label "Tour scene"@en ;
+    rdfs:comment "One iStaging LiveTour panorama; linked to the Space it shows with lst:depictsSpace."@en .
+
+# Sacred figures
+lst:SacredFigure a owl:Class ;
+    rdfs:label "Sacred figure"@en ;
+    rdfs:comment "Anything venerated in the temple: a single deity or a named group of deities."@en .
+
+lst:Deity a owl:Class ;
+    rdfs:subClassOf lst:SacredFigure ;
+    rdfs:label "Deity"@en .
+
+lst:Bodhisattva a owl:Class ;
+    rdfs:subClassOf lst:Deity ;
+    rdfs:label "Bodhisattva"@en .
+
+lst:Buddha a owl:Class ;
+    rdfs:subClassOf lst:Deity ;
+    rdfs:label "Buddha"@en .
+
+lst:GuardianDeity a owl:Class ;
+    rdfs:subClassOf lst:Deity ;
+    rdfs:label "Guardian deity"@en ;
+    rdfs:comment "Protects temples, the Dharma or a city."@en .
+
+lst:CelestialDeity a owl:Class ;
+    rdfs:subClassOf lst:Deity ;
+    rdfs:label "Celestial deity"@en ;
+    rdfs:comment "Personifies a star, the sun or the moon."@en .
+
+lst:DeifiedHuman a owl:Class ;
+    rdfs:subClassOf lst:Deity ;
+    rdfs:label "Deified human"@en ;
+    rdfs:comment "A historical or legendary person later worshipped as a deity."@en .
+
+lst:AttendantDeity a owl:Class ;
+    rdfs:subClassOf lst:Deity ;
+    rdfs:label "Attendant deity"@en ;
+    rdfs:comment "A deity defined by serving or attending another deity."@en ;
+    owl:equivalentClass [
+        a owl:Restriction ;
+        owl:onProperty lst:attendantOf ;
+        owl:someValuesFrom lst:Deity
+    ] .
+
+lst:DeityGroup a owl:Class ;
+    rdfs:subClassOf lst:SacredFigure ;
+    rdfs:label "Deity group"@en ;
+    rdfs:comment "A named set of deities, enshrined together or grouped by tradition."@en .
+
+lst:BlessingDomain a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Blessing domain"@en ;
+    rdfs:comment "A life area worshippers pray about: learning, marriage, childbirth, health."@en .
+
+# Objects and works
+lst:Artwork a owl:Class ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:label "Artwork"@en .
+
+lst:Statue a owl:Class ;
+    rdfs:subClassOf lst:Artwork ;
+    rdfs:label "Statue"@en .
+
+lst:ArchitecturalElement a owl:Class ;
+    rdfs:subClassOf lst:Artwork ;
+    rdfs:label "Architectural element"@en ;
+    rdfs:comment "Pillar, ceiling, roof decoration, carved road or wall."@en .
+
+lst:RitualObject a owl:Class ;
+    rdfs:subClassOf lst:Artwork ;
+    rdfs:label "Ritual object"@en ;
+    rdfs:comment "Bell, drum or incense burner used in worship."@en .
+
+lst:LiteraryWork a owl:Class ;
+    rdfs:subClassOf schema:Book ;
+    rdfs:label "Literary work"@en .
+
+# Agents
+lst:Person a owl:Class ;
+    rdfs:subClassOf schema:Person , foaf:Person ;
+    rdfs:label "Person"@en .
+
+lst:Artisan a owl:Class ;
+    rdfs:subClassOf lst:Person ;
+    rdfs:label "Artisan"@en .
+
+lst:Organization a owl:Class ;
+    rdfs:subClassOf schema:Organization ;
+    rdfs:label "Organization"@en .
+
+# Time
+lst:HistoricalEvent a owl:Class ;
+    rdfs:subClassOf schema:Event ;
+    rdfs:label "Historical event"@en .
+
+lst:Festival a owl:Class ;
+    rdfs:subClassOf schema:Event ;
+    rdfs:label "Festival"@en .
+
+# Provenance and conflicting claims
+lst:SourceDocument a owl:Class ;
+    rdfs:subClassOf prov:Entity , schema:CreativeWork ;
+    rdfs:label "Source document"@en .
+
+lst:Claim a owl:Class ;
+    rdfs:label "Claim"@en ;
+    rdfs:comment "A value stated by one source, kept separate when sources disagree."@en .
+
+# Disjointness (constraint): nothing is both a figure, a space, an artwork or an agent.
+[] a owl:AllDisjointClasses ;
+   owl:members ( lst:SacredFigure lst:Space lst:Artwork lst:Person lst:HistoricalEvent lst:BlessingDomain ) .
+
+# ----------------------------------------------------------------------
+# Object properties
+# ----------------------------------------------------------------------
+
+lst:locatedIn a owl:ObjectProperty ;
+    rdfs:label "located in"@en ;
+    rdfs:range lst:Space ;
+    rdfs:comment "Where something is. Rule R1 propagates it up the partOf chain."@en ;
+    owl:propertyChainAxiom ( lst:locatedIn lst:partOf ) .
+
+lst:enshrinedIn a owl:ObjectProperty ;
+    rdfs:subPropertyOf lst:locatedIn ;
+    rdfs:label "enshrined in"@en ;
+    rdfs:domain lst:SacredFigure ;
+    rdfs:range lst:Hall .
+
+lst:partOf a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "part of"@en ;
+    rdfs:domain lst:Space ;
+    rdfs:range lst:Space ;
+    owl:inverseOf lst:hasPart .
+
+lst:hasPart a owl:ObjectProperty ;
+    rdfs:label "has part"@en .
+
+lst:adjacentTo a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "adjacent to"@en ;
+    rdfs:domain lst:Space ;
+    rdfs:range lst:Space .
+
+lst:leadsTo a owl:ObjectProperty ;
+    rdfs:label "leads to"@en ;
+    rdfs:comment "Visitor walking order between spaces."@en ;
+    rdfs:domain lst:Space ;
+    rdfs:range lst:Space .
+
+lst:attendantOf a owl:ObjectProperty , owl:IrreflexiveProperty ;
+    rdfs:label "attendant of"@en ;
+    rdfs:domain lst:Deity ;
+    rdfs:range lst:Deity ;
+    owl:inverseOf lst:hasAttendant .
+
+lst:hasAttendant a owl:ObjectProperty ;
+    rdfs:label "has attendant"@en .
+
+lst:servantOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf lst:attendantOf ;
+    rdfs:label "servant of"@en .
+
+lst:mountOf a owl:ObjectProperty ;
+    rdfs:label "mount of"@en ;
+    rdfs:comment "An animal deity that is another deity's mount."@en ;
+    rdfs:domain lst:Deity ;
+    rdfs:range lst:Deity .
+
+lst:memberOf a owl:ObjectProperty ;
+    rdfs:label "member of"@en ;
+    rdfs:range lst:DeityGroup .
+
+lst:blessesFor a owl:ObjectProperty ;
+    rdfs:label "blesses for"@en ;
+    rdfs:domain lst:SacredFigure ;
+    rdfs:range lst:BlessingDomain .
+
+lst:recommendedFor a owl:ObjectProperty ;
+    rdfs:label "recommended for"@en ;
+    rdfs:comment "Inferred by rule R2: a hall where a figure blessing this domain is enshrined."@en ;
+    rdfs:domain lst:Hall ;
+    rdfs:range lst:BlessingDomain .
+
+lst:depictsDeity a owl:ObjectProperty ;
+    rdfs:label "depicts deity"@en ;
+    rdfs:domain lst:Statue ;
+    rdfs:range lst:Deity .
+
+lst:madeBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf schema:creator ;
+    rdfs:label "made by"@en ;
+    rdfs:domain lst:Artwork ;
+    rdfs:range lst:Person .
+
+lst:moldMadeBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf lst:madeBy ;
+    rdfs:label "mold made by"@en .
+
+lst:castBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf lst:madeBy ;
+    rdfs:label "cast by"@en .
+
+lst:depictsCharactersFrom a owl:ObjectProperty ;
+    rdfs:label "depicts characters from"@en ;
+    rdfs:domain lst:Artwork ;
+    rdfs:range lst:LiteraryWork .
+
+lst:materialFrom a owl:ObjectProperty ;
+    rdfs:label "material from"@en ;
+    rdfs:domain lst:Artwork ;
+    rdfs:range lst:GeographicPlace .
+
+lst:affected a owl:ObjectProperty ;
+    rdfs:label "affected"@en ;
+    rdfs:domain lst:HistoricalEvent ;
+    rdfs:range lst:Space .
+
+lst:survived a owl:ObjectProperty ;
+    rdfs:label "survived"@en ;
+    rdfs:domain lst:Artwork ;
+    rdfs:range lst:HistoricalEvent .
+
+lst:ledBy a owl:ObjectProperty ;
+    rdfs:label "led by"@en ;
+    rdfs:domain lst:HistoricalEvent ;
+    rdfs:range lst:Person .
+
+lst:participant a owl:ObjectProperty ;
+    rdfs:subPropertyOf schema:attendee ;
+    rdfs:label "participant"@en ;
+    rdfs:domain lst:HistoricalEvent .
+
+lst:spiritDividedFrom a owl:ObjectProperty ;
+    rdfs:label "spirit divided from"@en ;
+    rdfs:comment "The ancestral temple whose deity's spirit was divided and brought here."@en ;
+    rdfs:domain lst:Temple ;
+    rdfs:range lst:Temple .
+
+lst:originatedFrom a owl:ObjectProperty ;
+    rdfs:label "originated from"@en ;
+    rdfs:range lst:GeographicPlace .
+
+lst:hosts a owl:ObjectProperty ;
+    rdfs:label "hosts"@en ;
+    rdfs:domain lst:Temple ;
+    rdfs:range lst:Festival .
+
+lst:depictsSpace a owl:ObjectProperty ;
+    rdfs:label "depicts space"@en ;
+    rdfs:domain lst:TourScene ;
+    rdfs:range lst:Space .
+
+lst:hasClaim a owl:ObjectProperty ;
+    rdfs:label "has claim"@en ;
+    rdfs:range lst:Claim .
+
+lst:claimSource a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:label "claim source"@en ;
+    rdfs:domain lst:Claim ;
+    rdfs:range lst:SourceDocument .
+
+# ----------------------------------------------------------------------
+# Data properties
+# ----------------------------------------------------------------------
+
+lst:mapNumber a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "map number"@en ;
+    rdfs:comment "Number of the figure on the temple brochure map (1 to 25)."@en ;
+    rdfs:domain lst:SacredFigure ;
+    rdfs:range xsd:integer .
+
+lst:year a owl:DatatypeProperty ;
+    rdfs:label "year"@en ;
+    rdfs:comment "Year an event happened or an object was made (Gregorian)."@en ;
+    rdfs:range xsd:gYear .
+
+lst:reignPeriod a owl:DatatypeProperty ;
+    rdfs:label "reign period"@en ;
+    rdfs:domain lst:HistoricalEvent ;
+    rdfs:range xsd:string .
+
+lst:lunarMonth a owl:DatatypeProperty ;
+    rdfs:label "lunar month"@en ;
+    rdfs:domain lst:Festival ;
+    rdfs:range xsd:integer .
+
+lst:pillarCount a owl:DatatypeProperty ;
+    rdfs:label "pillar count"@en ;
+    rdfs:domain lst:Hall ;
+    rdfs:range xsd:integer .
+
+lst:areaPing a owl:DatatypeProperty ;
+    rdfs:label "area (ping)"@en ;
+    rdfs:domain lst:Temple ;
+    rdfs:range xsd:decimal .
+
+lst:facing a owl:DatatypeProperty ;
+    rdfs:label "facing direction"@en ;
+    rdfs:domain lst:Temple ;
+    rdfs:range xsd:string .
+
+lst:heritageStatus a owl:DatatypeProperty ;
+    rdfs:label "heritage status"@en ;
+    rdfs:range xsd:string .
+
+lst:groupSize a owl:DatatypeProperty ;
+    rdfs:label "group size"@en ;
+    rdfs:domain lst:DeityGroup ;
+    rdfs:range xsd:integer .
+
+lst:donationAmount a owl:DatatypeProperty ;
+    rdfs:label "donation amount (dollars)"@en ;
+    rdfs:range xsd:decimal .
+
+lst:claimProperty a owl:DatatypeProperty ;
+    rdfs:label "claim property"@en ;
+    rdfs:domain lst:Claim ;
+    rdfs:range xsd:string .
+
+lst:claimValue a owl:DatatypeProperty ;
+    rdfs:label "claim value"@en ;
+    rdfs:domain lst:Claim ;
+    rdfs:range xsd:string .
+
+lst:sourceTag a owl:DatatypeProperty ;
+    rdfs:label "source tag"@en ;
+    rdfs:domain lst:SourceDocument ;
+    rdfs:range xsd:string .
+
+# Labels, aliases, descriptions and contact data reuse existing terms:
+#   rdfs:label, skos:prefLabel, skos:altLabel, schema:description,
+#   schema:address, schema:telephone, dcterms:source.

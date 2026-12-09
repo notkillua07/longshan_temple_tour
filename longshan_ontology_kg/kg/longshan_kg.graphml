@@ -1,0 +1,2202 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d7" for="edge" attr.name="kind" attr.type="string"/>
+<key id="d6" for="edge" attr.name="relation" attr.type="string"/>
+<key id="d5" for="node" attr.name="description" attr.type="string"/>
+<key id="d4" for="node" attr.name="mapNumber" attr.type="string"/>
+<key id="d3" for="node" attr.name="aliases" attr.type="string"/>
+<key id="d2" for="node" attr.name="type" attr.type="string"/>
+<key id="d1" for="node" attr.name="label" attr.type="string"/>
+<key id="d0" for="node" attr.name="id" attr.type="string"/>
+<graph edgedefault="directed"><node id="dom_good_fortune">
+  <data key="d0">dom_good_fortune</data>
+  <data key="d1">good fortune</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="dom_fishing">
+  <data key="d0">dom_fishing</data>
+  <data key="d1">fishing</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="qianliyan">
+  <data key="d0">qianliyan</data>
+  <data key="d1">Qianliyan</data>
+  <data key="d2">Deity</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="dom_harvest">
+  <data key="d0">dom_harvest</data>
+  <data key="d1">harvest</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="roof_cut_paste">
+  <data key="d0">roof_cut_paste</data>
+  <data key="d1">Cut-and-pasted glass flying dragons</data>
+  <data key="d2">ArchitecturalElement</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Roof decoration</data>
+</node>
+<node id="copper_pillar">
+  <data key="d0">copper_pillar</data>
+  <data key="d1">Molded Copper Pillar With Dragon Patterns</data>
+  <data key="d2">ArchitecturalElement</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Only molded copper pillar with dragon patterns in Taiwan; at the entrance in front of the Sanchuan Hall</data>
+</node>
+<node id="mazu">
+  <data key="d0">mazu</data>
+  <data key="d1">Tianshang Shengmu</data>
+  <data key="d2">Deity</data>
+  <data key="d3">Mazu|Tianhou</data>
+  <data key="d4">16</data>
+  <data key="d5"></data>
+</node>
+<node id="rear_hall">
+  <data key="d0">rear_hall</data>
+  <data key="d1">Rear hall</data>
+  <data key="d2">Hall</data>
+  <data key="d3">back hall</data>
+  <data key="d4"></data>
+  <data key="d5">Double eave roof with single eaves at each side; three shrine sections</data>
+</node>
+<node id="tianshang_hall">
+  <data key="d0">tianshang_hall</data>
+  <data key="d1">Tianshang Shengmu Hall</data>
+  <data key="d2">Hall</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Centre section of the rear hall</data>
+</node>
+<node id="drum_tower">
+  <data key="d0">drum_tower</data>
+  <data key="d1">Drum Tower</data>
+  <data key="d2">Tower</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Flat hexagonal sedan-chair roof, the only one of its kind in Taiwan</data>
+</node>
+<node id="skanda">
+  <data key="d0">skanda</data>
+  <data key="d1">Skanda</data>
+  <data key="d2">GuardianDeity</data>
+  <data key="d3">Idaten</data>
+  <data key="d4">4</data>
+  <data key="d5"></data>
+</node>
+<node id="investiture_gods">
+  <data key="d0">investiture_gods</data>
+  <data key="d1">Investiture of the Gods</data>
+  <data key="d2">LiteraryWork</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="huatuo_hall">
+  <data key="d0">huatuo_hall</data>
+  <data key="d1">Huatuo Hall</data>
+  <data key="d2">Hall</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">East side hall next to the rear hall</data>
+</node>
+<node id="dom_business">
+  <data key="d0">dom_business</data>
+  <data key="d1">business</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="ev_1867">
+  <data key="d0">ev_1867</data>
+  <data key="d1">1867 refurbishment</data>
+  <data key="d2">HistoricalEvent</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Refurbished after rainstorm damage</data>
+</node>
+<node id="ev_1738">
+  <data key="d0">ev_1738</data>
+  <data key="d1">1738 founding</data>
+  <data key="d2">HistoricalEvent</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Guanyin's spirit divided from the Lungshan Temple in Jinan, Fujian; temple built</data>
+</node>
+<node id="taiyang">
+  <data key="d0">taiyang</data>
+  <data key="d1">Taiyang Xingjun</data>
+  <data key="d2">CelestialDeity</data>
+  <data key="d3">Taiyang Gong|Rishen</data>
+  <data key="d4">15</data>
+  <data key="d5"></data>
+</node>
+<node id="ev_2020">
+  <data key="d0">ev_2020</data>
+  <data key="d1">2020 incense ban</data>
+  <data key="d2">HistoricalEvent</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Incense burning banned from 13 March 2020</data>
+</node>
+<node id="ev_1815">
+  <data key="d0">ev_1815</data>
+  <data key="d1">1815 refurbishment</data>
+  <data key="d2">HistoricalEvent</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Refurbished after a major earthquake</data>
+</node>
+<node id="lu_dongbin">
+  <data key="d0">lu_dongbin</data>
+  <data key="d1">Lu Dongbin</data>
+  <data key="d2">Deity</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Listed among the five Wenchang deities</data>
+</node>
+<node id="east_wing">
+  <data key="d0">east_wing</data>
+  <data key="d1">East wing</data>
+  <data key="d2">Area</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="west_wing">
+  <data key="d0">west_wing</data>
+  <data key="d1">West wing</data>
+  <data key="d2">Area</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="amitabha">
+  <data key="d0">amitabha</data>
+  <data key="d1">Amitābha Buddha</data>
+  <data key="d2">Buddha</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">One of the Three Sages in the West</data>
+</node>
+<node id="visitor_center">
+  <data key="d0">visitor_center</data>
+  <data key="d1">Visitor Information Center</data>
+  <data key="d2">Facility</data>
+  <data key="d3">觀光服務處</data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="eighteen_arhats">
+  <data key="d0">eighteen_arhats</data>
+  <data key="d1">Eighteen Arhats</data>
+  <data key="d2">DeityGroup</data>
+  <data key="d3">Eighteen Venerable Sages</data>
+  <data key="d4">6</data>
+  <data key="d5"></data>
+</node>
+<node id="dom_learning">
+  <data key="d0">dom_learning</data>
+  <data key="d1">learning</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="dom_marriage">
+  <data key="d0">dom_marriage</data>
+  <data key="d1">marriage</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="chitou">
+  <data key="d0">chitou</data>
+  <data key="d1">Chitou Furen</data>
+  <data key="d2">DeifiedHuman</data>
+  <data key="d3"></data>
+  <data key="d4">19</data>
+  <data key="d5"></data>
+</node>
+<node id="bell_tower">
+  <data key="d0">bell_tower</data>
+  <data key="d1">Bell Tower</data>
+  <data key="d2">Tower</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Flat hexagonal sedan-chair roof, the only one of its kind in Taiwan</data>
+</node>
+<node id="lungshan_temple">
+  <data key="d0">lungshan_temple</data>
+  <data key="d1">Banka Lungshan Temple</data>
+  <data key="d2">Temple</data>
+  <data key="d3">Lungshan Temple|Longshan Temple|Bangka Lungshan Temple|Banga Lungshan Temple|Lungshan Temple of Manka|Mengjia Longshan Temple</data>
+  <data key="d4"></data>
+  <data key="d5">Temple in Wanhua, Taipei; main deity Guanyin; National Historic Monument since 2018</data>
+</node>
+<node id="guansheng_hall">
+  <data key="d0">guansheng_hall</data>
+  <data key="d1">Guan Sheng Di Jun Hall</data>
+  <data key="d2">Hall</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">West section of the rear hall</data>
+</node>
+<node id="ksitigarbha">
+  <data key="d0">ksitigarbha</data>
+  <data key="d1">Ksitigarbha Bodhisattva</data>
+  <data key="d2">Bodhisattva</data>
+  <data key="d3">Dayuan Dizang Pusa</data>
+  <data key="d4">23</data>
+  <data key="d5"></data>
+</node>
+<node id="dom_writing">
+  <data key="d0">dom_writing</data>
+  <data key="d1">writing</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="source_B">
+  <data key="d0">source_B</data>
+  <data key="d1">Banka Lungshan Temple: A brief introduction (temple brochure, English)</data>
+  <data key="d2">SourceDocument</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="wenchang_hall">
+  <data key="d0">wenchang_hall</data>
+  <data key="d1">Wenchang Dijun Hall</data>
+  <data key="d2">Hall</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">East section of the rear hall</data>
+</node>
+<node id="hung_kunfu">
+  <data key="d0">hung_kunfu</data>
+  <data key="d1">Hung Kun-fu</data>
+  <data key="d2">Artisan</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Engraver from Xiamen</data>
+</node>
+<node id="shier_pozhe">
+  <data key="d0">shier_pozhe</data>
+  <data key="d1">Shier Pozhe</data>
+  <data key="d2">Deity</data>
+  <data key="d3"></data>
+  <data key="d4">20</data>
+  <data key="d5"></data>
+</node>
+<node id="dom_literary_careers">
+  <data key="d0">dom_literary_careers</data>
+  <data key="d1">literary careers</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="chen_lai_zhang">
+  <data key="d0">chen_lai_zhang</data>
+  <data key="d1">Chen, Lai, Zhang Exploration Company</data>
+  <data key="d2">Organization</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Formed by people from three counties in Quanzhou (Jinan, Nanan, Huian) and from Tongan</data>
+</node>
+<node id="front_wall_stone">
+  <data key="d0">front_wall_stone</data>
+  <data key="d1">Front wall stone engravings</data>
+  <data key="d2">ArchitecturalElement</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Stone engravings and inlays on the front wall</data>
+</node>
+<node id="courtyard">
+  <data key="d0">courtyard</data>
+  <data key="d1">Front courtyard</data>
+  <data key="d2">Area</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Open area between the front hall and Yuantong Hall where the brochure map draws the Guanyin Incense Burner; the brochure does not name it</data>
+</node>
+<node id="west_chamber">
+  <data key="d0">west_chamber</data>
+  <data key="d1">West Chamber</data>
+  <data key="d2">Area</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="dom_weather">
+  <data key="d0">dom_weather</data>
+  <data key="d1">weather</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="samgharama">
+  <data key="d0">samgharama</data>
+  <data key="d1">Samghārāma</data>
+  <data key="d2">GuardianDeity</data>
+  <data key="d3"></data>
+  <data key="d4">5</data>
+  <data key="d5"></data>
+</node>
+<node id="fest_lantern">
+  <data key="d0">fest_lantern</data>
+  <data key="d1">Lantern Exhibition</data>
+  <data key="d2">Festival</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Held during the Lunar New Year</data>
+</node>
+<node id="ma_ye">
+  <data key="d0">ma_ye</data>
+  <data key="d1">Ma Ye</data>
+  <data key="d2">Deity</data>
+  <data key="d3"></data>
+  <data key="d4">9</data>
+  <data key="d5"></data>
+</node>
+<node id="incense_vendor">
+  <data key="d0">incense_vendor</data>
+  <data key="d1">Incense Vendor</data>
+  <data key="d2">Facility</data>
+  <data key="d3">香販賣處</data>
+  <data key="d4"></data>
+  <data key="d5">Shown on the brochure map</data>
+</node>
+<node id="source_T2">
+  <data key="d0">source_T2</data>
+  <data key="d1">Taipei Travel: Lungshan Temple attraction page</data>
+  <data key="d2">SourceDocument</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="da_kui">
+  <data key="d0">da_kui</data>
+  <data key="d1">Da Kui Xingjun</data>
+  <data key="d2">CelestialDeity</data>
+  <data key="d3">Wenkui Fuzi|Kui Xing</data>
+  <data key="d4">7</data>
+  <data key="d5"></data>
+</node>
+<node id="samantabhadra">
+  <data key="d0">samantabhadra</data>
+  <data key="d1">Samantabhadra</data>
+  <data key="d2">Bodhisattva</data>
+  <data key="d3"></data>
+  <data key="d4">3</data>
+  <data key="d5"></data>
+</node>
+<node id="ziyang">
+  <data key="d0">ziyang</data>
+  <data key="d1">Ziyang Fuzi</data>
+  <data key="d2">DeifiedHuman</data>
+  <data key="d3"></data>
+  <data key="d4">10</data>
+  <data key="d5"></data>
+</node>
+<node id="ev_2018">
+  <data key="d0">ev_2018</data>
+  <data key="d1">2018 National Historic Monument designation</data>
+  <data key="d2">HistoricalEvent</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Upgraded to National Historic Monument</data>
+</node>
+<node id="mingong">
+  <data key="d0">mingong</data>
+  <data key="d1">Mingong</data>
+  <data key="d2">Deity</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Attendant god of Ksitigarbha</data>
+</node>
+<node id="huatuo">
+  <data key="d0">huatuo</data>
+  <data key="d1">Huatuo Xianshi</data>
+  <data key="d2">DeifiedHuman</data>
+  <data key="d3">Yuanhua</data>
+  <data key="d4">25</data>
+  <data key="d5"></data>
+</node>
+<node id="three_kingdoms_novel">
+  <data key="d0">three_kingdoms_novel</data>
+  <data key="d1">Romance of the Three Kingdoms</data>
+  <data key="d2">LiteraryWork</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="shuixian">
+  <data key="d0">shuixian</data>
+  <data key="d1">Shuixian Zunwang</data>
+  <data key="d2">Deity</data>
+  <data key="d3"></data>
+  <data key="d4">14</data>
+  <data key="d5"></data>
+</node>
+<node id="manjusri">
+  <data key="d0">manjusri</data>
+  <data key="d1">Mañjuśrī</data>
+  <data key="d2">Bodhisattva</data>
+  <data key="d3"></data>
+  <data key="d4">2</data>
+  <data key="d5"></data>
+</node>
+<node id="dom_career_and_promotion">
+  <data key="d0">dom_career_and_promotion</data>
+  <data key="d1">career and promotion</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="east_chamber">
+  <data key="d0">east_chamber</data>
+  <data key="d1">East Chamber</data>
+  <data key="d2">Area</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="kaishan_hall">
+  <data key="d0">kaishan_hall</data>
+  <data key="d1">Kaishan Hall</data>
+  <data key="d2">Hall</data>
+  <data key="d3">開山廳</data>
+  <data key="d4"></data>
+  <data key="d5">In the west wing near the Drum Tower</data>
+</node>
+<node id="bronze_pillars">
+  <data key="d0">bronze_pillars</data>
+  <data key="d1">Forged bronze dragon pillars</data>
+  <data key="d2">ArchitecturalElement</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">A pair with curling dragon patterns, unique to Taiwan, in front of the Sanchuan Hall</data>
+</node>
+<node id="monk_fuzhi">
+  <data key="d0">monk_fuzhi</data>
+  <data key="d1">Monk Fuzhi</data>
+  <data key="d2">Person</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Abbot who led the 1919 rebuild</data>
+</node>
+<node id="daoming">
+  <data key="d0">daoming</data>
+  <data key="d1">Daoming</data>
+  <data key="d2">Deity</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Attendant god of Ksitigarbha</data>
+</node>
+<node id="dom_medicine">
+  <data key="d0">dom_medicine</data>
+  <data key="d1">medicine</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="dom_safety">
+  <data key="d0">dom_safety</data>
+  <data key="d1">safety</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="source_T1">
+  <data key="d0">source_T1</data>
+  <data key="d1">Taipei Travel: 10 things to pay attention to when visiting a Taiwanese temple</data>
+  <data key="d2">SourceDocument</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="three_sages_west">
+  <data key="d0">three_sages_west</data>
+  <data key="d1">Three Sages in the West</data>
+  <data key="d2">DeityGroup</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Mahayana grouping</data>
+</node>
+<node id="mahasthamaprapta">
+  <data key="d0">mahasthamaprapta</data>
+  <data key="d1">Mahāsthāmaprāpta</data>
+  <data key="d2">Deity</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">One of the Three Sages in the West</data>
+</node>
+<node id="great_bell">
+  <data key="d0">great_bell</data>
+  <data key="d1">Bell of the Bell Tower</data>
+  <data key="d2">RitualObject</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="fest_buddha">
+  <data key="d0">fest_buddha</data>
+  <data key="d1">Buddha's birthday</data>
+  <data key="d2">Festival</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">4th lunar month</data>
+</node>
+<node id="dom_childbirth">
+  <data key="d0">dom_childbirth</data>
+  <data key="d1">childbirth</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="source_W1">
+  <data key="d0">source_W1</data>
+  <data key="d1">Wikipedia: Longshan Temple (Taipei)</data>
+  <data key="d2">SourceDocument</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="dom_commerce">
+  <data key="d0">dom_commerce</data>
+  <data key="d1">commerce</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="humen">
+  <data key="d0">humen</data>
+  <data key="d1">Humen Hall</data>
+  <data key="d2">Hall</data>
+  <data key="d3">Humen|Tiger Gate</data>
+  <data key="d4"></data>
+  <data key="d5">Exit, at the west end of the front hall</data>
+</node>
+<node id="xiamen">
+  <data key="d0">xiamen</data>
+  <data key="d1">Xiamen</data>
+  <data key="d2">GeographicPlace</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="guanyin_statue">
+  <data key="d0">guanyin_statue</data>
+  <data key="d1">Guanyin statue (Yuantong Hall)</data>
+  <data key="d2">Statue</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Survived the 1945 destruction of the main hall, seated on its lotus seat</data>
+</node>
+<node id="chenghuang">
+  <data key="d0">chenghuang</data>
+  <data key="d1">Chenghuang Ye</data>
+  <data key="d2">GuardianDeity</data>
+  <data key="d3"></data>
+  <data key="d4">12</data>
+  <data key="d5"></data>
+</node>
+<node id="caisson">
+  <data key="d0">caisson</data>
+  <data key="d1">Spiral caisson ceiling</data>
+  <data key="d2">ArchitecturalElement</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Nail-free, held by dougong brackets and 8 dragon-head patterns; symbolizes the Wheel of Fortune</data>
+</node>
+<node id="li_luhsing">
+  <data key="d0">li_luhsing</data>
+  <data key="d1">Li Lu-hsing</data>
+  <data key="d2">Artisan</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Cast the copper pillar at Taipei Iron Factory</data>
+</node>
+<node id="source_N4">
+  <data key="d0">source_N4</data>
+  <data key="d1">Focus Taiwan: Longshan Temple to ban incense burning from March 13 (2020-02-28)</data>
+  <data key="d2">SourceDocument</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="guanyin_oracle_seat">
+  <data key="d0">guanyin_oracle_seat</data>
+  <data key="d1">Guanyin Bodhisattva Oracle Seat</data>
+  <data key="d2">Facility</data>
+  <data key="d3">觀音菩薩籤詩座</data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="guan_yu">
+  <data key="d0">guan_yu</data>
+  <data key="d1">Guan Sheng Di Jun</data>
+  <data key="d2">DeifiedHuman</data>
+  <data key="d3">Yunchang</data>
+  <data key="d4">22</data>
+  <data key="d5"></data>
+</node>
+<node id="dom_shipping">
+  <data key="d0">dom_shipping</data>
+  <data key="d1">shipping</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="zhu_xi">
+  <data key="d0">zhu_xi</data>
+  <data key="d1">Zhu Xi</data>
+  <data key="d2">DeifiedHuman</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Listed among the five Wenchang deities</data>
+</node>
+<node id="long_ye">
+  <data key="d0">long_ye</data>
+  <data key="d1">Long Ye</data>
+  <data key="d2">Deity</data>
+  <data key="d3"></data>
+  <data key="d4">13</data>
+  <data key="d5"></data>
+</node>
+<node id="fude">
+  <data key="d0">fude</data>
+  <data key="d1">Fudezhengshen</data>
+  <data key="d2">Deity</data>
+  <data key="d3">Tudigong</data>
+  <data key="d4">11</data>
+  <data key="d5"></data>
+</node>
+<node id="quanzhou">
+  <data key="d0">quanzhou</data>
+  <data key="d1">Quanzhou</data>
+  <data key="d2">GeographicPlace</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="sanchuan_hall">
+  <data key="d0">sanchuan_hall</data>
+  <data key="d1">Sanchuan Hall</data>
+  <data key="d2">Hall</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Central part of the front hall, along the street</data>
+</node>
+<node id="ev_1709">
+  <data key="d0">ev_1709</data>
+  <data key="d1">1709 exploration permit</data>
+  <data key="d2">HistoricalEvent</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Chen, Lai, Zhang Exploration Company permitted to explore the Taipei Basin</data>
+</node>
+<node id="zhusheng">
+  <data key="d0">zhusheng</data>
+  <data key="d1">Zhusheng Niang Niang</data>
+  <data key="d2">Deity</data>
+  <data key="d3">Songzi Niang Niang</data>
+  <data key="d4">18</data>
+  <data key="d5"></data>
+</node>
+<node id="guanyin_burner">
+  <data key="d0">guanyin_burner</data>
+  <data key="d1">Guanyin Incense Burner</data>
+  <data key="d2">RitualObject</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Shown on the brochure map in the front courtyard</data>
+</node>
+<node id="ev_1945">
+  <data key="d0">ev_1945</data>
+  <data key="d1">1945 wartime destruction</data>
+  <data key="d2">HistoricalEvent</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Main hall totally ruined in World War II [B]; Wikipedia: Taihoku Air Raid, 31 May 1945 [W1]</data>
+</node>
+<node id="lungshan_jinan">
+  <data key="d0">lungshan_jinan</data>
+  <data key="d1">Lungshan Temple, Jinan, Fujian</data>
+  <data key="d2">Temple</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Ancestral temple of Guanyin's divided spirit</data>
+</node>
+<node id="four_bodhisattvas">
+  <data key="d0">four_bodhisattvas</data>
+  <data key="d1">Four major bodhisattvas</data>
+  <data key="d2">DeityGroup</data>
+  <data key="d3">four major bodhisattvas</data>
+  <data key="d4"></data>
+  <data key="d5">Mahayana grouping</data>
+</node>
+<node id="oracle_interp">
+  <data key="d0">oracle_interp</data>
+  <data key="d1">Oracle Interpretations</data>
+  <data key="d2">Facility</data>
+  <data key="d3">解籤處</data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="guanyin">
+  <data key="d0">guanyin</data>
+  <data key="d1">Guanyin Bodhisattva</data>
+  <data key="d2">Bodhisattva</data>
+  <data key="d3">Guanyin Ma|Guanyin Buddha</data>
+  <data key="d4">1</data>
+  <data key="d5"></data>
+</node>
+<node id="donation_booth">
+  <data key="d0">donation_booth</data>
+  <data key="d1">Donation Booth</data>
+  <data key="d2">Facility</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="taisui_hall">
+  <data key="d0">taisui_hall</data>
+  <data key="d1">Tai Sui Hall</data>
+  <data key="d2">Hall</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">In the west wing</data>
+</node>
+<node id="front_hall">
+  <data key="d0">front_hall</data>
+  <data key="d1">Front hall</data>
+  <data key="d2">Hall</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">11 chambers comprising the Sanchuan Hall, Longmen Hall and Humen Hall; standard sanchuan layout with a sichui roof with hanging gable and a hip roof with eight eaves</data>
+</node>
+<node id="taiyin">
+  <data key="d0">taiyin</data>
+  <data key="d1">Taiyin Xingjun</data>
+  <data key="d2">CelestialDeity</data>
+  <data key="d3">Yueniang|Yueshen</data>
+  <data key="d4">17</data>
+  <data key="d5"></data>
+</node>
+<node id="longmen">
+  <data key="d0">longmen</data>
+  <data key="d1">Longmen Hall</data>
+  <data key="d2">Hall</data>
+  <data key="d3">Longmen|Dragon Gate</data>
+  <data key="d4"></data>
+  <data key="d5">Entrance, at the east end of the front hall</data>
+</node>
+<node id="dom_rain_for_farmers">
+  <data key="d0">dom_rain_for_farmers</data>
+  <data key="d1">rain for farmers</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="yuantong_hall">
+  <data key="d0">yuantong_hall</data>
+  <data key="d1">Yuantong Hall</data>
+  <data key="d2">Hall</data>
+  <data key="d3">main hall</data>
+  <data key="d4"></data>
+  <data key="d5">Main hall: double eave roof, verandah, 42 pillars, nail-free spiral caisson</data>
+</node>
+<node id="yuelao">
+  <data key="d0">yuelao</data>
+  <data key="d1">Yuelao Shenjun</data>
+  <data key="d2">Deity</data>
+  <data key="d3">Yuexia Laoren|Yue Lao</data>
+  <data key="d4">24</data>
+  <data key="d5"></data>
+</node>
+<node id="guanyin_mountain">
+  <data key="d0">guanyin_mountain</data>
+  <data key="d1">Guanyin Mountain</data>
+  <data key="d2">GeographicPlace</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="wenchang">
+  <data key="d0">wenchang</data>
+  <data key="d1">Wenchang Dijun</data>
+  <data key="d2">Deity</data>
+  <data key="d3">Zitong Dijun</data>
+  <data key="d4">8</data>
+  <data key="d5"></data>
+</node>
+<node id="wu_wenchang">
+  <data key="d0">wu_wenchang</data>
+  <data key="d1">Wu Wenchang</data>
+  <data key="d2">DeityGroup</data>
+  <data key="d3">five Wenchang|five Wenchang deities</data>
+  <data key="d4"></data>
+  <data key="d5">The five Wenchang deities of Daoism</data>
+</node>
+<node id="imperial_road">
+  <data key="d0">imperial_road</data>
+  <data key="d1">Yun-Long imperial road</data>
+  <data key="d2">ArchitecturalElement</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Cloud dragon carving; figure with seal on the right, bead necklace on the left, carp, shrimps and crabs</data>
+</node>
+<node id="chang_tienfa">
+  <data key="d0">chang_tienfa</data>
+  <data key="d1">Chang Tien-fa</data>
+  <data key="d2">Artisan</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Cut-and-paste artisan</data>
+</node>
+<node id="shakyamuni_statue">
+  <data key="d0">shakyamuni_statue</data>
+  <data key="d1">Śākyamuni Statue after Completing his Meditation</data>
+  <data key="d2">Statue</data>
+  <data key="d3">釋迦出山像</data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="yuelao_hall">
+  <data key="d0">yuelao_hall</data>
+  <data key="d1">Yuelao Hall</data>
+  <data key="d2">Hall</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">West side hall next to the rear hall</data>
+</node>
+<node id="shunfenger">
+  <data key="d0">shunfenger</data>
+  <data key="d1">Shunfenger</data>
+  <data key="d2">Deity</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="dom_health">
+  <data key="d0">dom_health</data>
+  <data key="d1">health</data>
+  <data key="d2">BlessingDomain</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="sanguan">
+  <data key="d0">sanguan</data>
+  <data key="d1">Sanguan Dadi</data>
+  <data key="d2">Deity</data>
+  <data key="d3">Sanjie Gong</data>
+  <data key="d4">21</data>
+  <data key="d5"></data>
+</node>
+<node id="guansheng_oracle_seat">
+  <data key="d0">guansheng_oracle_seat</data>
+  <data key="d1">Guan Sheng Di Jun Hall Oracle Seat</data>
+  <data key="d2">Facility</data>
+  <data key="d3">關聖帝君籤詩座</data>
+  <data key="d4"></data>
+  <data key="d5"></data>
+</node>
+<node id="ev_1919">
+  <data key="d0">ev_1919</data>
+  <data key="d1">1919 rebuild</data>
+  <data key="d2">HistoricalEvent</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Rebuilt after termite damage [B]; Wikipedia dates the rebuild 1919 to 1924 [W1]</data>
+</node>
+<node id="fest_yulan">
+  <data key="d0">fest_yulan</data>
+  <data key="d1">Zhongyuan Yulan Festival</data>
+  <data key="d2">Festival</data>
+  <data key="d3"></data>
+  <data key="d4"></data>
+  <data key="d5">Listed as intangible cultural heritage in 2013</data>
+</node>
+<edge source="qianliyan" target="tianshang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="qianliyan" target="tianshang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="qianliyan" target="mazu" id="0">
+  <data key="d6">servantOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="qianliyan" target="mazu" id="1">
+  <data key="d6">attendantOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="qianliyan" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="qianliyan" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="roof_cut_paste" target="chang_tienfa" id="0">
+  <data key="d6">madeBy</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="roof_cut_paste" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="copper_pillar" target="sanchuan_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="copper_pillar" target="li_luhsing" id="0">
+  <data key="d6">castBy</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="copper_pillar" target="li_luhsing" id="1">
+  <data key="d6">madeBy</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="copper_pillar" target="investiture_gods" id="0">
+  <data key="d6">depictsCharactersFrom</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="copper_pillar" target="hung_kunfu" id="0">
+  <data key="d6">moldMadeBy</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="copper_pillar" target="hung_kunfu" id="1">
+  <data key="d6">madeBy</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="copper_pillar" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="copper_pillar" target="front_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="mazu" target="tianshang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="mazu" target="tianshang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="mazu" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="mazu" target="qianliyan" id="0">
+  <data key="d6">hasAttendant</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="mazu" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="mazu" target="shunfenger" id="0">
+  <data key="d6">hasAttendant</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="rear_hall" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="rear_hall" target="guansheng_oracle_seat" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="rear_hall" target="guansheng_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="rear_hall" target="tianshang_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="rear_hall" target="wenchang_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="tianshang_hall" target="rear_hall" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="tianshang_hall" target="dom_fishing" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="tianshang_hall" target="dom_harvest" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="tianshang_hall" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="tianshang_hall" target="dom_shipping" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="tianshang_hall" target="dom_safety" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="tianshang_hall" target="dom_childbirth" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="tianshang_hall" target="dom_commerce" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="tianshang_hall" target="dom_rain_for_farmers" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="tianshang_hall" target="dom_weather" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="tianshang_hall" target="dom_good_fortune" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="tianshang_hall" target="dom_marriage" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="drum_tower" target="west_wing" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="drum_tower" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="skanda" target="yuantong_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="skanda" target="yuantong_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="skanda" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="huatuo_hall" target="wenchang_hall" id="0">
+  <data key="d6">adjacentTo</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="huatuo_hall" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="huatuo_hall" target="dom_medicine" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="huatuo_hall" target="dom_health" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ev_1867" target="lungshan_temple" id="0">
+  <data key="d6">affected</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="ev_1738" target="lungshan_temple" id="0">
+  <data key="d6">affected</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="taiyang" target="tianshang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="taiyang" target="tianshang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="taiyang" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="taiyang" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ev_2020" target="lungshan_temple" id="0">
+  <data key="d6">affected</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="ev_1815" target="lungshan_temple" id="0">
+  <data key="d6">affected</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="lu_dongbin" target="wu_wenchang" id="0">
+  <data key="d6">memberOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="east_wing" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="east_wing" target="donation_booth" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="east_wing" target="east_chamber" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="east_wing" target="bell_tower" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="east_wing" target="oracle_interp" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="west_wing" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="west_wing" target="west_chamber" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="west_wing" target="taisui_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="west_wing" target="kaishan_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="west_wing" target="drum_tower" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="amitabha" target="three_sages_west" id="0">
+  <data key="d6">memberOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="visitor_center" target="front_hall" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="visitor_center" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="eighteen_arhats" target="yuantong_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="eighteen_arhats" target="yuantong_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="eighteen_arhats" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="chitou" target="tianshang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="chitou" target="tianshang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="chitou" target="dom_childbirth" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="chitou" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="chitou" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="bell_tower" target="east_wing" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="bell_tower" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="fest_buddha" id="0">
+  <data key="d6">hosts</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="lungshan_temple" target="fest_yulan" id="0">
+  <data key="d6">hosts</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="lungshan_temple" target="fest_lantern" id="0">
+  <data key="d6">hosts</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="lungshan_temple" target="lungshan_jinan" id="0">
+  <data key="d6">spiritDividedFrom</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="lungshan_temple" target="yuantong_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="donation_booth" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="wenchang_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="sanchuan_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="east_chamber" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="taisui_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="west_wing" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="visitor_center" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="huatuo_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="courtyard" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="incense_vendor" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="yuelao_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="west_chamber" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="oracle_interp" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="guansheng_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="kaishan_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="drum_tower" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="longmen" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="guansheng_oracle_seat" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="humen" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="east_wing" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="bell_tower" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="tianshang_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="guanyin_oracle_seat" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="front_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="lungshan_temple" target="rear_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guansheng_hall" target="rear_hall" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="guansheng_hall" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guansheng_hall" target="dom_business" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guansheng_hall" target="yuelao_hall" id="0">
+  <data key="d6">adjacentTo</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guansheng_hall" target="guansheng_oracle_seat" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ksitigarbha" target="four_bodhisattvas" id="0">
+  <data key="d6">memberOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="ksitigarbha" target="guansheng_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="ksitigarbha" target="guansheng_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ksitigarbha" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ksitigarbha" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ksitigarbha" target="mingong" id="0">
+  <data key="d6">hasAttendant</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ksitigarbha" target="daoming" id="0">
+  <data key="d6">hasAttendant</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="wenchang_hall" target="rear_hall" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="wenchang_hall" target="dom_learning" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="wenchang_hall" target="dom_writing" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="wenchang_hall" target="dom_career_and_promotion" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="wenchang_hall" target="dom_literary_careers" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="wenchang_hall" target="dom_good_fortune" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="wenchang_hall" target="huatuo_hall" id="0">
+  <data key="d6">adjacentTo</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="wenchang_hall" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="hung_kunfu" target="xiamen" id="0">
+  <data key="d6">originatedFrom</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="shier_pozhe" target="tianshang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="shier_pozhe" target="tianshang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="shier_pozhe" target="dom_childbirth" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="shier_pozhe" target="zhusheng" id="0">
+  <data key="d6">attendantOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="shier_pozhe" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="shier_pozhe" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="chen_lai_zhang" target="quanzhou" id="0">
+  <data key="d6">originatedFrom</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="front_wall_stone" target="three_kingdoms_novel" id="0">
+  <data key="d6">depictsCharactersFrom</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="front_wall_stone" target="guanyin_mountain" id="0">
+  <data key="d6">materialFrom</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="front_wall_stone" target="investiture_gods" id="0">
+  <data key="d6">depictsCharactersFrom</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="front_wall_stone" target="sanchuan_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="front_wall_stone" target="quanzhou" id="0">
+  <data key="d6">materialFrom</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="front_wall_stone" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="front_wall_stone" target="front_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="courtyard" target="yuantong_hall" id="0">
+  <data key="d6">leadsTo</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="courtyard" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="courtyard" target="humen" id="0">
+  <data key="d6">leadsTo</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="west_chamber" target="west_wing" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="west_chamber" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="samgharama" target="yuantong_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="samgharama" target="yuantong_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="samgharama" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ma_ye" target="wenchang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="ma_ye" target="wenchang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ma_ye" target="dom_career_and_promotion" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="ma_ye" target="wenchang" id="0">
+  <data key="d6">mountOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="ma_ye" target="dom_good_fortune" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="ma_ye" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ma_ye" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="incense_vendor" target="front_hall" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="incense_vendor" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="da_kui" target="dom_literary_careers" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="da_kui" target="wenchang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="da_kui" target="wenchang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="da_kui" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="da_kui" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="samantabhadra" target="yuantong_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="samantabhadra" target="yuantong_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="samantabhadra" target="four_bodhisattvas" id="0">
+  <data key="d6">memberOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="samantabhadra" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ziyang" target="wenchang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="ziyang" target="wenchang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ziyang" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ziyang" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ev_2018" target="lungshan_temple" id="0">
+  <data key="d6">affected</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="mingong" target="ksitigarbha" id="0">
+  <data key="d6">attendantOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="huatuo" target="huatuo_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="huatuo" target="huatuo_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="huatuo" target="dom_medicine" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="huatuo" target="dom_health" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="huatuo" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="shuixian" target="dom_shipping" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="shuixian" target="tianshang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="shuixian" target="tianshang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="shuixian" target="dom_commerce" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="shuixian" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="shuixian" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="manjusri" target="yuantong_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="manjusri" target="yuantong_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="manjusri" target="four_bodhisattvas" id="0">
+  <data key="d6">memberOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="manjusri" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="east_chamber" target="east_wing" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="east_chamber" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="kaishan_hall" target="west_wing" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="kaishan_hall" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="bronze_pillars" target="sanchuan_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="bronze_pillars" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="bronze_pillars" target="front_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="daoming" target="ksitigarbha" id="0">
+  <data key="d6">attendantOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="mahasthamaprapta" target="three_sages_west" id="0">
+  <data key="d6">memberOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="great_bell" target="bell_tower" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="great_bell" target="east_wing" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="great_bell" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="humen" target="front_hall" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="humen" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guanyin_statue" target="ev_1945" id="0">
+  <data key="d6">survived</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="guanyin_statue" target="guanyin" id="0">
+  <data key="d6">depictsDeity</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="guanyin_statue" target="yuantong_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="guanyin_statue" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="chenghuang" target="tianshang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="chenghuang" target="tianshang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="chenghuang" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="chenghuang" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="caisson" target="yuantong_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="caisson" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guanyin_oracle_seat" target="sanchuan_hall" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="guanyin_oracle_seat" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guanyin_oracle_seat" target="front_hall" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guan_yu" target="dom_business" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="guan_yu" target="guansheng_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="guan_yu" target="guansheng_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guan_yu" target="wu_wenchang" id="0">
+  <data key="d6">memberOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="guan_yu" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guan_yu" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="zhu_xi" target="wu_wenchang" id="0">
+  <data key="d6">memberOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="long_ye" target="dom_weather" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="long_ye" target="dom_rain_for_farmers" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="long_ye" target="dom_fishing" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="long_ye" target="tianshang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="long_ye" target="tianshang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="long_ye" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="long_ye" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="fude" target="dom_good_fortune" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="fude" target="dom_harvest" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="fude" target="tianshang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="fude" target="tianshang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="fude" target="dom_safety" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="fude" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="fude" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="sanchuan_hall" target="front_hall" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="sanchuan_hall" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="sanchuan_hall" target="guanyin_oracle_seat" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ev_1709" target="chen_lai_zhang" id="0">
+  <data key="d6">participant</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="ev_1709" target="lungshan_temple" id="0">
+  <data key="d6">affected</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="zhusheng" target="tianshang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="zhusheng" target="tianshang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="zhusheng" target="dom_childbirth" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="zhusheng" target="dom_marriage" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="zhusheng" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="zhusheng" target="shier_pozhe" id="0">
+  <data key="d6">hasAttendant</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="zhusheng" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guanyin_burner" target="courtyard" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="guanyin_burner" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ev_1945" target="lungshan_temple" id="0">
+  <data key="d6">affected</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="ev_1945" target="yuantong_hall" id="0">
+  <data key="d6">affected</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="oracle_interp" target="east_wing" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="oracle_interp" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guanyin" target="three_sages_west" id="0">
+  <data key="d6">memberOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="guanyin" target="yuantong_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="guanyin" target="yuantong_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guanyin" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="donation_booth" target="east_wing" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="donation_booth" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="taisui_hall" target="west_wing" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="taisui_hall" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="front_hall" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="front_hall" target="incense_vendor" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="front_hall" target="visitor_center" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="front_hall" target="longmen" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="front_hall" target="humen" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="front_hall" target="guanyin_oracle_seat" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="front_hall" target="sanchuan_hall" id="0">
+  <data key="d6">hasPart</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="taiyin" target="tianshang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="taiyin" target="tianshang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="taiyin" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="taiyin" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="longmen" target="courtyard" id="0">
+  <data key="d6">leadsTo</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="longmen" target="front_hall" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="longmen" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="yuantong_hall" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="yuantong_hall" target="rear_hall" id="0">
+  <data key="d6">leadsTo</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="yuelao" target="dom_marriage" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="yuelao" target="yuelao_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="yuelao" target="yuelao_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="yuelao" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="wenchang" target="dom_writing" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="wenchang" target="dom_career_and_promotion" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="wenchang" target="dom_learning" id="0">
+  <data key="d6">blessesFor</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="wenchang" target="wu_wenchang" id="0">
+  <data key="d6">memberOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="wenchang" target="wenchang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="wenchang" target="wenchang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="wenchang" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="wenchang" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="shakyamuni_statue" target="yuantong_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="shakyamuni_statue" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="yuelao_hall" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="yuelao_hall" target="guansheng_hall" id="0">
+  <data key="d6">adjacentTo</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="yuelao_hall" target="dom_marriage" id="0">
+  <data key="d6">recommendedFor</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="shunfenger" target="mazu" id="0">
+  <data key="d6">servantOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="shunfenger" target="mazu" id="1">
+  <data key="d6">attendantOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="shunfenger" target="tianshang_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="shunfenger" target="tianshang_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="shunfenger" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="shunfenger" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="sanguan" target="guansheng_hall" id="0">
+  <data key="d6">enshrinedIn</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="sanguan" target="guansheng_hall" id="1">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="sanguan" target="lungshan_temple" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="sanguan" target="rear_hall" id="0">
+  <data key="d6">locatedIn</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guansheng_oracle_seat" target="guansheng_hall" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="guansheng_oracle_seat" target="rear_hall" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="guansheng_oracle_seat" target="lungshan_temple" id="0">
+  <data key="d6">partOf</data>
+  <data key="d7">inferred</data>
+</edge>
+<edge source="ev_1919" target="lungshan_temple" id="0">
+  <data key="d6">affected</data>
+  <data key="d7">asserted</data>
+</edge>
+<edge source="ev_1919" target="monk_fuzhi" id="0">
+  <data key="d6">ledBy</data>
+  <data key="d7">asserted</data>
+</edge>
+</graph></graphml>

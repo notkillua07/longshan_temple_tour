@@ -1,0 +1,187 @@
+{
+  "extraction": {
+    "numbered_figures": 25,
+    "unnumbered_figures": [
+      "Qianliyan",
+      "Shunfenger"
+    ],
+    "halls_seen": [
+      "Guan Sheng Di Jun Hall",
+      "Huatuo Hall",
+      "Tianshang Shengmu Hall",
+      "Wenchang Dijun Hall",
+      "Yuantong Hall",
+      "Yuelao Hall"
+    ]
+  },
+  "entity_resolution": {
+    "mentions_resolved": 80,
+    "mentions_total": 82,
+    "by_method": {
+      "exact": 56,
+      "token": 3,
+      "alias-attached": 19,
+      "fuzzy": 2,
+      "new": 2
+    },
+    "unresolved": [
+      "Kuanyin",
+      "Matsu"
+    ],
+    "review_candidates_not_merged": [
+      {
+        "a": "ziyang",
+        "b": "zhu_xi",
+        "reason": "Ziyang Fuzi is described as the Song Confucian scholar behind 'Zhuzi philosophy'; Zhu Xi is listed among the Wu Wenchang. The brochure never states they are the same person."
+      },
+      {
+        "a": "shuixian",
+        "b": "sanguan",
+        "reason": "Shuixian Zunwang's main deity here is 'Dayu'; Sanguan Dadi are believed to be Yao, Shun and Yu. Shared figure Yu, different deities."
+      },
+      {
+        "a": "fude",
+        "b": "eighteen_arhats",
+        "reason": "The Eighteen Arhats are worshipped with a 'Land God'; Fudezhengshen is the Lord of the Soil and the Ground. Not confirmed to be the same statue."
+      }
+    ]
+  },
+  "extraction_vs_curated": {
+    "agree": 27,
+    "extracted": 27,
+    "curated": 27,
+    "missing": [],
+    "disagree": []
+  },
+  "domain_range_violations": [],
+  "shacl": {
+    "conforms": true
+  },
+  "inference": {
+    "asserted_triples": 669,
+    "inferred_triples": 289,
+    "by_property": {
+      "rdf:type": 98,
+      "lst:hasPart": 46,
+      "lst:locatedIn": 85,
+      "lst:recommendedFor": 19,
+      "lst:partOf": 20,
+      "lst:attendantOf": 2,
+      "schema:creator": 3,
+      "prov:wasDerivedFrom": 6,
+      "schema:attendee": 1,
+      "lst:hasAttendant": 5,
+      "lst:adjacentTo": 2,
+      "lst:madeBy": 2
+    }
+  },
+  "inferred_examples": [
+    {
+      "rule": "R1 property chain",
+      "triple": "shier_pozhe locatedIn rear_hall",
+      "inferred": true,
+      "asserted": false
+    },
+    {
+      "rule": "R1 property chain",
+      "triple": "shier_pozhe locatedIn lungshan_temple",
+      "inferred": true,
+      "asserted": false
+    },
+    {
+      "rule": "R1 property chain",
+      "triple": "great_bell locatedIn east_wing",
+      "inferred": true,
+      "asserted": false
+    },
+    {
+      "rule": "R2 recommendation rule",
+      "triple": "wenchang_hall recommendedFor dom_learning",
+      "inferred": true,
+      "asserted": false
+    },
+    {
+      "rule": "R2 recommendation rule",
+      "triple": "tianshang_hall recommendedFor dom_childbirth",
+      "inferred": true,
+      "asserted": false
+    },
+    {
+      "rule": "R3 inverse property",
+      "triple": "zhusheng hasAttendant shier_pozhe",
+      "inferred": true,
+      "asserted": false
+    },
+    {
+      "rule": "R4 sub-property",
+      "triple": "qianliyan attendantOf mazu",
+      "inferred": true,
+      "asserted": false
+    },
+    {
+      "rule": "R6 symmetric property",
+      "triple": "guansheng_hall adjacentTo yuelao_hall",
+      "inferred": true,
+      "asserted": false
+    },
+    {
+      "rule": "R5 defined class (attendantOf some Deity)",
+      "triple": "rdf:type lst:AttendantDeity -> daoming, mingong, qianliyan, shier_pozhe, shunfenger",
+      "inferred": true,
+      "asserted": false
+    }
+  ],
+  "stats": {
+    "ontology": {
+      "classes": 31,
+      "object_properties": 29,
+      "datatype_properties": 13
+    },
+    "kg": {
+      "entities": 117,
+      "asserted_triples": 669,
+      "asserted_object_edges": 133,
+      "inferred_object_edges": 181,
+      "entities_by_class": {
+        "BlessingDomain": 17,
+        "Deity": 16,
+        "Hall": 13,
+        "HistoricalEvent": 8,
+        "ArchitecturalElement": 6,
+        "Facility": 6,
+        "Claim": 6,
+        "DeifiedHuman": 5,
+        "Area": 5,
+        "SourceDocument": 5,
+        "Bodhisattva": 4,
+        "DeityGroup": 4,
+        "CelestialDeity": 3,
+        "GuardianDeity": 3,
+        "Festival": 3,
+        "GeographicPlace": 3,
+        "Artisan": 3,
+        "RitualObject": 2,
+        "Temple": 2,
+        "LiteraryWork": 2,
+        "Gate": 2,
+        "Tower": 2,
+        "Statue": 2,
+        "Organization": 1,
+        "Buddha": 1,
+        "Person": 1
+      }
+    },
+    "kb_mentions_top": {
+      "lungshan_temple": 13,
+      "yuantong_hall": 12,
+      "sanchuan_hall": 6,
+      "yuelao": 6,
+      "guanyin": 5,
+      "humen": 5,
+      "longmen": 5,
+      "mazu": 5,
+      "da_kui": 4,
+      "guan_yu": 4
+    }
+  }
+}

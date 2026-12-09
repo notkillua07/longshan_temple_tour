@@ -1,0 +1,6 @@
+PREFIX lst: <http://example.org/longshan/ontology#>
+CONSTRUCT { ?hall lst:recommendedFor ?domain }
+WHERE {
+  ?fig  lst:enshrinedIn ?hall .
+  ?fig  lst:blessesFor  ?domain .
+}

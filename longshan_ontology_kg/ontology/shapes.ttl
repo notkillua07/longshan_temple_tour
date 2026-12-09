@@ -1,0 +1,69 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix lst:  <http://example.org/longshan/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Constraints checked on the asserted KG (before reasoning).
+
+# C1. Every figure numbered on the brochure map sits in exactly one hall,
+#     and its number is an integer from 1 to 25.
+lst:NumberedFigureShape a sh:NodeShape ;
+    sh:targetSubjectsOf lst:mapNumber ;
+    sh:property [
+        sh:path lst:enshrinedIn ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class lst:Hall ;
+        sh:message "A numbered figure must be enshrined in exactly one hall." ] ;
+    sh:property [
+        sh:path lst:mapNumber ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ; sh:maxInclusive 25 ;
+        sh:maxCount 1 ] .
+
+# C2. Map numbers are unique.
+lst:UniqueMapNumberShape a sh:NodeShape ;
+    sh:targetSubjectsOf lst:mapNumber ;
+    sh:sparql [
+        sh:message "Two figures share the same map number." ;
+        sh:select """
+            PREFIX lst: <http://example.org/longshan/ontology#>
+            SELECT $this WHERE {
+                $this lst:mapNumber ?n .
+                ?other lst:mapNumber ?n .
+                FILTER (?other != $this)
+            }""" ] .
+
+# C3. Every hall belongs to a larger space (no floating halls).
+lst:HallShape a sh:NodeShape ;
+    sh:targetClass lst:Hall ;
+    sh:property [
+        sh:path lst:partOf ;
+        sh:minCount 1 ;
+        sh:message "A hall must be part of the temple or of another space." ] .
+
+# C4. Every historical event has one year and affects at least one space.
+lst:EventShape a sh:NodeShape ;
+    sh:targetClass lst:HistoricalEvent ;
+    sh:property [ sh:path lst:year ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:gYear ] ;
+    sh:property [ sh:path lst:affected ; sh:minCount 1 ] .
+
+# C5. Attendants attend deities, never themselves.
+lst:AttendantShape a sh:NodeShape ;
+    sh:targetSubjectsOf lst:attendantOf ;
+    sh:property [ sh:path lst:attendantOf ; sh:class lst:Deity ] ;
+    sh:sparql [
+        sh:message "A deity cannot be its own attendant." ;
+        sh:select """
+            PREFIX lst: <http://example.org/longshan/ontology#>
+            SELECT $this WHERE { $this lst:attendantOf $this . }""" ] .
+
+# C6. Every resource the KG describes has an English label.
+lst:LabelShape a sh:NodeShape ;
+    sh:targetClass lst:SacredFigure , lst:Space , lst:Artwork , lst:Person , lst:HistoricalEvent , lst:Festival ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:languageIn ( "en" ) ] .
+
+# C7. A claim names its value and its source.
+lst:ClaimShape a sh:NodeShape ;
+    sh:targetClass lst:Claim ;
+    sh:property [ sh:path lst:claimValue ; sh:minCount 1 ] ;
+    sh:property [ sh:path lst:claimSource ; sh:minCount 1 ; sh:class lst:SourceDocument ] .

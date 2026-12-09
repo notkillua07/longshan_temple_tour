@@ -1,0 +1,799 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <http://example.org/longshan/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/longshan/resource/amitabha> a ns1:Buddha ;
+    rdfs:label "Amitābha Buddha"@en ;
+    ns1:memberOf <http://example.org/longshan/resource/three_sages_west> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "One of the Three Sages in the West"@en .
+
+<http://example.org/longshan/resource/bronze_pillars> a ns1:ArchitecturalElement ;
+    rdfs:label "Forged bronze dragon pillars"@en ;
+    ns1:locatedIn <http://example.org/longshan/resource/sanchuan_hall> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "A pair with curling dragon patterns, unique to Taiwan, in front of the Sanchuan Hall"@en .
+
+<http://example.org/longshan/resource/caisson> a ns1:ArchitecturalElement ;
+    rdfs:label "Spiral caisson ceiling"@en ;
+    ns1:locatedIn <http://example.org/longshan/resource/yuantong_hall> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Nail-free, held by dougong brackets and 8 dragon-head patterns; symbolizes the Wheel of Fortune"@en .
+
+<http://example.org/longshan/resource/chenghuang> a ns1:GuardianDeity ;
+    rdfs:label "Chenghuang Ye"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:mapNumber 12 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/chitou> a ns1:DeifiedHuman ;
+    rdfs:label "Chitou Furen"@en ;
+    ns1:blessesFor <http://example.org/longshan/resource/dom_childbirth> ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:mapNumber 19 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/copper_pillar> a ns1:ArchitecturalElement ;
+    rdfs:label "Molded Copper Pillar With Dragon Patterns"@en ;
+    ns1:castBy <http://example.org/longshan/resource/li_luhsing> ;
+    ns1:depictsCharactersFrom <http://example.org/longshan/resource/investiture_gods> ;
+    ns1:locatedIn <http://example.org/longshan/resource/sanchuan_hall> ;
+    ns1:moldMadeBy <http://example.org/longshan/resource/hung_kunfu> ;
+    ns1:year "1920"^^xsd:gYear ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Only molded copper pillar with dragon patterns in Taiwan; at the entrance in front of the Sanchuan Hall"@en .
+
+<http://example.org/longshan/resource/da_kui> a ns1:CelestialDeity ;
+    rdfs:label "Da Kui Xingjun"@en ;
+    ns1:blessesFor <http://example.org/longshan/resource/dom_literary_careers> ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/wenchang_hall> ;
+    ns1:mapNumber 7 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Kui Xing",
+        "Wenkui Fuzi" .
+
+<http://example.org/longshan/resource/daoming> a ns1:Deity ;
+    rdfs:label "Daoming"@en ;
+    ns1:attendantOf <http://example.org/longshan/resource/ksitigarbha> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Attendant god of Ksitigarbha"@en .
+
+<http://example.org/longshan/resource/donation_booth> a ns1:Facility ;
+    rdfs:label "Donation Booth"@en ;
+    ns1:partOf <http://example.org/longshan/resource/east_wing> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/drum_tower> a ns1:Tower ;
+    rdfs:label "Drum Tower"@en ;
+    ns1:partOf <http://example.org/longshan/resource/west_wing> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Flat hexagonal sedan-chair roof, the only one of its kind in Taiwan"@en .
+
+<http://example.org/longshan/resource/east_chamber> a ns1:Area ;
+    rdfs:label "East Chamber"@en ;
+    ns1:partOf <http://example.org/longshan/resource/east_wing> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/eighteen_arhats> a ns1:DeityGroup ;
+    rdfs:label "Eighteen Arhats"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/yuantong_hall> ;
+    ns1:groupSize 18 ;
+    ns1:mapNumber 6 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Eighteen Venerable Sages" .
+
+<http://example.org/longshan/resource/ev_1709> a ns1:HistoricalEvent ;
+    rdfs:label "1709 exploration permit"@en ;
+    ns1:affected <http://example.org/longshan/resource/lungshan_temple> ;
+    ns1:participant <http://example.org/longshan/resource/chen_lai_zhang> ;
+    ns1:reignPeriod "Kangxi" ;
+    ns1:year "1709"^^xsd:gYear ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Chen, Lai, Zhang Exploration Company permitted to explore the Taipei Basin"@en .
+
+<http://example.org/longshan/resource/ev_1738> a ns1:HistoricalEvent ;
+    rdfs:label "1738 founding"@en ;
+    ns1:affected <http://example.org/longshan/resource/lungshan_temple> ;
+    ns1:reignPeriod "Qianlong" ;
+    ns1:year "1738"^^xsd:gYear ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Guanyin's spirit divided from the Lungshan Temple in Jinan, Fujian; temple built"@en .
+
+<http://example.org/longshan/resource/ev_1815> a ns1:HistoricalEvent ;
+    rdfs:label "1815 refurbishment"@en ;
+    ns1:affected <http://example.org/longshan/resource/lungshan_temple> ;
+    ns1:reignPeriod "Jiaqing" ;
+    ns1:year "1815"^^xsd:gYear ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Refurbished after a major earthquake"@en .
+
+<http://example.org/longshan/resource/ev_1867> a ns1:HistoricalEvent ;
+    rdfs:label "1867 refurbishment"@en ;
+    ns1:affected <http://example.org/longshan/resource/lungshan_temple> ;
+    ns1:reignPeriod "Tongzhi" ;
+    ns1:year "1867"^^xsd:gYear ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Refurbished after rainstorm damage"@en .
+
+<http://example.org/longshan/resource/ev_1919> a ns1:HistoricalEvent ;
+    rdfs:label "1919 rebuild"@en ;
+    ns1:affected <http://example.org/longshan/resource/lungshan_temple> ;
+    ns1:donationAmount 7000.0 ;
+    ns1:ledBy <http://example.org/longshan/resource/monk_fuzhi> ;
+    ns1:reignPeriod "Taisho" ;
+    ns1:year "1919"^^xsd:gYear ;
+    dcterms:source <http://example.org/longshan/resource/source_B>,
+        <http://example.org/longshan/resource/source_W1> ;
+    schema:description "Rebuilt after termite damage [B]; Wikipedia dates the rebuild 1919 to 1924 [W1]"@en .
+
+<http://example.org/longshan/resource/ev_2018> a ns1:HistoricalEvent ;
+    rdfs:label "2018 National Historic Monument designation"@en ;
+    ns1:affected <http://example.org/longshan/resource/lungshan_temple> ;
+    ns1:year "2018"^^xsd:gYear ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Upgraded to National Historic Monument"@en .
+
+<http://example.org/longshan/resource/ev_2020> a ns1:HistoricalEvent ;
+    rdfs:label "2020 incense ban"@en ;
+    ns1:affected <http://example.org/longshan/resource/lungshan_temple> ;
+    ns1:year "2020"^^xsd:gYear ;
+    dcterms:source <http://example.org/longshan/resource/source_N4> ;
+    schema:description "Incense burning banned from 13 March 2020"@en .
+
+<http://example.org/longshan/resource/front_wall_stone> a ns1:ArchitecturalElement ;
+    rdfs:label "Front wall stone engravings"@en ;
+    ns1:depictsCharactersFrom <http://example.org/longshan/resource/investiture_gods>,
+        <http://example.org/longshan/resource/three_kingdoms_novel> ;
+    ns1:locatedIn <http://example.org/longshan/resource/sanchuan_hall> ;
+    ns1:materialFrom <http://example.org/longshan/resource/guanyin_mountain>,
+        <http://example.org/longshan/resource/quanzhou> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Stone engravings and inlays on the front wall"@en .
+
+<http://example.org/longshan/resource/fude> a ns1:Deity ;
+    rdfs:label "Fudezhengshen"@en ;
+    ns1:blessesFor <http://example.org/longshan/resource/dom_good_fortune>,
+        <http://example.org/longshan/resource/dom_harvest>,
+        <http://example.org/longshan/resource/dom_safety> ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:mapNumber 11 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Tudigong" .
+
+<http://example.org/longshan/resource/great_bell> a ns1:RitualObject ;
+    rdfs:label "Bell of the Bell Tower"@en ;
+    ns1:locatedIn <http://example.org/longshan/resource/bell_tower> ;
+    ns1:year "1865"^^xsd:gYear ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/guan_yu> a ns1:DeifiedHuman ;
+    rdfs:label "Guan Sheng Di Jun"@en ;
+    ns1:blessesFor <http://example.org/longshan/resource/dom_business> ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/guansheng_hall> ;
+    ns1:mapNumber 22 ;
+    ns1:memberOf <http://example.org/longshan/resource/wu_wenchang> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Yunchang" .
+
+<http://example.org/longshan/resource/guansheng_oracle_seat> a ns1:Facility ;
+    rdfs:label "Guan Sheng Di Jun Hall Oracle Seat"@en ;
+    ns1:partOf <http://example.org/longshan/resource/guansheng_hall> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "關聖帝君籤詩座" .
+
+<http://example.org/longshan/resource/guanyin_burner> a ns1:RitualObject ;
+    rdfs:label "Guanyin Incense Burner"@en ;
+    ns1:locatedIn <http://example.org/longshan/resource/courtyard> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Shown on the brochure map in the front courtyard"@en .
+
+<http://example.org/longshan/resource/guanyin_oracle_seat> a ns1:Facility ;
+    rdfs:label "Guanyin Bodhisattva Oracle Seat"@en ;
+    ns1:partOf <http://example.org/longshan/resource/sanchuan_hall> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "觀音菩薩籤詩座" .
+
+<http://example.org/longshan/resource/guanyin_statue> a ns1:Statue ;
+    rdfs:label "Guanyin statue (Yuantong Hall)"@en ;
+    ns1:depictsDeity <http://example.org/longshan/resource/guanyin> ;
+    ns1:locatedIn <http://example.org/longshan/resource/yuantong_hall> ;
+    ns1:survived <http://example.org/longshan/resource/ev_1945> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Survived the 1945 destruction of the main hall, seated on its lotus seat"@en .
+
+<http://example.org/longshan/resource/huatuo> a ns1:DeifiedHuman ;
+    rdfs:label "Huatuo Xianshi"@en ;
+    ns1:blessesFor <http://example.org/longshan/resource/dom_health>,
+        <http://example.org/longshan/resource/dom_medicine> ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/huatuo_hall> ;
+    ns1:mapNumber 25 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Yuanhua" .
+
+<http://example.org/longshan/resource/imperial_road> a ns1:ArchitecturalElement ;
+    rdfs:label "Yun-Long imperial road"@en ;
+    ns1:year "1922"^^xsd:gYear ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Cloud dragon carving; figure with seal on the right, bead necklace on the left, carp, shrimps and crabs"@en .
+
+<http://example.org/longshan/resource/incense_vendor> a ns1:Facility ;
+    rdfs:label "Incense Vendor"@en ;
+    ns1:partOf <http://example.org/longshan/resource/front_hall> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "香販賣處" ;
+    schema:description "Shown on the brochure map"@en .
+
+<http://example.org/longshan/resource/kaishan_hall> a ns1:Hall ;
+    rdfs:label "Kaishan Hall"@en ;
+    ns1:partOf <http://example.org/longshan/resource/west_wing> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "開山廳" ;
+    schema:description "In the west wing near the Drum Tower"@en .
+
+<http://example.org/longshan/resource/long_ye> a ns1:Deity ;
+    rdfs:label "Long Ye"@en ;
+    ns1:blessesFor <http://example.org/longshan/resource/dom_fishing>,
+        <http://example.org/longshan/resource/dom_rain_for_farmers>,
+        <http://example.org/longshan/resource/dom_weather> ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:mapNumber 13 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/longmen> a ns1:Gate,
+        ns1:Hall ;
+    rdfs:label "Longmen Hall"@en ;
+    ns1:leadsTo <http://example.org/longshan/resource/courtyard> ;
+    ns1:partOf <http://example.org/longshan/resource/front_hall> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Dragon Gate",
+        "Longmen" ;
+    schema:description "Entrance, at the east end of the front hall"@en .
+
+<http://example.org/longshan/resource/lu_dongbin> a ns1:Deity ;
+    rdfs:label "Lu Dongbin"@en ;
+    ns1:memberOf <http://example.org/longshan/resource/wu_wenchang> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Listed among the five Wenchang deities"@en .
+
+<http://example.org/longshan/resource/ma_ye> a ns1:Deity ;
+    rdfs:label "Ma Ye"@en ;
+    ns1:blessesFor <http://example.org/longshan/resource/dom_career_and_promotion>,
+        <http://example.org/longshan/resource/dom_good_fortune> ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/wenchang_hall> ;
+    ns1:mapNumber 9 ;
+    ns1:mountOf <http://example.org/longshan/resource/wenchang> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/mahasthamaprapta> a ns1:Deity ;
+    rdfs:label "Mahāsthāmaprāpta"@en ;
+    ns1:memberOf <http://example.org/longshan/resource/three_sages_west> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "One of the Three Sages in the West"@en .
+
+<http://example.org/longshan/resource/manjusri> a ns1:Bodhisattva ;
+    rdfs:label "Mañjuśrī"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/yuantong_hall> ;
+    ns1:mapNumber 2 ;
+    ns1:memberOf <http://example.org/longshan/resource/four_bodhisattvas> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/mingong> a ns1:Deity ;
+    rdfs:label "Mingong"@en ;
+    ns1:attendantOf <http://example.org/longshan/resource/ksitigarbha> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Attendant god of Ksitigarbha"@en .
+
+<http://example.org/longshan/resource/oracle_interp> a ns1:Facility ;
+    rdfs:label "Oracle Interpretations"@en ;
+    ns1:partOf <http://example.org/longshan/resource/east_wing> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "解籤處" .
+
+<http://example.org/longshan/resource/qianliyan> a ns1:Deity ;
+    rdfs:label "Qianliyan"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:servantOf <http://example.org/longshan/resource/mazu> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/roof_cut_paste> a ns1:ArchitecturalElement ;
+    rdfs:label "Cut-and-pasted glass flying dragons"@en ;
+    ns1:locatedIn <http://example.org/longshan/resource/lungshan_temple> ;
+    ns1:madeBy <http://example.org/longshan/resource/chang_tienfa> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Roof decoration"@en .
+
+<http://example.org/longshan/resource/samantabhadra> a ns1:Bodhisattva ;
+    rdfs:label "Samantabhadra"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/yuantong_hall> ;
+    ns1:mapNumber 3 ;
+    ns1:memberOf <http://example.org/longshan/resource/four_bodhisattvas> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/samgharama> a ns1:GuardianDeity ;
+    rdfs:label "Samghārāma"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/yuantong_hall> ;
+    ns1:mapNumber 5 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/sanguan> a ns1:Deity ;
+    rdfs:label "Sanguan Dadi"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/guansheng_hall> ;
+    ns1:mapNumber 21 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Sanjie Gong" .
+
+<http://example.org/longshan/resource/shakyamuni_statue> a ns1:Statue ;
+    rdfs:label "Śākyamuni Statue after Completing his Meditation"@en ;
+    ns1:locatedIn <http://example.org/longshan/resource/yuantong_hall> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "釋迦出山像" .
+
+<http://example.org/longshan/resource/shier_pozhe> a ns1:Deity ;
+    rdfs:label "Shier Pozhe"@en ;
+    ns1:attendantOf <http://example.org/longshan/resource/zhusheng> ;
+    ns1:blessesFor <http://example.org/longshan/resource/dom_childbirth> ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:mapNumber 20 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/shuixian> a ns1:Deity ;
+    rdfs:label "Shuixian Zunwang"@en ;
+    ns1:blessesFor <http://example.org/longshan/resource/dom_commerce>,
+        <http://example.org/longshan/resource/dom_shipping> ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:mapNumber 14 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/shunfenger> a ns1:Deity ;
+    rdfs:label "Shunfenger"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:servantOf <http://example.org/longshan/resource/mazu> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/skanda> a ns1:GuardianDeity ;
+    rdfs:label "Skanda"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/yuantong_hall> ;
+    ns1:mapNumber 4 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Idaten" .
+
+<http://example.org/longshan/resource/taisui_hall> a ns1:Hall ;
+    rdfs:label "Tai Sui Hall"@en ;
+    ns1:partOf <http://example.org/longshan/resource/west_wing> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "In the west wing"@en .
+
+<http://example.org/longshan/resource/taiyang> a ns1:CelestialDeity ;
+    rdfs:label "Taiyang Xingjun"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:mapNumber 15 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Rishen",
+        "Taiyang Gong" .
+
+<http://example.org/longshan/resource/taiyin> a ns1:CelestialDeity ;
+    rdfs:label "Taiyin Xingjun"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:mapNumber 17 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Yueniang",
+        "Yueshen" .
+
+<http://example.org/longshan/resource/visitor_center> a ns1:Facility ;
+    rdfs:label "Visitor Information Center"@en ;
+    ns1:partOf <http://example.org/longshan/resource/front_hall> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "觀光服務處" .
+
+<http://example.org/longshan/resource/west_chamber> a ns1:Area ;
+    rdfs:label "West Chamber"@en ;
+    ns1:partOf <http://example.org/longshan/resource/west_wing> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/yuelao> a ns1:Deity ;
+    rdfs:label "Yuelao Shenjun"@en ;
+    ns1:blessesFor <http://example.org/longshan/resource/dom_marriage> ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/yuelao_hall> ;
+    ns1:mapNumber 24 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Yue Lao",
+        "Yuexia Laoren" .
+
+<http://example.org/longshan/resource/zhu_xi> a ns1:DeifiedHuman ;
+    rdfs:label "Zhu Xi"@en ;
+    ns1:memberOf <http://example.org/longshan/resource/wu_wenchang> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Listed among the five Wenchang deities"@en .
+
+<http://example.org/longshan/resource/ziyang> a ns1:DeifiedHuman ;
+    rdfs:label "Ziyang Fuzi"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/wenchang_hall> ;
+    ns1:mapNumber 10 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/bell_tower> a ns1:Tower ;
+    rdfs:label "Bell Tower"@en ;
+    ns1:partOf <http://example.org/longshan/resource/east_wing> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Flat hexagonal sedan-chair roof, the only one of its kind in Taiwan"@en .
+
+<http://example.org/longshan/resource/chang_tienfa> a ns1:Artisan ;
+    rdfs:label "Chang Tien-fa"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Cut-and-paste artisan"@en .
+
+<http://example.org/longshan/resource/chen_lai_zhang> a ns1:Organization ;
+    rdfs:label "Chen, Lai, Zhang Exploration Company"@en ;
+    ns1:originatedFrom <http://example.org/longshan/resource/quanzhou> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Formed by people from three counties in Quanzhou (Jinan, Nanan, Huian) and from Tongan"@en .
+
+<http://example.org/longshan/resource/claim_bell_B> a ns1:Claim ;
+    ns1:claimProperty "bellDrumTiming" ;
+    ns1:claimSource <http://example.org/longshan/resource/source_B> ;
+    ns1:claimValue "Drum struck at dawn, bell at dusk" .
+
+<http://example.org/longshan/resource/claim_bell_T1> a ns1:Claim ;
+    ns1:claimProperty "bellDrumTiming" ;
+    ns1:claimSource <http://example.org/longshan/resource/source_T1> ;
+    ns1:claimValue "Bell greets the morning, drum announces dusk (general temple guide)" .
+
+<http://example.org/longshan/resource/claim_hours_B> a ns1:Claim ;
+    ns1:claimProperty "openingHours" ;
+    ns1:claimSource <http://example.org/longshan/resource/source_B> ;
+    ns1:claimValue "06:00-22:00" .
+
+<http://example.org/longshan/resource/claim_hours_T2> a ns1:Claim ;
+    ns1:claimProperty "openingHours" ;
+    ns1:claimSource <http://example.org/longshan/resource/source_T2> ;
+    ns1:claimValue "06:00-21:30" .
+
+<http://example.org/longshan/resource/claim_incense_B> a ns1:Claim ;
+    ns1:claimProperty "incense" ;
+    ns1:claimSource <http://example.org/longshan/resource/source_B> ;
+    ns1:claimValue "Brochure map shows a Guanyin Incense Burner and an Incense Vendor" .
+
+<http://example.org/longshan/resource/claim_incense_N4> a ns1:Claim ;
+    ns1:claimProperty "incense" ;
+    ns1:claimSource <http://example.org/longshan/resource/source_N4> ;
+    ns1:claimValue "Incense burning banned from 2020-03-13" .
+
+<http://example.org/longshan/resource/dom_business> a ns1:BlessingDomain ;
+    rdfs:label "business"@en ;
+    skos:prefLabel "business"@en .
+
+<http://example.org/longshan/resource/dom_commerce> a ns1:BlessingDomain ;
+    rdfs:label "commerce"@en ;
+    skos:prefLabel "commerce"@en .
+
+<http://example.org/longshan/resource/dom_fishing> a ns1:BlessingDomain ;
+    rdfs:label "fishing"@en ;
+    skos:prefLabel "fishing"@en .
+
+<http://example.org/longshan/resource/dom_harvest> a ns1:BlessingDomain ;
+    rdfs:label "harvest"@en ;
+    skos:prefLabel "harvest"@en .
+
+<http://example.org/longshan/resource/dom_health> a ns1:BlessingDomain ;
+    rdfs:label "health"@en ;
+    skos:prefLabel "health"@en .
+
+<http://example.org/longshan/resource/dom_learning> a ns1:BlessingDomain ;
+    rdfs:label "learning"@en ;
+    skos:prefLabel "learning"@en .
+
+<http://example.org/longshan/resource/dom_literary_careers> a ns1:BlessingDomain ;
+    rdfs:label "literary careers"@en ;
+    skos:prefLabel "literary careers"@en .
+
+<http://example.org/longshan/resource/dom_medicine> a ns1:BlessingDomain ;
+    rdfs:label "medicine"@en ;
+    skos:prefLabel "medicine"@en .
+
+<http://example.org/longshan/resource/dom_rain_for_farmers> a ns1:BlessingDomain ;
+    rdfs:label "rain for farmers"@en ;
+    skos:prefLabel "rain for farmers"@en .
+
+<http://example.org/longshan/resource/dom_safety> a ns1:BlessingDomain ;
+    rdfs:label "safety"@en ;
+    skos:prefLabel "safety"@en .
+
+<http://example.org/longshan/resource/dom_shipping> a ns1:BlessingDomain ;
+    rdfs:label "shipping"@en ;
+    skos:prefLabel "shipping"@en .
+
+<http://example.org/longshan/resource/dom_weather> a ns1:BlessingDomain ;
+    rdfs:label "weather"@en ;
+    skos:prefLabel "weather"@en .
+
+<http://example.org/longshan/resource/dom_writing> a ns1:BlessingDomain ;
+    rdfs:label "writing"@en ;
+    skos:prefLabel "writing"@en .
+
+<http://example.org/longshan/resource/ev_1945> a ns1:HistoricalEvent ;
+    rdfs:label "1945 wartime destruction"@en ;
+    ns1:affected <http://example.org/longshan/resource/lungshan_temple>,
+        <http://example.org/longshan/resource/yuantong_hall> ;
+    ns1:year "1945"^^xsd:gYear ;
+    dcterms:source <http://example.org/longshan/resource/source_B>,
+        <http://example.org/longshan/resource/source_W1> ;
+    schema:description "Main hall totally ruined in World War II [B]; Wikipedia: Taihoku Air Raid, 31 May 1945 [W1]"@en .
+
+<http://example.org/longshan/resource/fest_buddha> a ns1:Festival ;
+    rdfs:label "Buddha's birthday"@en ;
+    ns1:lunarMonth 4 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "4th lunar month"@en .
+
+<http://example.org/longshan/resource/fest_lantern> a ns1:Festival ;
+    rdfs:label "Lantern Exhibition"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Held during the Lunar New Year"@en .
+
+<http://example.org/longshan/resource/fest_yulan> a ns1:Festival ;
+    rdfs:label "Zhongyuan Yulan Festival"@en ;
+    ns1:heritageStatus "Intangible cultural heritage (listed 2013)" ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Listed as intangible cultural heritage in 2013"@en .
+
+<http://example.org/longshan/resource/guanyin> a ns1:Bodhisattva ;
+    rdfs:label "Guanyin Bodhisattva"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/yuantong_hall> ;
+    ns1:mapNumber 1 ;
+    ns1:memberOf <http://example.org/longshan/resource/three_sages_west> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Guanyin Buddha",
+        "Guanyin Ma" .
+
+<http://example.org/longshan/resource/guanyin_mountain> a ns1:GeographicPlace ;
+    rdfs:label "Guanyin Mountain"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/huatuo_hall> a ns1:Hall ;
+    rdfs:label "Huatuo Hall"@en ;
+    ns1:adjacentTo <http://example.org/longshan/resource/wenchang_hall> ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "East side hall next to the rear hall"@en .
+
+<http://example.org/longshan/resource/humen> a ns1:Gate,
+        ns1:Hall ;
+    rdfs:label "Humen Hall"@en ;
+    ns1:partOf <http://example.org/longshan/resource/front_hall> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Humen",
+        "Tiger Gate" ;
+    schema:description "Exit, at the west end of the front hall"@en .
+
+<http://example.org/longshan/resource/hung_kunfu> a ns1:Artisan ;
+    rdfs:label "Hung Kun-fu"@en ;
+    ns1:originatedFrom <http://example.org/longshan/resource/xiamen> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Engraver from Xiamen"@en .
+
+<http://example.org/longshan/resource/li_luhsing> a ns1:Artisan ;
+    rdfs:label "Li Lu-hsing"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Cast the copper pillar at Taipei Iron Factory"@en .
+
+<http://example.org/longshan/resource/lungshan_jinan> a ns1:Temple ;
+    rdfs:label "Lungshan Temple, Jinan, Fujian"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Ancestral temple of Guanyin's divided spirit"@en .
+
+<http://example.org/longshan/resource/monk_fuzhi> a ns1:Person ;
+    rdfs:label "Monk Fuzhi"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Abbot who led the 1919 rebuild"@en .
+
+<http://example.org/longshan/resource/source_T1> a ns1:SourceDocument ;
+    rdfs:label "Taipei Travel: 10 things to pay attention to when visiting a Taiwanese temple"@en ;
+    ns1:sourceTag "T1" ;
+    schema:url "https://www.travel.taipei/en/featured/details/19559"^^xsd:anyURI .
+
+<http://example.org/longshan/resource/source_T2> a ns1:SourceDocument ;
+    rdfs:label "Taipei Travel: Lungshan Temple attraction page"@en ;
+    ns1:sourceTag "T2" ;
+    schema:url "https://www.travel.Taipei/en/attraction/details/487"^^xsd:anyURI .
+
+<http://example.org/longshan/resource/three_kingdoms_novel> a ns1:LiteraryWork ;
+    rdfs:label "Romance of the Three Kingdoms"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/wenchang> a ns1:Deity ;
+    rdfs:label "Wenchang Dijun"@en ;
+    ns1:blessesFor <http://example.org/longshan/resource/dom_career_and_promotion>,
+        <http://example.org/longshan/resource/dom_learning>,
+        <http://example.org/longshan/resource/dom_writing> ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/wenchang_hall> ;
+    ns1:mapNumber 8 ;
+    ns1:memberOf <http://example.org/longshan/resource/wu_wenchang> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Zitong Dijun" .
+
+<http://example.org/longshan/resource/xiamen> a ns1:GeographicPlace ;
+    rdfs:label "Xiamen"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/yuelao_hall> a ns1:Hall ;
+    rdfs:label "Yuelao Hall"@en ;
+    ns1:adjacentTo <http://example.org/longshan/resource/guansheng_hall> ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "West side hall next to the rear hall"@en .
+
+<http://example.org/longshan/resource/zhusheng> a ns1:Deity ;
+    rdfs:label "Zhusheng Niang Niang"@en ;
+    ns1:blessesFor <http://example.org/longshan/resource/dom_childbirth>,
+        <http://example.org/longshan/resource/dom_marriage> ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:mapNumber 18 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Songzi Niang Niang" .
+
+<http://example.org/longshan/resource/courtyard> a ns1:Area ;
+    rdfs:label "Front courtyard"@en ;
+    ns1:leadsTo <http://example.org/longshan/resource/humen>,
+        <http://example.org/longshan/resource/yuantong_hall> ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Open area between the front hall and Yuantong Hall where the brochure map draws the Guanyin Incense Burner; the brochure does not name it"@en .
+
+<http://example.org/longshan/resource/dom_career_and_promotion> a ns1:BlessingDomain ;
+    rdfs:label "career and promotion"@en ;
+    skos:prefLabel "career and promotion"@en .
+
+<http://example.org/longshan/resource/dom_good_fortune> a ns1:BlessingDomain ;
+    rdfs:label "good fortune"@en ;
+    skos:prefLabel "good fortune"@en .
+
+<http://example.org/longshan/resource/dom_marriage> a ns1:BlessingDomain ;
+    rdfs:label "marriage"@en ;
+    skos:prefLabel "marriage"@en .
+
+<http://example.org/longshan/resource/investiture_gods> a ns1:LiteraryWork ;
+    rdfs:label "Investiture of the Gods"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/ksitigarbha> a ns1:Bodhisattva ;
+    rdfs:label "Ksitigarbha Bodhisattva"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/guansheng_hall> ;
+    ns1:mapNumber 23 ;
+    ns1:memberOf <http://example.org/longshan/resource/four_bodhisattvas> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Dayuan Dizang Pusa" .
+
+<http://example.org/longshan/resource/mazu> a ns1:Deity ;
+    rdfs:label "Tianshang Shengmu"@en ;
+    ns1:enshrinedIn <http://example.org/longshan/resource/tianshang_hall> ;
+    ns1:mapNumber 16 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "Mazu",
+        "Tianhou" .
+
+<http://example.org/longshan/resource/quanzhou> a ns1:GeographicPlace ;
+    rdfs:label "Quanzhou"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/source_N4> a ns1:SourceDocument ;
+    rdfs:label "Focus Taiwan: Longshan Temple to ban incense burning from March 13 (2020-02-28)"@en ;
+    ns1:sourceTag "N4" ;
+    schema:url "https://focustaiwan.tw/society/202002280016"^^xsd:anyURI .
+
+<http://example.org/longshan/resource/dom_childbirth> a ns1:BlessingDomain ;
+    rdfs:label "childbirth"@en ;
+    skos:prefLabel "childbirth"@en .
+
+<http://example.org/longshan/resource/four_bodhisattvas> a ns1:DeityGroup ;
+    rdfs:label "Four major bodhisattvas"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "four major bodhisattvas" ;
+    schema:description "Mahayana grouping"@en .
+
+<http://example.org/longshan/resource/source_W1> a ns1:SourceDocument ;
+    rdfs:label "Wikipedia: Longshan Temple (Taipei)"@en ;
+    ns1:sourceTag "W1" ;
+    schema:url "https://en.wikipedia.org/wiki/Longshan_Temple_(Taipei)"^^xsd:anyURI .
+
+<http://example.org/longshan/resource/three_sages_west> a ns1:DeityGroup ;
+    rdfs:label "Three Sages in the West"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Mahayana grouping"@en .
+
+<http://example.org/longshan/resource/east_wing> a ns1:Area ;
+    rdfs:label "East wing"@en ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/rear_hall> a ns1:Hall ;
+    rdfs:label "Rear hall"@en ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "back hall" ;
+    schema:description "Double eave roof with single eaves at each side; three shrine sections"@en .
+
+<http://example.org/longshan/resource/sanchuan_hall> a ns1:Hall ;
+    rdfs:label "Sanchuan Hall"@en ;
+    ns1:partOf <http://example.org/longshan/resource/front_hall> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Central part of the front hall, along the street"@en .
+
+<http://example.org/longshan/resource/west_wing> a ns1:Area ;
+    rdfs:label "West wing"@en ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> .
+
+<http://example.org/longshan/resource/wu_wenchang> a ns1:DeityGroup ;
+    rdfs:label "Wu Wenchang"@en ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "five Wenchang",
+        "five Wenchang deities" ;
+    schema:description "The five Wenchang deities of Daoism"@en .
+
+<http://example.org/longshan/resource/front_hall> a ns1:Hall ;
+    rdfs:label "Front hall"@en ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "11 chambers comprising the Sanchuan Hall, Longmen Hall and Humen Hall; standard sanchuan layout with a sichui roof with hanging gable and a hip roof with eight eaves"@en .
+
+<http://example.org/longshan/resource/guansheng_hall> a ns1:Hall ;
+    rdfs:label "Guan Sheng Di Jun Hall"@en ;
+    ns1:partOf <http://example.org/longshan/resource/rear_hall> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "West section of the rear hall"@en .
+
+<http://example.org/longshan/resource/wenchang_hall> a ns1:Hall ;
+    rdfs:label "Wenchang Dijun Hall"@en ;
+    ns1:partOf <http://example.org/longshan/resource/rear_hall> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "East section of the rear hall"@en .
+
+<http://example.org/longshan/resource/yuantong_hall> a ns1:Hall ;
+    rdfs:label "Yuantong Hall"@en ;
+    ns1:leadsTo <http://example.org/longshan/resource/rear_hall> ;
+    ns1:partOf <http://example.org/longshan/resource/lungshan_temple> ;
+    ns1:pillarCount 42 ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    skos:altLabel "main hall" ;
+    schema:description "Main hall: double eave roof, verandah, 42 pillars, nail-free spiral caisson"@en .
+
+<http://example.org/longshan/resource/tianshang_hall> a ns1:Hall ;
+    rdfs:label "Tianshang Shengmu Hall"@en ;
+    ns1:partOf <http://example.org/longshan/resource/rear_hall> ;
+    dcterms:source <http://example.org/longshan/resource/source_B> ;
+    schema:description "Centre section of the rear hall"@en .
+
+<http://example.org/longshan/resource/lungshan_temple> a ns1:Temple ;
+    rdfs:label "Banka Lungshan Temple"@en ;
+    ns1:areaPing 1800.0 ;
+    ns1:facing "south" ;
+    ns1:hasClaim <http://example.org/longshan/resource/claim_bell_B>,
+        <http://example.org/longshan/resource/claim_bell_T1>,
+        <http://example.org/longshan/resource/claim_hours_B>,
+        <http://example.org/longshan/resource/claim_hours_T2>,
+        <http://example.org/longshan/resource/claim_incense_B>,
+        <http://example.org/longshan/resource/claim_incense_N4> ;
+    ns1:heritageStatus "National Historic Monument (upgraded 2018)" ;
+    ns1:hosts <http://example.org/longshan/resource/fest_buddha>,
+        <http://example.org/longshan/resource/fest_lantern>,
+        <http://example.org/longshan/resource/fest_yulan> ;
+    ns1:spiritDividedFrom <http://example.org/longshan/resource/lungshan_jinan> ;
+    dcterms:source <http://example.org/longshan/resource/source_B>,
+        <http://example.org/longshan/resource/source_W1> ;
+    skos:altLabel "Banga Lungshan Temple",
+        "Bangka Lungshan Temple",
+        "Longshan Temple",
+        "Lungshan Temple",
+        "Lungshan Temple of Manka",
+        "Mengjia Longshan Temple" ;
+    schema:address "No. 211, Guangzhou St., Wanhua Dist., Taipei City" ;
+    schema:description "Temple in Wanhua, Taipei; main deity Guanyin; National Historic Monument since 2018"@en ;
+    schema:telephone "02-2302-5162" .
+
+<http://example.org/longshan/resource/source_B> a ns1:SourceDocument ;
+    rdfs:label "Banka Lungshan Temple: A brief introduction (temple brochure, English)"@en ;
+    ns1:sourceTag "B" .
+

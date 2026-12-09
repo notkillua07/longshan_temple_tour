@@ -1,0 +1,90 @@
+{
+  "Q2 childbirth attendants": {
+    "query": "SELECT ?attendantLabel ?goddessLabel ?hallLabel ?otherLabel WHERE {\n          ?a lst:attendantOf ?g . ?g lst:enshrinedIn ?h .\n          ?other lst:enshrinedIn ?h ; lst:blessesFor res:dom_childbirth .\n          FILTER(?other != ?a && ?other != ?g)\n          ?a rdfs:label ?attendantLabel . ?g rdfs:label ?goddessLabel .\n          ?h rdfs:label ?hallLabel . ?other rdfs:label ?otherLabel .\n          FILTER(?g = res:zhusheng) }",
+    "rows": [
+      [
+        "Shier Pozhe",
+        "Zhusheng Niang Niang",
+        "Tianshang Shengmu Hall",
+        "Chitou Furen"
+      ]
+    ]
+  },
+  "Q3 Wu Wenchang member in another hall": {
+    "query": "SELECT ?memberLabel ?hallLabel WHERE {\n          res:wenchang lst:memberOf ?grp ; lst:enshrinedIn ?h0 .\n          ?m lst:memberOf ?grp ; lst:enshrinedIn ?h .\n          FILTER(?h != ?h0)\n          ?m rdfs:label ?memberLabel . ?h rdfs:label ?hallLabel }",
+    "rows": [
+      [
+        "Guan Sheng Di Jun",
+        "Guan Sheng Di Jun Hall"
+      ]
+    ]
+  },
+  "Q4 where to pray for learning (uses rule R2)": {
+    "query": "SELECT ?hallLabel ?figLabel WHERE {\n          ?h lst:recommendedFor res:dom_learning ; rdfs:label ?hallLabel .\n          ?f lst:enshrinedIn ?h ; lst:blessesFor res:dom_learning ; rdfs:label ?figLabel }",
+    "rows": [
+      [
+        "Wenchang Dijun Hall",
+        "Wenchang Dijun"
+      ]
+    ]
+  },
+  "Q5 mold maker of entrance artwork sharing a novel with the front wall": {
+    "query": "SELECT ?artLabel ?novelLabel ?makerLabel WHERE {\n          res:front_wall_stone lst:depictsCharactersFrom ?novel .\n          ?art lst:depictsCharactersFrom ?novel ; lst:moldMadeBy ?maker .\n          FILTER(?art != res:front_wall_stone)\n          ?art rdfs:label ?artLabel . ?novel rdfs:label ?novelLabel . ?maker rdfs:label ?makerLabel }",
+    "rows": [
+      [
+        "Molded Copper Pillar With Dragon Patterns",
+        "Investiture of the Gods",
+        "Hung Kun-fu"
+      ]
+    ]
+  },
+  "Q6 servants of the sea goddess and their hall": {
+    "query": "SELECT ?servantLabel ?hallLabel WHERE {\n          ?s lst:servantOf res:mazu ; lst:enshrinedIn ?h .\n          ?s rdfs:label ?servantLabel . ?h rdfs:label ?hallLabel }",
+    "rows": [
+      [
+        "Qianliyan",
+        "Tianshang Shengmu Hall"
+      ],
+      [
+        "Shunfenger",
+        "Tianshang Shengmu Hall"
+      ]
+    ]
+  },
+  "Q9 bodhisattvas outside the main hall and their attendants": {
+    "query": "SELECT ?bLabel ?hallLabel ?attLabel WHERE {\n          ?b lst:memberOf res:four_bodhisattvas ; lst:enshrinedIn ?h .\n          FILTER(?h != res:yuantong_hall)\n          OPTIONAL { ?b lst:hasAttendant ?att . ?att rdfs:label ?attLabel }\n          ?b rdfs:label ?bLabel . ?h rdfs:label ?hallLabel }",
+    "rows": [
+      [
+        "Ksitigarbha Bodhisattva",
+        "Guan Sheng Di Jun Hall",
+        "Daoming"
+      ],
+      [
+        "Ksitigarbha Bodhisattva",
+        "Guan Sheng Di Jun Hall",
+        "Mingong"
+      ]
+    ]
+  },
+  "Q8 opening hours claims (conflict kept)": {
+    "query": "SELECT ?value ?sourceLabel WHERE {\n          res:lungshan_temple lst:hasClaim ?c . ?c lst:claimProperty \"openingHours\" ;\n             lst:claimValue ?value ; lst:claimSource ?src . ?src rdfs:label ?sourceLabel }",
+    "rows": [
+      [
+        "06:00-21:30",
+        "Taipei Travel: Lungshan Temple attraction page"
+      ],
+      [
+        "06:00-22:00",
+        "Banka Lungshan Temple: A brief introduction (temple brochure, English)"
+      ]
+    ]
+  },
+  "Everything located in the rear hall (uses rule R1)": {
+    "query": "SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { ?x lst:locatedIn res:rear_hall }",
+    "rows": [
+      [
+        "19"
+      ]
+    ]
+  }
+}

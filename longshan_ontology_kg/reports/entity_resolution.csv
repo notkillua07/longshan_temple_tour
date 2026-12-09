@@ -1,0 +1,83 @@
+mention,kind,entity,method,score
+Guanyin Bodhisattva,figure,guanyin,exact,100
+Yuantong Hall,hall,yuantong_hall,exact,100
+Guanyin Buddha,alias,guanyin,token,72.7
+Guanyin Ma,alias,guanyin,token,82.4
+Mañjuśrī,figure,manjusri,exact,100
+Yuantong Hall,hall,yuantong_hall,exact,100
+Samantabhadra,figure,samantabhadra,exact,100
+Yuantong Hall,hall,yuantong_hall,exact,100
+Skanda,figure,skanda,exact,100
+Yuantong Hall,hall,yuantong_hall,exact,100
+Idaten,alias,skanda,alias-attached,66.7
+Samghārāma,figure,samgharama,exact,100
+Yuantong Hall,hall,yuantong_hall,exact,100
+Eighteen Arhats,figure,eighteen_arhats,exact,100
+Yuantong Hall,hall,yuantong_hall,exact,100
+Eighteen Venerable Sages,alias,eighteen_arhats,alias-attached,61.1
+Da Kui Xingjun,figure,da_kui,exact,100
+Wenchang Dijun Hall,hall,wenchang_hall,exact,100
+Kui Xing,alias,da_kui,alias-attached,73.7
+Wenkui Fuzi,alias,da_kui,alias-attached,63.2
+Wenchang Dijun,figure,wenchang,exact,100
+Wenchang Dijun Hall,hall,wenchang_hall,exact,100
+Zitong Dijun,alias,wenchang,alias-attached,58.3
+Ma Ye,figure,ma_ye,exact,100
+Wenchang Dijun Hall,hall,wenchang_hall,exact,100
+Ziyang Fuzi,figure,ziyang,exact,100
+Wenchang Dijun Hall,hall,wenchang_hall,exact,100
+Fudezhengshen,figure,fude,exact,100
+Tianshang Shengmu Hall,hall,tianshang_hall,exact,100
+Tudigong,alias,fude,alias-attached,66.7
+Chenghuang Ye,figure,chenghuang,exact,100
+Tianshang Shengmu Hall,hall,tianshang_hall,exact,100
+Long Ye,figure,long_ye,exact,100
+Tianshang Shengmu Hall,hall,tianshang_hall,exact,100
+Shuixian Zunwang,figure,shuixian,exact,100
+Tianshang Shengmu Hall,hall,tianshang_hall,exact,100
+Taiyang Xingjun,figure,taiyang,exact,100
+Tianshang Shengmu Hall,hall,tianshang_hall,exact,100
+Rishen,alias,taiyang,alias-attached,61.5
+Taiyang Gong,alias,taiyang,alias-attached,72.0
+Tianshang Shengmu,figure,mazu,exact,100
+Tianshang Shengmu Hall,hall,tianshang_hall,exact,100
+Mazu,alias,mazu,alias-attached,50.0
+Tianhou,alias,mazu,alias-attached,66.7
+Taiyin Xingjun,figure,taiyin,exact,100
+Tianshang Shengmu Hall,hall,tianshang_hall,exact,100
+Yueniang,alias,taiyin,alias-attached,66.7
+Yueshen,alias,taiyin,alias-attached,71.4
+Zhusheng Niang Niang,figure,zhusheng,exact,100
+Tianshang Shengmu Hall,hall,tianshang_hall,exact,100
+Songzi Niang Niang,alias,zhusheng,alias-attached,76.5
+Chitou Furen,figure,chitou,exact,100
+Tianshang Shengmu Hall,hall,tianshang_hall,exact,100
+Shier Pozhe,figure,shier_pozhe,exact,100
+Tianshang Shengmu Hall,hall,tianshang_hall,exact,100
+Sanguan Dadi,figure,sanguan,exact,100
+Guan Sheng Di Jun Hall,hall,guansheng_hall,exact,100
+Sanjie Gong,alias,sanguan,alias-attached,58.8
+Guan Sheng Di Jun,figure,guan_yu,exact,100
+Guan Sheng Di Jun Hall,hall,guansheng_hall,exact,100
+Yunchang,alias,guan_yu,alias-attached,77.8
+Ksitigarbha Bodhisattva,figure,ksitigarbha,exact,100
+Guan Sheng Di Jun Hall,hall,guansheng_hall,exact,100
+Dayuan Dizang Pusa,alias,ksitigarbha,alias-attached,53.3
+Yuelao Shenjun,figure,yuelao,exact,100
+Yuelao Hall,hall,yuelao_hall,exact,100
+Yue Lao,alias,yuelao,alias-attached,75.0
+Yuexia Laoren,alias,yuelao,alias-attached,64.0
+Huatuo Xianshi,figure,huatuo,exact,100
+Huatuo Hall,hall,huatuo_hall,exact,100
+Yuanhua,alias,huatuo,alias-attached,66.7
+Qianliyan,figure,qianliyan,exact,100
+Shunfenger,figure,shunfenger,exact,100
+Guan Sheng Dijun,variant,guan_yu,exact,100
+Zitong ding Dijun,variant,wenchang,fuzzy,84.61538461538461
+Banga Lungshan Temple,variant,lungshan_temple,exact,100
+Kuanyin,variant,,new,75.0
+Lungshan Temple of Mengjia,variant,lungshan_temple,fuzzy,86.36363636363636
+Mañjuśrī Bodhisattva,variant,manjusri,token,100.0
+Yue Lao,variant,yuelao,exact,100
+main hall,variant,yuantong_hall,exact,100
+Matsu,variant,,new,66.66666666666667

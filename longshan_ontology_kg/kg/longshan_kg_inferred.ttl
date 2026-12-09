@@ -1,0 +1,378 @@
+@prefix lst: <http://example.org/longshan/ontology#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix res: <http://example.org/longshan/resource/> .
+@prefix schema: <https://schema.org/> .
+
+res:amitabha a lst:Deity,
+        lst:SacredFigure .
+
+res:bronze_pillars a lst:Artwork ;
+    lst:locatedIn res:front_hall,
+        res:lungshan_temple .
+
+res:caisson a lst:Artwork ;
+    lst:locatedIn res:lungshan_temple .
+
+res:chenghuang a lst:Deity,
+        lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:tianshang_hall .
+
+res:chitou a lst:Deity,
+        lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:tianshang_hall .
+
+res:claim_bell_B prov:wasDerivedFrom res:source_B .
+
+res:claim_bell_T1 prov:wasDerivedFrom res:source_T1 .
+
+res:claim_hours_B prov:wasDerivedFrom res:source_B .
+
+res:claim_hours_T2 prov:wasDerivedFrom res:source_T2 .
+
+res:claim_incense_B prov:wasDerivedFrom res:source_B .
+
+res:claim_incense_N4 prov:wasDerivedFrom res:source_N4 .
+
+res:copper_pillar a lst:Artwork ;
+    lst:locatedIn res:front_hall,
+        res:lungshan_temple ;
+    lst:madeBy res:hung_kunfu,
+        res:li_luhsing ;
+    schema:creator res:hung_kunfu,
+        res:li_luhsing .
+
+res:da_kui a lst:Deity,
+        lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:wenchang_hall .
+
+res:eighteen_arhats a lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:yuantong_hall .
+
+res:ev_1709 schema:attendee res:chen_lai_zhang .
+
+res:four_bodhisattvas a lst:SacredFigure .
+
+res:front_wall_stone a lst:Artwork ;
+    lst:locatedIn res:front_hall,
+        res:lungshan_temple .
+
+res:fude a lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:tianshang_hall .
+
+res:great_bell a lst:Artwork ;
+    lst:locatedIn res:east_wing,
+        res:lungshan_temple .
+
+res:guan_yu a lst:Deity,
+        lst:SacredFigure ;
+    lst:locatedIn res:guansheng_hall,
+        res:lungshan_temple,
+        res:rear_hall .
+
+res:guanyin a lst:Deity,
+        lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:yuantong_hall .
+
+res:guanyin_burner a lst:Artwork ;
+    lst:locatedIn res:lungshan_temple .
+
+res:guanyin_statue a lst:Artwork ;
+    lst:locatedIn res:lungshan_temple .
+
+res:huatuo a lst:Deity,
+        lst:SacredFigure ;
+    lst:locatedIn res:huatuo_hall,
+        res:lungshan_temple .
+
+res:imperial_road a lst:Artwork .
+
+res:ksitigarbha a lst:Deity,
+        lst:SacredFigure ;
+    lst:hasAttendant res:daoming,
+        res:mingong ;
+    lst:locatedIn res:guansheng_hall,
+        res:lungshan_temple,
+        res:rear_hall .
+
+res:long_ye a lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:tianshang_hall .
+
+res:lu_dongbin a lst:SacredFigure .
+
+res:lungshan_jinan a lst:Space .
+
+res:ma_ye a lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:wenchang_hall .
+
+res:mahasthamaprapta a lst:SacredFigure .
+
+res:manjusri a lst:Deity,
+        lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:yuantong_hall .
+
+res:roof_cut_paste a lst:Artwork ;
+    schema:creator res:chang_tienfa .
+
+res:samantabhadra a lst:Deity,
+        lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:yuantong_hall .
+
+res:samgharama a lst:Deity,
+        lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:yuantong_hall .
+
+res:sanguan a lst:SacredFigure ;
+    lst:locatedIn res:guansheng_hall,
+        res:lungshan_temple,
+        res:rear_hall .
+
+res:shakyamuni_statue a lst:Artwork ;
+    lst:locatedIn res:lungshan_temple .
+
+res:shuixian a lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:tianshang_hall .
+
+res:skanda a lst:Deity,
+        lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:yuantong_hall .
+
+res:taiyang a lst:Deity,
+        lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:tianshang_hall .
+
+res:taiyin a lst:Deity,
+        lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:tianshang_hall .
+
+res:three_sages_west a lst:SacredFigure .
+
+res:wenchang a lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:wenchang_hall .
+
+res:wu_wenchang a lst:SacredFigure .
+
+res:yuelao a lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:yuelao_hall .
+
+res:zhu_xi a lst:Deity,
+        lst:SacredFigure .
+
+res:zhusheng a lst:SacredFigure ;
+    lst:hasAttendant res:shier_pozhe ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:tianshang_hall .
+
+res:ziyang a lst:Deity,
+        lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:wenchang_hall .
+
+res:chang_tienfa a lst:Person .
+
+res:courtyard a lst:Space .
+
+res:daoming a lst:AttendantDeity,
+        lst:SacredFigure .
+
+res:mingong a lst:AttendantDeity,
+        lst:SacredFigure .
+
+res:qianliyan a lst:AttendantDeity,
+        lst:SacredFigure ;
+    lst:attendantOf res:mazu ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:tianshang_hall .
+
+res:shier_pozhe a lst:AttendantDeity,
+        lst:SacredFigure ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:tianshang_hall .
+
+res:shunfenger a lst:AttendantDeity,
+        lst:SacredFigure ;
+    lst:attendantOf res:mazu ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:tianshang_hall .
+
+res:west_wing a lst:Space ;
+    lst:hasPart res:drum_tower,
+        res:kaishan_hall,
+        res:taisui_hall,
+        res:west_chamber .
+
+res:bell_tower a lst:Space ;
+    lst:partOf res:lungshan_temple .
+
+res:donation_booth a lst:Space ;
+    lst:partOf res:lungshan_temple .
+
+res:drum_tower a lst:Space ;
+    lst:partOf res:lungshan_temple .
+
+res:east_chamber a lst:Space ;
+    lst:partOf res:lungshan_temple .
+
+res:east_wing a lst:Space ;
+    lst:hasPart res:bell_tower,
+        res:donation_booth,
+        res:east_chamber,
+        res:oracle_interp .
+
+res:humen a lst:Space ;
+    lst:partOf res:lungshan_temple .
+
+res:hung_kunfu a lst:Person .
+
+res:incense_vendor a lst:Space ;
+    lst:partOf res:lungshan_temple .
+
+res:kaishan_hall a lst:Space ;
+    lst:partOf res:lungshan_temple .
+
+res:li_luhsing a lst:Person .
+
+res:longmen a lst:Space ;
+    lst:partOf res:lungshan_temple .
+
+res:mazu a lst:SacredFigure ;
+    lst:hasAttendant res:qianliyan,
+        res:shunfenger ;
+    lst:locatedIn res:lungshan_temple,
+        res:rear_hall,
+        res:tianshang_hall .
+
+res:oracle_interp a lst:Space ;
+    lst:partOf res:lungshan_temple .
+
+res:sanchuan_hall a lst:Space ;
+    lst:hasPart res:guanyin_oracle_seat ;
+    lst:partOf res:lungshan_temple .
+
+res:taisui_hall a lst:Space ;
+    lst:partOf res:lungshan_temple .
+
+res:visitor_center a lst:Space ;
+    lst:partOf res:lungshan_temple .
+
+res:west_chamber a lst:Space ;
+    lst:partOf res:lungshan_temple .
+
+res:guansheng_oracle_seat a lst:Space ;
+    lst:partOf res:lungshan_temple,
+        res:rear_hall .
+
+res:guanyin_oracle_seat a lst:Space ;
+    lst:partOf res:front_hall,
+        res:lungshan_temple .
+
+res:huatuo_hall a lst:Space ;
+    lst:recommendedFor res:dom_health,
+        res:dom_medicine .
+
+res:yuelao_hall a lst:Space ;
+    lst:recommendedFor res:dom_marriage .
+
+res:front_hall a lst:Space ;
+    lst:hasPart res:guanyin_oracle_seat,
+        res:humen,
+        res:incense_vendor,
+        res:longmen,
+        res:sanchuan_hall,
+        res:visitor_center .
+
+res:guansheng_hall a lst:Space ;
+    lst:adjacentTo res:yuelao_hall ;
+    lst:hasPart res:guansheng_oracle_seat ;
+    lst:partOf res:lungshan_temple ;
+    lst:recommendedFor res:dom_business .
+
+res:wenchang_hall a lst:Space ;
+    lst:adjacentTo res:huatuo_hall ;
+    lst:partOf res:lungshan_temple ;
+    lst:recommendedFor res:dom_career_and_promotion,
+        res:dom_good_fortune,
+        res:dom_learning,
+        res:dom_literary_careers,
+        res:dom_writing .
+
+res:yuantong_hall a lst:Space .
+
+res:tianshang_hall a lst:Space ;
+    lst:partOf res:lungshan_temple ;
+    lst:recommendedFor res:dom_childbirth,
+        res:dom_commerce,
+        res:dom_fishing,
+        res:dom_good_fortune,
+        res:dom_harvest,
+        res:dom_marriage,
+        res:dom_rain_for_farmers,
+        res:dom_safety,
+        res:dom_shipping,
+        res:dom_weather .
+
+res:rear_hall a lst:Space ;
+    lst:hasPart res:guansheng_hall,
+        res:guansheng_oracle_seat,
+        res:tianshang_hall,
+        res:wenchang_hall .
+
+res:lungshan_temple a lst:Space ;
+    lst:hasPart res:bell_tower,
+        res:courtyard,
+        res:donation_booth,
+        res:drum_tower,
+        res:east_chamber,
+        res:east_wing,
+        res:front_hall,
+        res:guansheng_hall,
+        res:guansheng_oracle_seat,
+        res:guanyin_oracle_seat,
+        res:huatuo_hall,
+        res:humen,
+        res:incense_vendor,
+        res:kaishan_hall,
+        res:longmen,
+        res:oracle_interp,
+        res:rear_hall,
+        res:sanchuan_hall,
+        res:taisui_hall,
+        res:tianshang_hall,
+        res:visitor_center,
+        res:wenchang_hall,
+        res:west_chamber,
+        res:west_wing,
+        res:yuantong_hall,
+        res:yuelao_hall .
+
