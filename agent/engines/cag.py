@@ -28,6 +28,7 @@ from agent.types import AgentResult, Turn
 
 log = logging.getLogger("agent.cag")
 
+PREFILL_CHUNK = 1024
 CAG_SYSTEM = RULES + "\n" + CITE_RULE + "\n\nTEMPLE KNOWLEDGE:\n\n{knowledge}"
 
 
@@ -95,10 +96,25 @@ class CAGEngine:
         print(msg, flush=True)
 
     def _build(self) -> DynamicCache:
+        """One pass over the knowledge, fed in chunks into the same cache (chunked prefill).
+
+        A single 9k-token forward pass needs a (heads x 9k x 9k) attention matrix, ~3.6 GB, which
+        does not fit a 6 GB laptop GPU next to the weights. Each chunk attends to the cache plus
+        itself, so the result is the same cache with a much smaller peak.
+        """
         cache = DynamicCache(config=self.llm.model.config)
+        n = self.knowledge_len
         with self.llm.lock, torch.no_grad():
-            # logits_to_keep=1: only the last position's logits, not (tokens x vocab) of them
-            self.llm.model(input_ids=self.prefix_ids, past_key_values=cache, use_cache=True, logits_to_keep=1)
+            for start in range(0, n, PREFILL_CHUNK):
+                ids = self.prefix_ids[:, start : start + PREFILL_CHUNK]
+                # logits_to_keep=1: only the last position's logits, not (tokens x vocab) of them
+                self.llm.model(
+                    input_ids=ids,
+                    attention_mask=torch.ones((1, start + ids.shape[1]), dtype=torch.long, device=ids.device),
+                    past_key_values=cache,
+                    use_cache=True,
+                    logits_to_keep=1,
+                )
         return cache
 
     def _save(self) -> None:

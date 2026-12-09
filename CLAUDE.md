@@ -60,7 +60,17 @@ Working notes for Claude Code on this project. The full brief is [claude_code_pr
 - GraphRAG context order: seed paths + recommendation chains → seed literals → level-1 facts → neighbours' literals → level-1 structure (partOf/locatedIn) → level 2; cap 60.
 - Gotcha: the tiny test model's Llama-2 chat template folds the system message into the first user turn, so a system-only prefix renders empty; the test sets its own template, and `CAGEngine` raises if the knowledge isn't in the rendered prefix.
 - Gotcha: transformers 5.27 warns `past_key_values` is deprecated in `forward` (renamed `cache`, removal in 5.40); still works.
-- **Blocker (2026-12-09 ~22:30):** after the crash the machine had only ~2.5 GB of commit memory free (21 of 23.7 GB committed; visible apps ~7 GB). The weight download (hf_xet) and even pytest died with out-of-memory errors. Asked the user to restart / close apps. Model loading now streams weights straight to CUDA (`device_map="cuda"`) to lower the RAM peak.
+- **Blocker (2026-12-09 ~22:30), resolved by a restart:** after the crash the machine had only ~2.5 GB of commit memory free, and the weight download and pytest died out of memory. After the restart: 6 GB RAM free; the Qwen2.5-1.5B download (3.6 GB) took 4 min. Model loading streams weights straight to CUDA (`device_map="cuda"`) to keep the RAM peak low.
+- **Gotcha: hub kernels.** transformers 5 swaps in Liger "hub kernels" on CUDA, which import `triton` (not available on Windows) → model load failed. `agent/config.py` sets `USE_HUB_KERNELS=NO` by default (before transformers is imported).
+- **Gotcha: CAG prefill OOM.** One forward pass over 9014 tokens needs a ~3.6 GB attention matrix → CUDA OOM on 6 GB. `CAGEngine._build` now does chunked prefill (1024 tokens per chunk into the same cache).
+- `finalize()` keeps valid inline tags ("per [T2]" stays readable), drops invented ones, strips the model's own "Sources:" (also mid-line), appends one canonical `Sources:` line.
+
+#### Stage 4.2 results (Qwen2.5-1.5B-Instruct, bf16, RTX 3060 6 GB)
+- Model: weights 2.88 GB on CUDA, loads in ~6 s. CAG knowledge = **9014 tokens** (30,869 chars: KB + 167 asserted-edge sentences). Cache file `cache/kv_Qwen--Qwen2.5-1.5B-Instruct_03ef7f44d652a6c4.pt` = **246.5 MB**; built in 2.9 s, reloaded from disk in 0.2 s. Cache length is back at 9014 after every answer; the same question gives the same answer twice.
+- CAG latency ~1.3-1.8 s for short answers (≈30 new tokens processed per question instead of 9k), up to ~10 s for long ones.
+- Q1: all three engines correct. Q2: RAG correct; GraphRAG has the right hops (`shier_pozhe -attendantOf-> zhusheng`, `chitou -enshrinedIn-> tianshang_hall <-enshrinedIn- zhusheng`) but names Zhusheng instead of Chitou as the protector (the KG has no "protects women" description for Chitou); CAG wrong (says Wenchang Dijun Hall). Q4: GraphRAG fully correct (Wenchang Dijun Hall, Ma Ye `mountOf` Wenchang); RAG says "front hall"; CAG calls Wenchang Dijun the horse. The 1.5B model struggles to read a 9k-token context: a finding for the evaluation.
+- Slow tests (`uv run pytest -m slow`): 3 passed (tiny model: cache back to knowledge length, second question = asked alone, cache file reloads).
+- Still to do for 1.2: the Yue Lao answer doesn't say "Tiger Gate / Drum Tower side" yet (the KB says "west"; the left/right convention lives in the scenes notes). Plan for 4.3.
 
 ## User decisions (2026-12-09)
 

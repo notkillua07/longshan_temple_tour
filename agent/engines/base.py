@@ -89,7 +89,10 @@ def finalize(raw: str, kb: KnowledgeBase, allowed: list[str] | None, fallback: l
     cited = [t for t in TAG_RE.findall(raw) if t in allowed_set] if use_cited else []
     body_lines = [l for l in raw.strip().splitlines() if not SOURCES_LINE_RE.match(l)]
     body = "\n".join(body_lines)
-    body = TAG_RE.sub("", body)
+    # a "Sources: [B], [T2]" the model put at the end of a sentence rather than on its own line
+    body = re.sub(r"\s*\b(?:Sources?|References?)\s*[:：](?:[\s,;.]|\[[A-Z]{1,5}\d{0,2}\])*$", "", body, flags=re.I | re.M)
+    # keep valid inline tags ("06:00-21:30 per [T2]" must stay readable), drop invented ones
+    body = TAG_RE.sub(lambda m: m.group(0) if (use_cited and m.group(1) in allowed_set) else "", body)
     body = re.sub(r"\(\s*[,;]?\s*\)", "", body)  # "( )" left after removing "([B])"
     body = re.sub(r"[ \t]+([.,;:!?])", r"\1", body)
     body = re.sub(r"[ \t]{2,}", " ", body).strip()

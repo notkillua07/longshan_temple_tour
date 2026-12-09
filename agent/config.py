@@ -11,6 +11,11 @@ from dotenv import load_dotenv
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT_ROOT / ".env")
 
+# transformers 5 swaps in "hub kernels" (e.g. Liger) on CUDA; they need triton, which doesn't run on
+# Windows, and they aren't needed for a 1.5-3B model. Off unless the environment turns them on.
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+
 
 def _bool(value: str | None, default: bool = False) -> bool:
     if value is None or value == "":

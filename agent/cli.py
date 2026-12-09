@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
 
     for i, q in enumerate(args.questions, 1):
         r = engine.answer(q, args.scene, [])
-        print(f"\n=== Q{i} [{r.engine}] {q}")
+        print(f"\n=== #{i} [{r.engine}] {q}")
         print(r.answer)
         if r.hops:
             print("hops:")
