@@ -81,6 +81,13 @@ class GeminiLLM:
             try:
                 return self.client.models.generate_content(model=self.model_name, contents=contents, config=config)
             except Exception as exc:
+                if "PerDay" in str(exc):  # daily free quota used up: waiting a minute won't help
+                    hours = (_retry_delay(exc) or 0) / 3600
+                    when = f" It resets in about {hours:.0f} h." if hours >= 1 else ""
+                    raise EngineUnavailable(
+                        f"Gemini's daily free quota for {self.model_name} is used up (free tier: about 20 requests a day "
+                        f"per model).{when} Use the local model, another Gemini model (GEMINI_MODEL), or a key with billing."
+                    ) from exc
                 delay = _retry_delay(exc)
                 if delay is not None and waited + delay <= self.max_wait:
                     log.info("Gemini rate limit; retrying in %.0f s", delay)
@@ -89,7 +96,7 @@ class GeminiLLM:
                     continue
                 if delay is not None:
                     raise EngineUnavailable(
-                        f"Gemini's free-tier limit is reached (a few requests per minute for {self.model_name}); "
+                        f"Gemini's per-minute free-tier limit is reached for {self.model_name}; "
                         f"try again in about {int(delay) + 1} s."
                     ) from exc
                 raise EngineUnavailable(f"Gemini ({self.model_name}) request failed: {type(exc).__name__}: {str(exc)[:300]}") from exc

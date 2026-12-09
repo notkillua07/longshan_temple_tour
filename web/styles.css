@@ -32,7 +32,8 @@ code { background: var(--chip); padding: 0 4px; border-radius: 4px; }
   position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
   color: #efe7dc; padding: 24px;
 }
-.tour-empty .muted { color: #bfb3a5; }
+.tour-empty .muted { color: #bfb3a5; max-width: 420px; }
+.tour-empty-title { font-size: 1.2rem; font-weight: 600; margin: 0 0 6px; }
 
 /* ---------- guide panel ---------- */
 .guide {
@@ -83,7 +84,8 @@ code { background: var(--chip); padding: 0 4px; border-radius: 4px; }
 .hops { margin-top: 8px; font-size: .78rem; }
 .hops summary { cursor: pointer; color: var(--muted); }
 .hops ol { margin: 6px 0 0 18px; padding: 0; font-family: Consolas, "SF Mono", monospace; }
-.hops li { margin: 2px 0; overflow-wrap: anywhere; }
+.hops li { margin: 2px 0; }
+.hops .tok { white-space: nowrap; }
 
 .scene-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .scene-btn {
@@ -96,7 +98,8 @@ code { background: var(--chip); padding: 0 4px; border-radius: 4px; }
 .compare .msg { background: #fff; border: 1px solid var(--line); }
 .compare h3 { margin: 0 0 6px; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
 
-.suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 10px; }
+.suggestions { display: flex; gap: 6px; padding: 0 18px 10px; overflow-x: auto; scrollbar-width: thin; }
+.suggestions button { flex: none; white-space: nowrap; }
 .suggestions button {
   border: 1px dashed var(--line); background: #fff; border-radius: 999px; padding: 4px 10px;
   font-size: .8rem; cursor: pointer; color: var(--muted);

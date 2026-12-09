@@ -95,8 +95,18 @@ Working notes for Claude Code on this project. The full brief is [claude_code_pr
 - User verified stage 4.3 with `/health` and two `/ask` requests (2026-12-09). Their PowerShell is 7.3+: `curl.exe -d '{\"...\"}'` breaks there; use `Invoke-RestMethod -Method Post -Uri http://localhost:8000/ask -ContentType "application/json" -Body '{"question":"..."}' | ConvertTo-Json` (works in every PowerShell) in README and the demo script.
 - Start-up notice for Gemini caching reduced to one line ("Gemini CAG ready: ..., automatic (implicit) context caching; ...").
 
-### Stage 4.4: web page (PAUSED by the user on 2026-12-09, to be continued)
-Done so far:
+### Stage 4.4: web page (done 2026-12-09, awaiting user verification)
+Resumed after the pause. User: **the team's LiveTour isn't ready yet.** The page doesn't depend on it: with `LIVETOUR_URL` empty the left side shows "The 360° virtual tour is coming soon. You can already ask the guide..."; with the URL set it loads whatever the tour currently is.
+Final checks with Playwright (all with `?tour=off`), screenshots in `docs/screenshots/`:
+- `01-answer-sources-hops.png`: scene "Tianshang Shengmu Hall 1", childbirth question → GraphRAG card with Gemini chip, [B], 8 hops, scene buttons.
+- `02-compare.png`: Compare on, Q3 (five Wenchang deities) → CAG, RAG, GraphRAG all correct (Guan Sheng Di Jun, Guan Sheng Di Jun Hall); GraphRAG hops = the gold path (`wenchang -memberOf-> wu_wenchang`, `guan_yu -memberOf-> wu_wenchang`, `guan_yu -enshrinedIn-> guansheng_hall`).
+- `03-scene-from-url.png`: `?scene=tianshang-shengmu-hall-1` preselects the picker; "Who is this goddess?" → Tianshang Shengmu (Mazu, Tianhou) first, then Taiyin Xingjun, Zhusheng Niang Niang, Chitou Furen, Shier Pozhe.
+- `04-mobile-closed.png`, `05-mobile-open.png`: 390 × 844 → floating "Ask the guide" button, full-screen guide with ×.
+- Layout fixes: suggestions in one horizontally scrolling row (they took a third of the panel); hop tokens never break inside "-relation->".
+- **Gemini free tier is 20 requests per DAY per model** (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`, value 20) on top of 5 per minute; `gemini-3.5-flash` is routed to 3.6 and shares its quota. It ran out during this stage (resets ~16 h later). `gemini-3.5-flash-lite` has its own quota and still worked, so the UI checks ran with `GEMINI_MODEL=gemini-3.5-flash-lite` set only on the test server process (the user's `.env` still says 3.6). `GeminiLLM` now raises a clear "daily free quota used up ... resets in about N h" message instead of "try again in 58177 s".
+- **Consequence for 4.5:** the eval needs 27 Gemini calls (9 questions × 3 engines) per model; that doesn't fit one free day on one model. Options to put to the user: run the eval on the local model (the paper method, no quota), split Gemini runs across days/models, or a key with billing.
+
+Done before the pause:
 - `web/index.html`, `web/styles.css`, `web/app.js`, `web/config.js` (`apiBase`, default `http://localhost:8000`). Plain HTML/JS, no build; serve with `uv run python -m http.server 5500 --directory web`.
 - Left: LiveTour iframe from `GET /config` + `ui=true&hideLTName=true&hideComment=true`, `allow="autoplay; gyroscope; accelerometer"`, `allowfullscreen`. Right: chat panel (mobile ≤ 900 px: full-screen overlay opened by a floating "Ask the guide" button). Scene picker filled from `GET /scenes` (all 18 team names verified in the browser); `?scene=<id>` preselects the scene and opens the guide; picking a scene updates the URL. Answer cards: text (Sources line stripped, shown as chips), engine badge, Gemini/local chip, latency, hops list (GraphRAG), related scenes as "Go to:" buttons that switch the picker. Compare toggle: same question in cag/rag/graphrag side by side (no session). "Answer model" select: server default / Gemini / local. Session id in `sessionStorage`. Suggestion chips. Inline SVG favicon.
 - `?tour=off` skips the iframe (tests, screenshots, slow machines).
@@ -105,7 +115,7 @@ Done so far:
 - Gotcha: Playwright screenshots time out (5 s) while the WebGL panorama renders, even element screenshots; use `?tour=off` for screenshots.
 - Gotcha: the user's own API server was already on port 8000, so mine failed to bind (exit 3); the page used theirs.
 
-Still to do (stage 4.4 check):
+Stage 4.4 check list (all done, see above):
 1. With `?tour=off`: pick a scene, ask a question (GraphRAG one, to show hops), screenshot the answer with sources and hops → `docs/screenshots/`.
 2. Turn on Compare, ask, screenshot the three answers side by side (Gemini free tier: 3 calls at once fits the 5/min limit).
 3. Open `?scene=tianshang-shengmu-hall-1&tour=off`, check the picker is preselected and "Who is this goddess?" answers with Mazu first.

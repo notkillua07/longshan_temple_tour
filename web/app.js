@@ -50,7 +50,7 @@
       // ?tour=off: skip the 360° tour (tests, screenshots, slow machines)
       els.frame.hidden = true;
       els.empty.hidden = false;
-      els.empty.querySelector("p").textContent = "Virtual tour turned off (?tour=off).";
+      els.empty.querySelector(".tour-empty-title").textContent = "Virtual tour turned off (?tour=off).";
       els.empty.querySelector(".muted").textContent = "Remove ?tour=off from the address to show it.";
       return;
     }
@@ -234,7 +234,15 @@
       det.open = true;
       det.append(el("summary", "", `Knowledge-graph path (${r.hops.length} hop${r.hops.length > 1 ? "s" : ""})`));
       const ol = el("ol");
-      for (const h of r.hops) ol.append(el("li", "", h));
+      for (const h of r.hops) {
+        // keep "-relation->" and node ids whole; wrap only between them
+        const li = el("li");
+        h.split(" ").forEach((tok, i) => {
+          if (i) li.append(" ");
+          li.append(el("span", "tok", tok));
+        });
+        ol.append(li);
+      }
       det.append(ol);
       card.append(det);
     }
