@@ -18,6 +18,20 @@ from agent.text import bm25_tokens, find_tags
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 LIST_ITEM_RE = re.compile(r"^\s*(?:[-*]|\d+\.)\s+")
 MAX_CHUNK_CHARS = 700
+# Left/right as visitors and the team's tour name them. Derived from the brochure map ([B]: Humen exit at the
+# west (left) end, Longmen entrance at the east (right) end, Drum Tower in the west wing, Bell Tower in
+# the east wing, Yuelao Hall on the west, Huatuo Hall on the east) and the team's visitor map [MAP2].
+ORIENTATION = (
+    "- Seen from the street, the west (left) side of the temple is the Drum Tower / Tiger Gate (Humen) side, "
+    "and the east (right) side is the Bell Tower / Dragon Gate (Longmen) side. [B] [MAP2]\n"
+    "- So Yuelao Hall is on the Tiger Gate / Drum Tower side of the rear hall, and Huatuo Hall is on the "
+    "Dragon Gate / Bell Tower side. [B]"
+)
+# Conversational filler that says nothing about the topic (ignored by the off-topic coverage score)
+COVERAGE_FILLER = frozenset(
+    "tell know please like get go going much many want need way find see give make thing things kind sort "
+    "could would let ask question answer explain describe show".split()
+)
 
 
 @dataclass
@@ -191,10 +205,51 @@ class KnowledgeBase:
         return [(self.chunks[i], float(bm[i])) for i in order[:k] if bm[i] > 0]
 
     def similarity(self, question: str) -> float:
-        """How close the question is to the KB: max BM25 score, or max cosine with EMBED_MODEL."""
+        """How close the question is to the KB, for the off-topic check (0..1 without EMBED_MODEL).
+
+        Without EMBED_MODEL: BM25-weighted coverage, i.e. the share of the question's content words
+        found in the KB or KG vocabulary, each word weighted by its BM25 idf (a word the KB never uses
+        gets the highest idf). Raw BM25 maximum scores turned out to separate badly: a single rare KB
+        word in an off-topic question ("rain" from the rain god, "code" from "dress code") outscores
+        on-topic questions made of common KB words ("How should I worship?"). With EMBED_MODEL: the
+        maximum cosine similarity to a chunk.
+        """
         if self.embed_model_name:
             return float(self.dense_scores(question).max())
+        return self.coverage(question)
+
+    def bm25_max(self, question: str) -> float:
         return float(self.bm25_scores(question).max(initial=0.0))
+
+    def coverage(self, question: str) -> float:
+        toks = [w for w in bm25_tokens(question) if w not in COVERAGE_FILLER]
+        if not toks:
+            return 0.0
+        vocab, prefixes, idf = self._vocabulary()
+        max_idf = max(idf.values())
+        hit = total = 0.0
+        for w in toks:
+            # same word, or the same stem: "burn" ~ "burning", "photography" ~ "photograph"
+            known = w in vocab or (len(w) >= 4 and w[:6] in prefixes)
+            weight = idf.get(w, max_idf) if known else max_idf
+            weight = max(weight, 0.1)
+            total += weight
+            hit += weight if known else 0.0
+        return hit / total
+
+    def _vocabulary(self):
+        if getattr(self, "_vocab", None) is None:
+            kg = get_kg()
+            vocab: set[str] = set()
+            for c in self.chunks:
+                vocab |= set(bm25_tokens(c.section + " " + c.text))
+            for n, label in kg.labels.items():
+                vocab |= set(bm25_tokens(" ".join([label, *kg.aliases.get(n, [])])))
+            for lits in kg.literals.values():
+                vocab |= set(bm25_tokens(" ".join(v for _, v in lits)))
+            prefixes = {w[:n] for w in vocab for n in (4, 5, 6) if len(w) >= n}
+            self._vocab = (vocab, prefixes, dict(self._bm25.idf))
+        return self._vocab
 
     def best_chunk_tags(self, text: str) -> list[str]:
         """Tags of the chunk most similar to `text` (fallback citation when a model cites nothing)."""
@@ -209,6 +264,8 @@ class KnowledgeBase:
         facts = "\n".join(f"- {s}" for s in asserted_edge_sentences())
         return (
             self.text.rstrip()
+            + "\n\n## Orientation\n\n"
+            + ORIENTATION
             + "\n\n## Knowledge graph facts (relations between the entities above)\n\n"
             + facts
             + "\n"

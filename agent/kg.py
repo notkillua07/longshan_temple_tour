@@ -453,6 +453,28 @@ class KnowledgeGraph:
         ranked = sorted(scored, key=lambda sid: (-scored[sid][0], scored[sid][1]))
         return ranked[:limit]
 
+    def place_of(self, node_id: str) -> str | None:
+        """The space a figure or object is in (itself if it is a space)."""
+        if self.is_type(node_id, "Space") or self.is_type(node_id, "Hall"):
+            return node_id
+        for e in self.out_edges.get(node_id, []):
+            if e.rel in {"enshrinedIn", "locatedIn"} and not e.inferred and e.o != TEMPLE_ID:
+                return e.o
+        return None
+
+    def side_of(self, node_id: str) -> str | None:
+        """'west' / 'east' / 'centre', from the descriptions along enshrinedIn/partOf (brochure [B])."""
+        cur, seen = node_id, set()
+        while cur and cur not in seen and cur != TEMPLE_ID:
+            seen.add(cur)
+            text = " ".join([cur, *(v for r, v in self.literals.get(cur, []) if r == "description")]).lower()
+            for side in ("west", "east", "centre", "center"):
+                if re.search(rf"\b{side}", text):
+                    return "centre" if side == "center" else side
+            nxt = [e.o for e in self.out_edges.get(cur, []) if e.rel in {"enshrinedIn", "partOf", "locatedIn"} and not e.inferred and e.o != TEMPLE_ID]
+            cur = nxt[0] if nxt else None
+        return None
+
     # ------------------------------------------------------------------ sentences
     def edge_sentence(self, e: Edge) -> str:
         s_label = self.label(e.s)

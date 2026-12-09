@@ -33,7 +33,9 @@ class Settings:
     livetour_url: str
     web_origin: str
     offtopic_threshold: float
+    offtopic_embed_threshold: float
     api_url: str
+    preload_model: bool = True
 
     # Paths inside KG_DIR
     @property
@@ -85,8 +87,10 @@ def load_settings() -> Settings:
         hf_token=os.getenv("HF_TOKEN") or None,
         livetour_url=os.getenv("LIVETOUR_URL") or "",
         web_origin=os.getenv("WEB_ORIGIN") or "http://localhost:5500",
-        offtopic_threshold=float(os.getenv("OFFTOPIC_THRESHOLD") or 3.0),
+        offtopic_threshold=float(os.getenv("OFFTOPIC_THRESHOLD") or 0.6),
+        offtopic_embed_threshold=float(os.getenv("OFFTOPIC_EMBED_THRESHOLD") or 0.35),
         api_url=os.getenv("API_URL") or "http://localhost:8000",
+        preload_model=_bool(os.getenv("AGENT_PRELOAD"), default=True),
     )
 
 

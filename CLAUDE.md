@@ -72,6 +72,15 @@ Working notes for Claude Code on this project. The full brief is [claude_code_pr
 - Slow tests (`uv run pytest -m slow`): 3 passed (tiny model: cache back to knowledge length, second question = asked alone, cache file reloads).
 - Still to do for 1.2: the Yue Lao answer doesn't say "Tiger Gate / Drum Tower side" yet (the KB says "west"; the left/right convention lives in the scenes notes). Plan for 4.3.
 
+### Stage 4.3: router and API (in progress)
+- `agent/router.py` (rules 1-7 in order, sessions with pending clarify), `agent/app.py` (FastAPI: `/ask`, `/health`, `/config`, `/scenes`; model + CAG cache warm up in a background thread; `EngineUnavailable` → HTTP 503 with a clear message).
+- **Off-topic similarity changed from raw BM25 max to BM25-weighted word coverage (0..1)**: raw BM25 max separated badly (on-topic "How should I worship?" 1.78 vs off-topic "rain today" 5.18, "debug JavaScript code" 4.05). Coverage = idf-weighted share of the question's content words found in the KB/KG vocabulary (prefix stems 4-6 letters). `OFFTOPIC_THRESHOLD=0.6`; with `EMBED_MODEL`, cosine vs `OFFTOPIC_EMBED_THRESHOLD=0.35`. On a 30-question probe: 12/14 on-topic kept (misses: "What should I wear?", "Which festivals are celebrated?"), 13/16 off-topic refused (leaks: translate, New York time, rain today, movie → go to CAG, which says it doesn't know).
+- Router details: claim topics count as linked (they are `lst:Claim` nodes); "they/them/it/there" are not ambiguous; another temple named and nothing else linked → refusal; scene-resolved deictic questions are rewritten to name the hall's namesake ("(Here that means Tianshang Shengmu (Mazu, Tianhou), the namesake of Tianshang Shengmu Hall.) Briefly: who is..."); without it the 1.5B model named Shunfenger or answered nothing.
+- "Where is X?" answers get a code-built line from the KG: place, side (west → Tiger Gate / Drum Tower side, from the descriptions along enshrinedIn/partOf) and the best tour scene, plus [TOUR].
+- CAG knowledge gained an "Orientation" section (west/left = Drum Tower / Tiger Gate side), so the cache was rebuilt (new hash, 9110 tokens).
+- curl results so far: 1.1 cag ✓, 1.2 cag ✓ (with location line), 1.3 graphrag (right hops, answer partly muddled by the 1.5B model), 1.4 graphrag ✓, 1.5 cag ✓ after the rewrite, 1.6 claims ✓ ×3, 1.8 clarify → completed by graphrag ✓, 1.9 refusal ✓ ×3 (weather, coding, Lugang), 1.10 cag says it can't identify the painter.
+- **User asked (2026-12-09) about switching to a hosted Gemini model** to save the GPU; this conflicts with brief 2.2 ("Don't use any hosted LLM API") and the KV-cache CAG method, so the decision was put back to the user.
+
 ## User decisions (2026-12-09)
 
 1. **Model:** use `Qwen/Qwen2.5-1.5B-Instruct` on this laptop (set in local `.env` as `AGENT_MODEL`; the code default stays the brief's `Qwen/Qwen2.5-3B-Instruct`). In fp16 it needs ~3.1 GB, which fits the 6 GB GPU without 4-bit.

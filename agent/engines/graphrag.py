@@ -32,6 +32,7 @@ class GraphContext:
     paths: list[str] = field(default_factory=list)  # rendered hop chains
     path_edges: list[list[Edge]] = field(default_factory=list)
     nodes: list[str] = field(default_factory=list)  # every node mentioned in the facts
+    domains: list[str] = field(default_factory=list)  # blessing domains the visitor asked about
 
 
 class GraphRAGEngine:
@@ -89,7 +90,7 @@ class GraphRAGEngine:
     def retrieve(self, question: str, scene: str | None = None) -> GraphContext:
         kg = self.kg
         seeds, rec_chains = self.seeds_for(question, scene)
-        ctx = GraphContext(seeds=seeds)
+        ctx = GraphContext(seeds=seeds, domains=kg.link(question).domains)
         if not seeds:
             return ctx
 
@@ -158,6 +159,8 @@ class GraphRAGEngine:
         for e in ctx.edges:
             if len(hops) >= MAX_HOPS:
                 break
+            if e.rel in STRUCTURAL_RELATIONS and (e.s in self.kg.hubs or e.o in self.kg.hubs):
+                continue  # "X is part of the temple" says nothing about the answer
             if e.s in anchor and e.o in anchor and (e.s in mentioned or e.o in mentioned) and e.hop() not in hops:
                 if not any(e in p for p in ctx.path_edges):
                     hops.append(e.hop())
@@ -172,6 +175,9 @@ class GraphRAGEngine:
         facts = "\n".join(f"- {f}" for f in ctx.facts)
         where = scene_context(self.kg, scene)
         where = f"\n\nWhere the visitor is: {where}" if where else ""
+        if ctx.domains:
+            wish = ", ".join(self.kg.label(d) for d in ctx.domains)
+            where += f"\n\nThe visitor's wish matches the blessing domain: {wish}. Recommend the hall recommended for {wish} and its deity."
         messages = [
             {"role": "system", "content": GRAPH_SYSTEM},
             {"role": "user", "content": f"Facts from the temple's knowledge graph:\n{facts}{where}\n\nVisitor's question: {question}"},
