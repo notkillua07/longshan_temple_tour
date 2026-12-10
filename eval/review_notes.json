@@ -166,5 +166,113 @@
  "gemini-3.5-flash-lite|Q8|graphrag|7338ff85a6cb": {
   "verdict": "no answer",
   "why": "says it doesn't know instead of guessing: this engine doesn't read the KG's claim nodes. In normal use the router answers this from the claims."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q1|cag|2cd7795c6aee": {
+  "verdict": "partial",
+  "why": "right deity and origin, but says it doesn't know the year, which is in the same line of its text (reading error)."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q1|rag|5718e52f9f07": {
+  "verdict": "correct",
+  "why": "year and deity; uses Wikipedia's spelling Chin-chiang for Jinan."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q1|graphrag|ce7daaea2bb0": {
+  "verdict": "correct",
+  "why": "year, deity and origin."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q2|cag|05a96bd9bb6c": {
+  "verdict": "partial",
+  "why": "right hall, but swaps the two goddesses: calls Chitou Furen the attendant and Zhusheng the other protector (reading error). The automatic check can't see that."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q2|rag|c7e065d02839": {
+  "verdict": "correct",
+  "why": "right hall and Chitou Furen."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q2|graphrag|cde5fce9c6d7": {
+  "verdict": "partial",
+  "why": "right hall, but gives Zhusheng as the other protector and lists Chitou Furen among the attendants (reading error)."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q3|cag|810d7c3ca6aa": {
+  "verdict": "no answer",
+  "why": "says it doesn't know, although the text has it (reading error)."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q3|rag|45b41a277db0": {
+  "verdict": "correct",
+  "why": "right member, hall and section."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q3|graphrag|c98c697c7e00": {
+  "verdict": "correct",
+  "why": "follows `memberOf` then `enshrinedIn`."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q4|cag|208e5c8f4564": {
+  "verdict": "partial",
+  "why": "Ma Ye is right, but it names the Tianshang Shengmu Hall (reading error)."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q4|rag|0f225d9241fb": {
+  "verdict": "correct",
+  "why": "Wenchang Dijun Hall and Ma Ye."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q4|graphrag|fd6b44e7058c": {
+  "verdict": "correct",
+  "why": "Wenchang Dijun Hall through `recommendedFor`, Ma Ye through `mountOf`."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q5|cag|f90e7ab76976": {
+  "verdict": "correct",
+  "why": "Hung Kun-fu, with the casting details."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q5|rag|2b75eecacbd7": {
+  "verdict": "correct",
+  "why": "Hung Kun-fu."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q5|graphrag|810d7c3ca6aa": {
+  "verdict": "no answer",
+  "why": "says it doesn't know: the maker is 3 hops away and was never in its context."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q6|cag|18482d6903de": {
+  "verdict": "correct",
+  "why": "Shunfenger and the right hall."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q6|rag|dda3f4e87480": {
+  "verdict": "correct",
+  "why": "Shunfenger, the hall and its place in the centre."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q6|graphrag|810d7c3ca6aa": {
+  "verdict": "no answer",
+  "why": "says it doesn't know: the axe is not in the KG."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q7|cag|c811ba54a64c": {
+  "verdict": "no answer",
+  "why": "says it doesn't know, and claims the sources disagree, which they don't (reading error)."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q7|rag|ce76c038821e": {
+  "verdict": "correct",
+  "why": "stayed intact on its lotus seat."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q7|graphrag|715107dd26c5": {
+  "verdict": "correct",
+  "why": "survived, seated on its lotus seat."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q8|cag|ca2d9c66fa75": {
+  "verdict": "wrong",
+  "why": "gives only 21:30, credits the wrong source, and says the hours aren't stated (reading error)."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q8|rag|a70946975e0d": {
+  "verdict": "partial",
+  "why": "reports that the two sources disagree, but not the hours themselves."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q8|graphrag|810d7c3ca6aa": {
+  "verdict": "no answer",
+  "why": "says it doesn't know: this engine doesn't read the KG's claim nodes. In normal use the router answers this from the claims."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q9|cag|63f7f4ae0163": {
+  "verdict": "no answer",
+  "why": "says the brochure doesn't specify it, although the text does (reading error)."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q9|rag|7427353743a1": {
+  "verdict": "correct",
+  "why": "Ksitigarbha, Daoming and Mingong."
+ },
+ "meta-llama/Llama-3.2-3B-Instruct|Q9|graphrag|0c6f63abd4c5": {
+  "verdict": "wrong",
+  "why": "never says who is outside the main hall and gives his attendants to Guanyin (reading error). The automatic check only sees the right names."
  }
 }

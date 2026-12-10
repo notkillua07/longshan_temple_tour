@@ -7,8 +7,10 @@ the API can still start and report it (brief 2.5).
 from __future__ import annotations
 
 import logging
+import sys
 import threading
 import time
+from contextlib import contextmanager
 
 import torch
 
@@ -37,6 +39,28 @@ def pick_dtype(device: str) -> torch.dtype:
     return torch.float32
 
 
+@contextmanager
+def gradual_gpu_allocation():
+    """Skip transformers' GPU "warm-up", which reserves the whole model in one block, on Windows.
+
+    There every byte on the GPU also needs a byte of commit (RAM + page file). One 3 GB block uses up
+    what is free before Windows can enlarge the page file, and loading fails with "The paging file
+    is too small" (os error 1455). Allocating tensor by tensor needs the same total but lets the
+    page file grow along the way. The warm-up only saves time, so nothing else changes.
+    """
+    import transformers.modeling_utils as mu
+
+    original = getattr(mu, "caching_allocator_warmup", None)
+    if sys.platform != "win32" or original is None:
+        yield
+        return
+    mu.caching_allocator_warmup = lambda *args, **kwargs: None
+    try:
+        yield
+    finally:
+        mu.caching_allocator_warmup = original
+
+
 class LLM:
     backend = "local"
 
@@ -62,7 +86,8 @@ class LLM:
         if self.device == "cuda":
             # stream the weights straight to the GPU instead of holding a full copy in CPU RAM first
             kwargs["device_map"] = "cuda"
-        self.model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
+        with gradual_gpu_allocation():
+            self.model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
         if self.device != "cuda":
             self.model.to(self.device)
         self.model.eval()

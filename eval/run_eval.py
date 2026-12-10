@@ -117,8 +117,8 @@ def generate(args, path: Path, rows: list[dict]) -> None:
             check_row(row, q, facts, contexts)
             rows.append(row)
             save(path, rows)
-            print(f"{q['id']} {engine:9} facts {row['asked_facts']} entity_hit {row['entity_hit'] or '-':5} "
-                  f"hops {str(row['hops_correct']) or '-':5} {row['latency_ms']:6} ms", flush=True)
+            print(f"{q['id']} {engine:9} facts {row['asked_facts']} entity_hit {'-' if row['entity_hit'] == '' else row['entity_hit']:5} "
+                  f"hops {'-' if row['hops_correct'] == '' else str(row['hops_correct']):5} {row['latency_ms']:6} ms", flush=True)
             time.sleep(args.pace)
     guard = run_guardrails(router, args.llm)
     path.with_name(path.stem + "_guardrails.json").write_text(json.dumps(guard, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -189,6 +189,16 @@ def _avg(rows, key, digits=2):
     return f"{mean(v):.{digits}f}" if v else "–"
 
 
+def report_name(llm: str, model: str) -> str:
+    """comparison.md belongs to the local model it was first written for; others get their own file."""
+    if llm != "local":
+        return f"comparison_{llm}.md"
+    main = RESULTS / "comparison.md"
+    if not main.exists() or main.read_text(encoding="utf-8").startswith(f"# Engine comparison: {model} "):
+        return "comparison.md"
+    return f"comparison_{model.split('/')[-1]}.md"
+
+
 def report(path: Path, rows: list[dict]) -> Path:
     notes_file = EVAL_DIR / "review_notes.json"
     notes = json.loads(notes_file.read_text(encoding="utf-8")) if notes_file.exists() else {}
@@ -253,7 +263,7 @@ def report(path: Path, rows: list[dict]) -> Path:
           "- **Hops**: the returned KG path contains every relation named in the question's `kg_path` (relation names only, not which nodes they join).",
           "- **Latency**: per answer, after one unrecorded warm-up question; model loading, the one-time CAG cache build and rate-limit waits are not included.",
           "- **Limits**: 9 questions is a small set, so one answer moves a score by 11 points. GraphRAG's fallback seeding and class words were added in stage 4.3 after looking at Q6 and Q9, so its results on those two are not an independent test.", ""]
-    out = RESULTS / ("comparison.md" if llm == "local" else f"comparison_{llm}.md")
+    out = RESULTS / report_name(llm, model)
     out.write_text("\n".join(L), encoding="utf-8")
     return out
 

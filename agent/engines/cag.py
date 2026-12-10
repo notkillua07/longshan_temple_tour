@@ -53,7 +53,7 @@ class CAGEngine:
         self.knowledge = self.kb.cag_knowledge()
         self.system = CAG_SYSTEM.format(knowledge=self.knowledge)
         self.prefix_text = self.llm.chat_text([{"role": "system", "content": self.system}], add_generation_prompt=False)
-        if self.knowledge not in self.prefix_text:
+        if self.knowledge.strip() not in self.prefix_text:  # Llama's template trims the message
             raise RuntimeError(
                 f"The chat template of {self.llm.model_name} does not render a system message on its own, "
                 "so the knowledge cannot be cached as a prefix"
@@ -124,19 +124,19 @@ class CAGEngine:
             {
                 "model": self.llm.model_name,
                 "length": self.knowledge_len,
-                "keys": [l.keys.detach().cpu() for l in layers],
-                "values": [l.values.detach().cpu() for l in layers],
+                # left on the GPU: torch.save moves them to disk one by one, so the whole cache
+                # (1 GB for Llama 3B) never has to fit in normal memory as well
+                "keys": [l.keys.detach() for l in layers],
+                "values": [l.values.detach() for l in layers],
             },
             self.cache_path,
         )
 
     def _load(self) -> DynamicCache:
-        data = torch.load(self.cache_path, map_location="cpu", weights_only=True)
+        data = torch.load(self.cache_path, map_location=self.llm.input_device, weights_only=True)
         if data["length"] != self.knowledge_len:
             raise ValueError("cached length does not match the knowledge length")
-        dev = self.llm.input_device
-        pairs = [(k.to(dev), v.to(dev)) for k, v in zip(data["keys"], data["values"])]
-        return DynamicCache(ddp_cache_data=pairs, config=self.llm.model.config)
+        return DynamicCache(ddp_cache_data=list(zip(data["keys"], data["values"])), config=self.llm.model.config)
 
     @property
     def cache_bytes(self) -> int:

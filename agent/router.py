@@ -21,7 +21,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 from agent.config import RECOMMEND_PHRASES, settings
-from agent.kg import Claim, KnowledgeGraph, LinkResult, get_kg
+from agent.kg import TEMPLE_ID, Claim, KnowledgeGraph, LinkResult, get_kg
 from agent.knowledge import KnowledgeBase, get_kb
 from agent.text import norm
 from agent.types import AgentResult, Turn
@@ -119,7 +119,7 @@ def scene_resolution(kg: KnowledgeGraph, scene: str | None, question: str = "") 
 
 def add_location(kg: KnowledgeGraph, kb: KnowledgeBase, result: AgentResult, link: LinkResult) -> None:
     """For 'where is X?': add one line from the KG: the place, the side of the temple, and the tour scene."""
-    target = next((e.id for e in link.entities if e.id != "lungshan_temple"), None)
+    target = next((e.id for e in link.entities if e.id != TEMPLE_ID), None)
     if not target:
         return
     place = kg.place_of(target)
@@ -191,6 +191,10 @@ class Router:
 
         return get_engine(name, llm)
 
+    def _names_something(self, question: str) -> bool:
+        """Does it name a figure or place that "she" or "the other one" could refer to?"""
+        return any(i != TEMPLE_ID for i in self.kg.link(question).ids)
+
     # ------------------------------------------------------------------ decide
     def decide(self, question: str, scene: str | None = None, mode: str = "auto", history: list[Turn] | None = None, pending: str | None = None) -> Decision:
         q = question.strip()
@@ -206,9 +210,10 @@ class Router:
         scene_ok = scene in self.kg.scene_by_id
         prev = next((t for t in reversed(history or []) if not t.clarify and t.engine != "refusal"), None)
         resolved_by = None
+        prop = claim_property(q)  # from the visitor's own words, before any context is added
         if ambiguous and scene_ok:
             resolved_by = "scene"
-        elif ambiguous and prev is not None:
+        elif ambiguous and prev is not None and self._names_something(core(prev.question)):
             resolved_by = "history"
             q = f'{q} (Context: the previous question was "{core(prev.question)}")'
             link = self.kg.link(q)
@@ -216,7 +221,7 @@ class Router:
         # Rule 2: off-topic. A claim topic (opening hours, incense, bell and drum) links to the
         # temple's lst:Claim nodes, so it counts as linked.
         sim = self.kb.similarity(q)
-        linked = bool(link.entities or link.domains or claim_property(q))
+        linked = bool(link.entities or link.domains or prop)
         if not linked and not ambiguous:
             if link.other_temple:
                 return Decision(2, "refusal", q, link, sim, f"other temple: {link.other_temple}")
@@ -228,7 +233,6 @@ class Router:
             return Decision(3, "clarify", q, link, sim)
 
         # Rule 4: conflicting sources
-        prop = claim_property(q)
         if prop:
             return Decision(4, "claims", q, link, sim, prop)
 

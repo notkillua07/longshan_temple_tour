@@ -38,12 +38,13 @@ Automated checks (`uv run pytest -m slow`, using a tiny test model): the cache r
 - **The cache API changed since the reference code.** In transformers 5.27 the CAG repo's way of truncating the cache no longer exists, and `DynamicCache.crop()` now takes a *negative* number of tokens to remove. We crop with `cache.crop(knowledge_len - current_len)`.
 - **One pass over 9k tokens did not fit a 6 GB GPU.** The attention matrix alone needed 3.6 GB. We feed the knowledge in 1,024-token chunks into the same cache (chunked prefill): the same cache, about 8x smaller peak memory.
 - **Windows-specific:** optional "hub kernels" in transformers 5 need `triton`, which doesn't exist on Windows; they are switched off.
-- **No full-precision 3B model fits 6 GB**, so the team uses the 1.5B model locally (the 3B model needs 4-bit loading).
+- **No full-precision 3B model fits 6 GB.** We use a 1.5B model, or a 3B model (Llama 3.2) compressed to 4 bits: 2.1 GB of weights plus a 1 GB cache.
+- **Windows memory, not only GPU memory.** On Windows, everything on the GPU also reserves the same amount of normal memory. Loading the model in one big block, or copying the whole cache to normal memory to save it, crashed the program. We now load step by step and write the cache straight from the GPU to disk.
 - **Reproducible answers need reproducible input.** The evaluation showed answers changing between runs although decoding is greedy. The knowledge-graph library returns facts in a different order each time the program starts, so the preloaded text differed and the cache was rebuilt. The facts are now sorted, and a test compares four separate runs.
 
 ## 5. Evaluation (2026-12-10)
 
-Nine test questions with gold answers, each sent to all three engines. Every answer was read and judged, because automatic scores can't see a false claim next to a correct name. The judging was done by the AI assistant that built the agent; **a team member should confirm it before presenting** (all answers and reasons: `eval/results/comparison.md`).
+Nine test questions with gold answers, each sent to all three engines. Every answer was read and judged, because automatic scores can't see a false claim next to a correct name. The judging was done by the AI assistant that built the agent; **a team member should confirm it before presenting** (all answers and reasons: `comparison.md`, `comparison_Llama-3.2-3B-Instruct.md` and `comparison_gemini.md` in `eval/results/`).
 
 ### Small local model (Qwen2.5-1.5B), all 9 questions
 
@@ -55,19 +56,31 @@ Nine test questions with gold answers, each sent to all three engines. Every ans
 | BERTScore F1 | 0.886 | 0.896 | 0.886 |
 | Median answer time | 6.1 s | 4.5 s | 3.2 s |
 
-### Larger hosted model (Gemini 3.5 Flash-Lite), the 5 slide questions
+### Medium local model (Llama 3.2 3B in 4-bit), all 9 questions
 
 | | CAG | RAG | GraphRAG |
 | --- | --- | --- | --- |
-| **Correct** | **5 of 5** | **5 of 5** | 4 of 5 (the fifth: "I don't know") |
-| The local model on the same 5 | 1 of 5 | 2 of 5 | 1 of 5 |
+| **Correct** | 2 | **8** | 4 |
+| Partly correct | 3 | 1 | 1 |
+| Wrong | 1 | 0 | 1 |
+| "I don't know" | 3 | 0 | 3 |
+| BERTScore F1 | 0.881 | 0.905 | 0.870 |
+| Median answer time | 5.5 s | 4.3 s | 2.6 s |
+
+### All three models on the 5 slide questions (correct answers)
+
+| | CAG | RAG | GraphRAG |
+| --- | --- | --- | --- |
+| Qwen 1.5B, local | 1 | 2 | 1 |
+| Llama 3B in 4-bit, local | 0 | 4 | 3 |
+| Gemini 3.5 Flash-Lite, hosted | **5** | **5** | 4 (the fifth: "I don't know") |
 
 ### What we learned
 
-1. **The reader matters more than the method.** With the same knowledge and the same prompts, the larger model got almost everything right whichever engine it used. The small model usually *had* the fact in front of it and misread it.
-2. **CAG never misses a fact, but a small model can get lost in 9,000 tokens.** All of CAG's mistakes were reading errors. It did well when the answer sits in one line of the text (Q1, Q5, Q6, Q7) and badly when facts from different places must be combined (Q2, Q3, Q9).
-3. **GraphRAG did worst with the small model**, for two different reasons. Sometimes the fact was out of reach: it lies 3 steps away (Q5), isn't in the graph (Q6), or is stored as a source conflict the engine doesn't read (Q8). Twice the model then invented an answer. At other times the right path was found but the sentence written from it was wrong (Q2, Q3, Q9). Its advantage is that the path can be shown and checked.
-4. **BERTScore hardly separates good from bad here**: all averages are within 0.01 of each other, and a made-up answer still scored 0.865. (The CAG repository's `bertscore` option is in fact a sentence-embedding similarity, so we report both.)
+1. **A strong model hides the differences between the methods; our local models show them.** With the same knowledge and prompts, the strong hosted model got almost everything right whichever engine it used. The local models often *had* the fact in front of them and misread it, and there the method made a big difference: RAG was the most reliable on both.
+2. **CAG never misses a fact, but a small model can get lost in 9,000 tokens.** All of CAG's mistakes were reading errors. Llama 3B even answered "I don't know" to three questions whose answers were in its text. CAG did best when the answer sits in one place (both local models got Q5 and Q6) and badly when facts from different places must be combined (neither got Q2, Q3 or Q9). CAG needs a model that reads long texts well: with Gemini it got all 5.
+3. **GraphRAG has a ceiling of its own.** Three answers were out of its reach whatever the model: the fact lies 3 steps away (Q5), isn't in the graph (Q6), or is stored as a source conflict the engine doesn't read (Q8). Llama and Gemini then said "I don't know"; Qwen invented names. Its advantage is that the path can be shown and checked.
+4. **BERTScore hardly separates good from bad here**: for Qwen all averages are within 0.01 of each other, and a made-up answer still scored 0.865. (The CAG repository's `bertscore` option is in fact a sentence-embedding similarity, so we report both.)
 
 An earlier version of this page said GraphRAG does better on multi-hop questions. That came from three questions and did not hold up on the full set.
 
@@ -79,5 +92,5 @@ The same CAG prompt also ran on Gemini. In an early test, 7,005 of 9,058 prompt 
 
 - The knowledge must fit the model's context window; ours (~9k tokens) fits easily, but a much larger knowledge base would not.
 - A small local model reads long contexts poorly (section 5); quality depends strongly on the model.
-- The test set is small: 9 questions, so one answer moves a score by 11 points, and the hosted model ran on only 5. Two GraphRAG features were added after looking at Q6 and Q9, so those two are not an independent test of it.
+- The test set is small: 9 questions, so one answer moves a score by 11 points, and the hosted model ran on only 5. Llama ran compressed to 4 bits, which can cost some quality. Two GraphRAG features were added after looking at Q6 and Q9, so those two are not an independent test of it.
 - The cache is tied to one model and one knowledge text: any change to either means rebuilding it (cheap here: about 3 s).
