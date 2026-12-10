@@ -142,7 +142,7 @@ On the five questions used in the slides, Gemini 3.5 Flash-Lite got 5 (CAG), 5 (
 | You see | Do this |
 | --- | --- |
 | `invalid peer certificate` or another certificate error from uv | Add `--system-certs`: `uv sync --system-certs`, `uv run --system-certs ...` |
-| `The paging file is too small` (Windows) | GPU memory also counts against Windows' own memory. Close other programs, or enlarge the page file: Advanced system settings → Performance → Virtual memory, maximum 16 GB |
+| `The paging file is too small` (Windows) | GPU memory also counts against Windows' own memory. Close other programs, or enlarge the page file: Advanced system settings → Performance → Virtual memory, maximum 16 GB. On our laptop (16 GB RAM, 8 GB page file) the local model in the API and a browser did not fit together |
 | `CUDA out of memory` | Choose a smaller model or 4-bit (table above) |
 | The page says it can't reach the API | Is step 4 still running? Is the page opened from an address listed in `WEB_ORIGIN`? |
 | `The language model ... is not available` | `http://localhost:8000/health` shows the reason. Opening hours, incense, and bell and drum questions still work |

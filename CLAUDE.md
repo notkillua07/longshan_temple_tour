@@ -135,7 +135,17 @@ Next stages after 4.4: 4.5 evaluation + graph ML (pace Gemini calls: 5/min), 4.6
 - Known engine gaps, **not fixed on purpose** (fixing them against these 9 questions would be tuning on the test set): GraphRAG depth 2 misses Q5 (3 hops); it ignores `lst:Claim` nodes (Q8; the router's claims route covers it in `mode=auto`); the half-moon axe (Q6) is not in the KG; GraphRAG's prompt doesn't stop the 1.5B model from inventing an answer when the fact is missing.
 - **Memory root cause:** the page file is set by hand to 1361 MB initial / 8192 MB maximum, so it grows too slowly for a sudden model load ("paging file is too small"). Fix for the user: initial size 8192 MB or more. The eval ran fine with ~2.4 GB commit free.
 
-### Next: stage 4.6 (unit tests for linking, router rules, claims, scenes, API; README; agent README; demo script)
+### Stage 4.6: tests and docs (done 2026-12-10, awaiting user verification)
+- Tests: 142 fast (`uv run pytest`, ~20 s, no model) + 3 slow. `agent/tests/conftest.py` pins every setting to its default so the developer's `.env` can't leak in. 15 deliberate code breakages were all caught.
+- Docs: `README.md`, `agent/README.md`, `docs/demo_script.md` (6 Gemini calls). Verified by following the README in a fresh clone (install, data check, tests, API with the local model, page, questions).
+- **Windows load failure, real cause and fix:** every byte on the GPU also costs a byte of commit. transformers' `caching_allocator_warmup` reserves the whole model in one block, leaving nothing for the next request before the page file can grow → os error 1455. `agent/llm.py: gradual_gpu_allocation()` skips it on Windows; same peak, loads fine. (A retry loop did not help and was removed; `HF_DEACTIVATE_ASYNC_LOAD` makes no difference; safetensors already uses `pread` on Windows.) This replaces the earlier page-file explanation.
+- `CAGEngine._save/_load` go GPU <-> disk layer by layer; the old full CPU copy crashed the process with Llama's 1 GB cache.
+- **Llama-3.2-3B-Instruct runs in 4-bit** (brief 2.2): 2.05 GB weights, 8913 knowledge tokens, 975 MB cache built in 6.3 s. Its template trims the system message, so the prefix check compares `knowledge.strip()`. Eval: CAG 2/9, **RAG 8/9**, GraphRAG 4/9 correct (`comparison_Llama-3.2-3B-Instruct.md`); guardrail G4.2 fails because Llama answers "I don't know" (routing is right). `run_eval` no longer overwrites another model's report.
+- Router: history resolves "she / the other one" only if the previous question names a figure or place other than the temple; `claim_property` looks at the visitor's own words, not at added context.
+- **Memory limit of this laptop:** the local model inside the API plus a browser exhausts commit memory; Chrome crashed and PowerShell couldn't start. Demo with Gemini and `AGENT_PRELOAD=false`.
+
+### Next: stage 4.7, UI/UX improvements (asked for by the user on 2026-12-10)
+Known issues to bring up: the "Go to: <scene>" buttons only change the guide's "You are at", not the 360° tour (no known iStaging API for that), so the label misleads; the model selector says "Local (Qwen)" whatever `AGENT_MODEL` is; choosing "Local" on this laptop can run out of memory; a wait for Gemini's rate limit shows only "Thinking…"; hops show raw node ids.
 
 ## User decisions (2026-12-09)
 
