@@ -182,13 +182,14 @@ class KnowledgeGraph:
         self.literals: dict[str, list[tuple[str, str]]] = defaultdict(list)
         self.source_tags: dict[str, list[str]] = defaultdict(list)
         tag_of_source: dict[str, str] = {}
-        for s, o in g.subject_objects(LST.sourceTag):
+        for s, o in sorted(g.subject_objects(LST.sourceTag)):
             tag_of_source[local(s)] = str(o)
         self.tag_labels = {tag: str(g.value(RES[sid], RDFS.label)) for sid, tag in tag_of_source.items()}
 
         inferred_set = {(local(s), local(p), local(o)) for s, p, o in inferred}
         self.edges: list[Edge] = []
-        for s, p, o in g:
+        # sorted: rdflib iterates in hash order, which changes per process and would change the prompts
+        for s, p, o in sorted(g):
             sid, rel = local(s), local(p)
             if p == RDFS.label:
                 self.labels[sid] = str(o)
@@ -554,8 +555,11 @@ class KnowledgeGraph:
                     paths.append(path)
         return paths
 
-    def path_hop(self, path: list[Edge], start: str) -> str:
+    def path_hop(self, path: list[Edge]) -> str:
         """Render a path as `a -rel-> b <-rel- c`, the eval_questions.csv kg_path format."""
+        start = path[0].s
+        if len(path) > 1 and start in (path[1].s, path[1].o):
+            start = path[0].o  # the first edge's other end is where the path begins
         out = start
         cur = start
         for e in path:

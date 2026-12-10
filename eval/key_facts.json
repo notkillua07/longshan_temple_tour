@@ -1,0 +1,12 @@
+{
+  "_about": "What each question literally asks for, taken from the gold answers before any evaluation run. A fact counts as given when one of its patterns (case-insensitive regex, accents removed) matches. Extra detail in the gold answer that the question doesn't ask for is not listed.",
+  "Q1": {"1738": ["\\b1738\\b"], "Guanyin": ["guan ?yin"]},
+  "Q2": {"Tianshang Shengmu Hall": ["tianshang shengmu hall"], "Chitou Furen": ["chitou"]},
+  "Q3": {"Guan Sheng Di Jun (Guan Yu)": ["guan ?sheng di ?jun(?! hall)", "guan yu"], "Guan Sheng Di Jun Hall": ["guan ?sheng di ?jun hall"]},
+  "Q4": {"Wenchang Dijun Hall": ["wenchang dijun hall"], "Ma Ye": ["\\bma ye\\b"]},
+  "Q5": {"Hung Kun-fu": ["hung kun.?fu"]},
+  "Q6": {"Shunfenger": ["shunfenger"], "centre (Tianshang Shengmu Hall)": ["tianshang shengmu hall", "\\bcent(re|er|ral)\\b"]},
+  "Q7": {"statue survived": ["intact", "surviv", "unharmed", "undamaged", "unscathed", "stayed sitting", "remained (sitting|seated)"]},
+  "Q8": {"06:00-22:00": ["22:00", "10 ?(pm|p\\.m\\.)"], "06:00-21:30": ["21:30", "9:30 ?(pm|p\\.m\\.)"]},
+  "Q9": {"Ksitigarbha": ["ksitigarbha"], "Daoming": ["daoming"], "Mingong": ["mingong"]}
+}

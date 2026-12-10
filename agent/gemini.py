@@ -41,6 +41,7 @@ class GeminiLLM:
         self.last_usage: dict = {}
         self.lock = threading.Lock()
         self.max_wait = settings.gemini_max_wait  # seconds to wait out rate limits (eval sets more)
+        self.last_wait = 0.0  # seconds the last call slept on rate limits (not model time)
 
     def _config(self, system: str | None = None, cached_content: str | None = None):
         from google.genai import types
@@ -76,7 +77,7 @@ class GeminiLLM:
 
     def _generate(self, contents, config):
         """Call the API; on a rate limit (429) wait and retry while the wait fits in `max_wait`."""
-        waited = 0.0
+        waited = self.last_wait = 0.0
         while True:
             try:
                 return self.client.models.generate_content(model=self.model_name, contents=contents, config=config)
@@ -93,6 +94,7 @@ class GeminiLLM:
                     log.info("Gemini rate limit; retrying in %.0f s", delay)
                     time.sleep(delay)
                     waited += delay
+                    self.last_wait = waited
                     continue
                 if delay is not None:
                     raise EngineUnavailable(

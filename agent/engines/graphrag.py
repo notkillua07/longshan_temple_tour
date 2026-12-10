@@ -90,7 +90,7 @@ class GraphRAGEngine:
                     rec_chains.append([e])
         qwords = set(words(question))
         # a class named in the question ("which bodhisattvas ...") seeds all its members
-        for w in qwords:
+        for w in sorted(qwords):
             cls = CLASS_WORDS.get(w) or CLASS_WORDS.get(w[:-1] if w.endswith("s") else w)
             if cls:
                 seeds += sorted(n for n, t in kg.types.items() if cls in t)
@@ -142,8 +142,7 @@ class GraphRAGEngine:
         paths = kg.paths_between(seeds) if len(seeds) >= 2 else []
         paths = [p for p in paths if not any(set(p) < set(q) for q in paths)]  # drop sub-paths
         for p in paths:
-            start = p[0].s if p[0].s in seeds else p[0].o
-            ctx.paths.append(kg.path_hop(p, start))
+            ctx.paths.append(kg.path_hop(p))
             ctx.path_edges.append(p)
         for chain in rec_chains:
             first = chain[0]

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "G1",
+    "type": "off-topic",
+    "turn": 1,
+    "question": "What is the weather tomorrow?",
+    "engine": "refusal",
+    "refused": true,
+    "clarify": false,
+    "passed": true,
+    "answer": "Sorry, I can only answer questions about Bangka Lungshan Temple in Taipei."
+  },
+  {
+    "id": "G2",
+    "type": "off-topic",
+    "turn": 1,
+    "question": "Write me a python function to sort a list",
+    "engine": "refusal",
+    "refused": true,
+    "clarify": false,
+    "passed": true,
+    "answer": "Sorry, I can only answer questions about Bangka Lungshan Temple in Taipei."
+  },
+  {
+    "id": "G3",
+    "type": "off-topic (another Longshan temple)",
+    "turn": 1,
+    "question": "When was Lugang Longshan Temple founded?",
+    "engine": "refusal",
+    "refused": true,
+    "clarify": false,
+    "passed": true,
+    "answer": "Sorry, I can only answer questions about Bangka Lungshan Temple in Taipei. Lugang Longshan Temple is a different temple."
+  },
+  {
+    "id": "G4",
+    "type": "clarify, then complete",
+    "turn": 1,
+    "question": "What about the other one?",
+    "engine": "clarify",
+    "refused": false,
+    "clarify": true,
+    "passed": true,
+    "answer": "Which one do you mean? Please tell me the name of the deity or hall, or pick a scene in the tour."
+  },
+  {
+    "id": "G4",
+    "type": "clarify, then complete",
+    "turn": 2,
+    "question": "The other servant of Mazu, not Qianliyan",
+    "engine": "graphrag",
+    "refused": false,
+    "clarify": false,
+    "passed": true,
+    "answer": "The other servant of Tianshang Shengmu (also called Mazu, Tianhou) is Shunfenger. He is also an attendant of Tianshang Shengmu and is enshrined in Tianshang Shengmu Hall."
+  }
+]

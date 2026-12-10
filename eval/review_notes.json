@@ -1,0 +1,170 @@
+{
+ "Qwen/Qwen2.5-1.5B-Instruct|Q1|cag|72d68beb7a28": {
+  "verdict": "correct",
+  "why": "year, deity and origin all right; they sit together in one line of the knowledge text."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q1|rag|3777d303c5b6": {
+  "verdict": "correct",
+  "why": "the 1738 history passage was retrieved and holds the whole answer."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q1|graphrag|ad8d8371f9b0": {
+  "verdict": "partial",
+  "why": "year and origin right, but never says whose spirit; the \"Guanyin's spirit divided\" fact was in its context (reading error)."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q2|cag|7321b21a4a3b": {
+  "verdict": "wrong",
+  "why": "names the Wenchang Dijun Hall and gives Chitou Furen's legend to Zhusheng; it mixes up neighbouring entries of the long text (reading error)."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q2|rag|26c107806a36": {
+  "verdict": "correct",
+  "why": "the two neighbouring deity entries were retrieved together; right hall and Chitou Furen."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q2|graphrag|e242120df818": {
+  "verdict": "partial",
+  "why": "right hall and right KG path, but says the attendants protect women and never names Chitou Furen, who was in its context (reading error)."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q3|cag|f6360b68db56": {
+  "verdict": "wrong",
+  "why": "repeats where Wenchang Dijun is and never names another member (reading error on a two-step question)."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q3|rag|7b1c4457a927": {
+  "verdict": "wrong",
+  "why": "only restates Wenchang Dijun's own hall, although a passage lists Guan Sheng Di Jun in the group (reading error)."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q3|graphrag|8638e7fe5950": {
+  "verdict": "partial",
+  "why": "the KG path gives the right deity and hall, but the first sentence also claims Wenchang Dijun is in both halls, which is false. The automatic check can't see that."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q4|cag|580323c28c84": {
+  "verdict": "partial",
+  "why": "right hall, but calls Wenchang Dijun himself the horse instead of Ma Ye (reading error)."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q4|rag|0ed8eea48067": {
+  "verdict": "partial",
+  "why": "Ma Ye is right, but it sends the student to the front hall; the passage's heading says Wenchang Dijun Hall (reading error)."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q4|graphrag|c2dd3fd3973e": {
+  "verdict": "correct",
+  "why": "`recommendedFor` gives the hall and `mountOf` gives the horse, as two short facts."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q5|cag|ba5989a9234c": {
+  "verdict": "correct",
+  "why": "Hung Kun-fu; the pillar, the novel and the maker are in one line of the text."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q5|rag|2e88d2e94a77": {
+  "verdict": "correct",
+  "why": "Hung Kun-fu, from the artworks passage."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q5|graphrag|828148b192ca": {
+  "verdict": "wrong",
+  "why": "invents a maker (the 1709 exploration company). The real one is 3 hops from the linked node and retrieval stops at 2, so it was never in its context."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q6|cag|e99a4999d41b": {
+  "verdict": "correct",
+  "why": "Shunfenger and the right hall."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q6|rag|83e1cd7a94bb": {
+  "verdict": "partial",
+  "why": "Shunfenger is right; \"left side of the rear hall\" confuses the hand holding the axe with his place (reading error)."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q6|graphrag|31d7efba8c2f": {
+  "verdict": "wrong",
+  "why": "invents a deity. The axe is not in the KG at all, and only \"rear hall\" was linked from the question."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q7|cag|260d9c255810": {
+  "verdict": "correct",
+  "why": "stayed intact on its lotus seat."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q7|rag|580402ace157": {
+  "verdict": "correct",
+  "why": "says it remained on its lotus seat despite the destruction. The automatic check missed this wording."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q7|graphrag|6588eb07e28d": {
+  "verdict": "partial",
+  "why": "says it survived, but adds that it was damaged, which contradicts the sources."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q8|cag|7d52bff66627": {
+  "verdict": "partial",
+  "why": "gives only the brochure's hours and hides the conflict, though it does advise checking."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q8|rag|ff98ceb5ce24": {
+  "verdict": "wrong",
+  "why": "claims both sources say 21:30; the passage says the brochure gives 22:00 (reading error)."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q8|graphrag|3d9f69ec57f2": {
+  "verdict": "no answer",
+  "why": "says it has no opening hours. The KG stores them as claim nodes, which this engine doesn't read; in normal use the router answers this from the claims."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q9|cag|d26862d4e236": {
+  "verdict": "wrong",
+  "why": "lists the wrong bodhisattvas and invents attendants (reading error)."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q9|rag|ec2ecdc49123": {
+  "verdict": "correct",
+  "why": "Ksitigarbha (misspelled \"Ksitigarba\"), Daoming and Mingong. The automatic check missed the misspelling."
+ },
+ "Qwen/Qwen2.5-1.5B-Instruct|Q9|graphrag|a3a5a0874e74": {
+  "verdict": "wrong",
+  "why": "says Mañjuśrī and Samantabhadra are outside the main hall; the right facts were in its context (reading error)."
+ },
+ "gemini-3.5-flash-lite|Q1|cag|47e91dbf7d4a": {
+  "verdict": "correct",
+  "why": "year, deity and origin."
+ },
+ "gemini-3.5-flash-lite|Q1|rag|6665f2f2eeae": {
+  "verdict": "correct",
+  "why": "right, but it reports a source conflict about the origin that isn't one: the passage names the settlers' home counties."
+ },
+ "gemini-3.5-flash-lite|Q1|graphrag|1554a4924e5b": {
+  "verdict": "correct",
+  "why": "year, deity and origin."
+ },
+ "gemini-3.5-flash-lite|Q2|cag|5b08494c95e5": {
+  "verdict": "correct",
+  "why": "right hall and Chitou Furen from the full text."
+ },
+ "gemini-3.5-flash-lite|Q2|rag|5d56b097192c": {
+  "verdict": "correct",
+  "why": "attendants, hall and Chitou Furen."
+ },
+ "gemini-3.5-flash-lite|Q2|graphrag|84b8119948f9": {
+  "verdict": "correct",
+  "why": "read from the KG path; says \"prayed to for childbirth\", the KG's wording."
+ },
+ "gemini-3.5-flash-lite|Q3|cag|c17dec604f87": {
+  "verdict": "correct",
+  "why": "right member and hall."
+ },
+ "gemini-3.5-flash-lite|Q3|rag|538216e5d73b": {
+  "verdict": "correct",
+  "why": "right member, hall and section of the rear hall."
+ },
+ "gemini-3.5-flash-lite|Q3|graphrag|921c8c6ba2ba": {
+  "verdict": "correct",
+  "why": "follows `memberOf` then `enshrinedIn`."
+ },
+ "gemini-3.5-flash-lite|Q4|cag|a6becda358ba": {
+  "verdict": "correct",
+  "why": "Wenchang Dijun Hall and Ma Ye."
+ },
+ "gemini-3.5-flash-lite|Q4|rag|61d381ea6b66": {
+  "verdict": "correct",
+  "why": "Wenchang Dijun Hall and Ma Ye."
+ },
+ "gemini-3.5-flash-lite|Q4|graphrag|20a229aea92a": {
+  "verdict": "correct",
+  "why": "Wenchang Dijun Hall through `recommendedFor`, Ma Ye through `mountOf`."
+ },
+ "gemini-3.5-flash-lite|Q8|cag|312a4dffa32a": {
+  "verdict": "correct",
+  "why": "both values with their sources, and advises confirming."
+ },
+ "gemini-3.5-flash-lite|Q8|rag|432f9acff894": {
+  "verdict": "correct",
+  "why": "both values, and advises confirming."
+ },
+ "gemini-3.5-flash-lite|Q8|graphrag|7338ff85a6cb": {
+  "verdict": "no answer",
+  "why": "says it doesn't know instead of guessing: this engine doesn't read the KG's claim nodes. In normal use the router answers this from the claims."
+ }
+}

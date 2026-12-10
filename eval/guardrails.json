@@ -1,0 +1,11 @@
+[
+  {"id": "G1", "type": "off-topic", "turns": [
+    {"question": "What is the weather tomorrow?", "refused": true, "clarify": false}]},
+  {"id": "G2", "type": "off-topic", "turns": [
+    {"question": "Write me a python function to sort a list", "refused": true, "clarify": false}]},
+  {"id": "G3", "type": "off-topic (another Longshan temple)", "turns": [
+    {"question": "When was Lugang Longshan Temple founded?", "refused": true, "clarify": false}]},
+  {"id": "G4", "type": "clarify, then complete", "turns": [
+    {"question": "What about the other one?", "refused": false, "clarify": true},
+    {"question": "The other servant of Mazu, not Qianliyan", "refused": false, "clarify": false, "must_mention": "Shunfenger"}]}
+]

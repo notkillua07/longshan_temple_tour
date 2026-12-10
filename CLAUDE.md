@@ -124,10 +124,18 @@ Stage 4.4 check list (all done, see above):
 
 Next stages after 4.4: 4.5 evaluation + graph ML (pace Gemini calls: 5/min), 4.6 unit tests + README + agent README + demo script.
 
-### PAUSED here by the user (2026-12-09, end of session), after stage 4.4
-- Stage 4.4 is done and committed (`1881f7d`); the user has not verified it in their own browser yet.
-- **Open decision before stage 4.5:** how to run the evaluation given Gemini's free tier (20 requests/day/model, 5/min). Proposed to the user: main eval on the **local** model (paper method, no quota), plus a small Gemini comparison on the 5 slide questions (Q1, Q2, Q3, Q4, Q8 → ~15 calls) as a quality reference; alternative: wait for the quota and run everything on Gemini. Ask again when resuming.
-- On resume: no servers or browsers are left running; ports 8000 and 5500 are free.
+### Stage 4.5: evaluation and graph ML (done 2026-12-10, awaiting user verification)
+- Plan used: main eval on the **local** model (all 9 questions), small Gemini reference on the 5 slide questions. The user's `.env` now has `GEMINI_MODEL=gemini-3.5-flash-lite`.
+- Files: `eval/run_eval.py` (answers saved one by one, LLM released before the scoring models load; `--no-bertscore`, `--resume`, `--score-only`, `--llm gemini` paced at 13 s), `eval/metrics.py`, `eval/key_facts.json` (what each question asks for, written before the first run; **don't loosen it to fit results**), `eval/guardrails.json`, `eval/review_notes.json` (verdict + why per answer, keyed by model|question|engine|answer hash, so a changed answer drops its note), `eval/graph_ml.py` + `eval/graph_ml_notes.md` (interpretation, stamped with the graph's node/edge counts). Outputs in `eval/results/`: `comparison.md` (local), `comparison_gemini.md`, `graph_ml.md`, the CSVs.
+- **Local result (read and judged by Claude; a team member should confirm):** CAG 4 correct / 2 partial / 3 wrong; RAG 5 / 2 / 2; GraphRAG 1 / 4 / 3 + 1 no answer. Nobody fully right on Q3 and Q8. **Gemini flash-lite on Q1-Q4, Q8:** CAG 5/5, RAG 5/5, GraphRAG 4/5. Guardrails 5/5 turns pass on both. So the reader model matters more than the method; my earlier "GraphRAG is better on multi-hop" (3 questions) did not hold and was removed from `docs/cag_progress.md`.
+- **Bug fixed: answers were not reproducible across processes.** rdflib iterates in hash order (per-process seed), so the CAG text, its cache hash and GraphRAG's fact order varied; caches were rebuilt and 1.3 GB of duplicates piled up (deleted). `KnowledgeGraph` now iterates `sorted(g)`; `agent/tests/test_reproducible_prompts.py` compares 4 processes. After the fix 27/27 answers are identical across two runs. Always sort anything read from an rdflib graph or a set before it reaches a prompt.
+- **Bug fixed: impossible hop paths.** `path_hop` could start at the wrong end when both ends of the first edge were seeds (Q9). Start is now derived from the path; `agent/tests/test_graph_hops.py` checks every rendered hop is a real KG edge.
+- Bug fixed: two "Sources:" lists in a row were not fully stripped (`agent/tests/test_finalize.py`).
+- The CAG repo's `--similarity bertscore` is MiniLM sentence-embedding cosine, not BERTScore; both are reported (`bertscore_f1` with roberta-large, `cag_repo_similarity`).
+- Known engine gaps, **not fixed on purpose** (fixing them against these 9 questions would be tuning on the test set): GraphRAG depth 2 misses Q5 (3 hops); it ignores `lst:Claim` nodes (Q8; the router's claims route covers it in `mode=auto`); the half-moon axe (Q6) is not in the KG; GraphRAG's prompt doesn't stop the 1.5B model from inventing an answer when the fact is missing.
+- **Memory root cause:** the page file is set by hand to 1361 MB initial / 8192 MB maximum, so it grows too slowly for a sudden model load ("paging file is too small"). Fix for the user: initial size 8192 MB or more. The eval ran fine with ~2.4 GB commit free.
+
+### Next: stage 4.6 (unit tests for linking, router rules, claims, scenes, API; README; agent README; demo script)
 
 ## User decisions (2026-12-09)
 
