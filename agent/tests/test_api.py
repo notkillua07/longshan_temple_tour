@@ -68,7 +68,31 @@ def test_health_and_config(client):
     health = client.get("/health").json()
     assert {"model", "device", "knowledge_tokens", "kg_triples"} <= health.keys()
     assert health["status"] == "ok" and health["kg_triples"] == 1423
-    assert client.get("/config").json() == {"livetour_url": "https://livetour.istaging.com/test-tour"}
+
+
+def test_config_names_the_models_in_use(client, monkeypatch):
+    assert client.get("/config").json() == {
+        "livetour_url": "https://livetour.istaging.com/test-tour",
+        "default_llm": "local",
+        "models": {"local": "Qwen/Qwen2.5-3B-Instruct", "gemini": None},  # no key, so not offered
+    }
+    monkeypatch.setattr(api, "gemini_available", lambda: True)
+    assert client.get("/config").json()["models"]["gemini"] == "gemini-3.6-flash"
+
+
+def test_labels_cover_everything_a_hop_can_contain(client):
+    """The page shows KG paths in words: every node id and relation needs a readable name."""
+    from agent.kg import get_kg
+
+    labels = client.get("/labels").json()
+    kg = get_kg()
+    assert {n for e in kg.edges for n in (e.s, e.o)} <= labels["nodes"].keys()
+    relations = {e.rel for e in kg.edges}
+    assert relations <= labels["relations"].keys()
+    assert relations <= labels["reversed"].keys()  # for steps read against the arrow: a <-rel- b
+    assert labels["reversed"]["enshrinedIn"] == "houses"
+    assert labels["nodes"]["wenchang_hall"] == "Wenchang Dijun Hall"
+    assert labels["relations"]["enshrinedIn"] == "is enshrined in"
 
 
 @pytest.mark.parametrize("origin, allowed", [("http://localhost:5500", True), ("http://127.0.0.1:5500", True), ("http://evil.example", False)])

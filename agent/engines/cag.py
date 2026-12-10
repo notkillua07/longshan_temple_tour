@@ -20,7 +20,7 @@ import torch
 from transformers import DynamicCache
 
 from agent.config import CACHE_DIR, MAX_NEW_TOKENS
-from agent.engines.base import CITE_RULE, RULES, finalize, scene_context, user_message
+from agent.engines.base import CITE_RULE, RULES, finalize, relevant_scene, scene_context, user_message
 from agent.kg import KnowledgeGraph, get_kg
 from agent.knowledge import KnowledgeBase, get_kb
 from agent.llm import LLM, get_llm
@@ -151,7 +151,7 @@ class CAGEngine:
         """Append the question to the knowledge cache, generate greedily, then reset the cache."""
         messages = [
             {"role": "system", "content": self.system},
-            {"role": "user", "content": user_message(question, scene_context(self.kg, scene))},
+            {"role": "user", "content": user_message(question, scene_context(self.kg, relevant_scene(self.kg, question, scene)))},
         ]
         full = self.llm.chat_text(messages, add_generation_prompt=True)
         if not full.startswith(self.prefix_text):
@@ -213,7 +213,7 @@ class GeminiCAGEngine:
 
     def answer(self, question: str, scene: str | None = None, history: list[Turn] | None = None) -> AgentResult:
         t0 = time.perf_counter()
-        user = {"role": "user", "content": user_message(question, scene_context(self.kg, scene))}
+        user = {"role": "user", "content": user_message(question, scene_context(self.kg, relevant_scene(self.kg, question, scene)))}
         raw = None
         if self.cache.mode == "explicit" and self.cache.ensure():
             try:

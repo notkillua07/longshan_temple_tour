@@ -29,6 +29,18 @@ class Engine(Protocol):
     def answer(self, question: str, scene: str | None = None, history: list[Turn] | None = None) -> AgentResult: ...
 
 
+# Words that point at what the visitor is looking at
+PLACE_RE = re.compile(r"\b(this|these|that|those|here|there|it|he|she|him|her|they|them)\b", re.I)
+
+
+def relevant_scene(kg: KnowledgeGraph, question: str, scene: str | None) -> str | None:
+    """The scene, if the question is about it: it points at something ("this", "here") or names
+    nothing itself. Otherwise None: describing the hall the visitor happens to be in misleads the
+    model when the question is about another one."""
+    link = kg.link(question)
+    return scene if PLACE_RE.search(question) or not (link.entities or link.domains) else None
+
+
 def scene_context(kg: KnowledgeGraph, scene_id: str | None) -> str:
     """A short description of where the visitor is, for the prompt. Empty without a known scene."""
     scene = kg.scene_by_id.get(scene_id or "")

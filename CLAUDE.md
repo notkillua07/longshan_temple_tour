@@ -144,8 +144,14 @@ Next stages after 4.4: 4.5 evaluation + graph ML (pace Gemini calls: 5/min), 4.6
 - Router: history resolves "she / the other one" only if the previous question names a figure or place other than the temple; `claim_property` looks at the visitor's own words, not at added context.
 - **Memory limit of this laptop:** the local model inside the API plus a browser exhausts commit memory; Chrome crashed and PowerShell couldn't start. Demo with Gemini and `AGENT_PRELOAD=false`.
 
-### Next: stage 4.7, UI/UX improvements (asked for by the user on 2026-12-10)
-Known issues to bring up: the "Go to: <scene>" buttons only change the guide's "You are at", not the 360° tour (no known iStaging API for that), so the label misleads; the model selector says "Local (Qwen)" whatever `AGENT_MODEL` is; choosing "Local" on this laptop can run out of memory; a wait for Gemini's rate limit shows only "Thinking…"; hops show raw node ids.
+### Stage 4.7: UI/UX (done 2026-12-10, awaiting user verification)
+- **iStaging vrviewer-sdk (link from the user): not used.** A separate viewer from 2018 for building a tour from raw photos; needs a paid krpano licence and an SDK account; it can't control a LiveTour.
+- **The tour can be opened at a scene:** LiveTour accepts `index=N` (documented by iStaging, 1-based) and `panorama=<objectId>` (found in its page code; used because it survives reordering). `uv run python -m agent.tour_map` reads the tour's public data, matches panoramas to `scenes.json` by name and writes `web/tour_map.json` (18/18). Only used when its tour id is in `LIVETOUR_URL`. Every move reloads the iframe (`location.replace`, so Back still works); the tour can't report its position (cross-origin, no messages).
+- **Layout by the user's wish:** tour full-window; a floating robot button (bottom right, desktop and phone) opens and closes the guide card. Closed by default with a greeting, open with `?scene=` or without a tour. Esc closes, focus returns to the button, a gold dot marks an answer that arrived while closed. Settings icon holds the model menu and Compare. `panobar=false` keeps LiveTour's thumbnail strip folded, otherwise it sits under the button.
+- Waiting card with seconds and a reason (Gemini limit / local model loading); Compare fills card by card; paths in words (`GET /labels`, ids on hover, sub-steps hidden, 4 shown); real model names (`GET /config` now also has `default_llm`, `models`).
+- **Bug fixed (since 4.4): the hidden "coming soon" text covered the real tour** and caught all clicks, because `display: grid` beat the `hidden` attribute. Missed because every screenshot used `?tour=off`. Now `[hidden] { display: none !important }`. Check UI with the tour on as well.
+- **Bug fixed: the visitor's scene misled the engines.** It was in every prompt; with Gemini, CAG said "I don't know" to Q3 every time the scene was another hall. `relevant_scene()` now includes it only when needed. Eval runs had no scene, so the results stand.
+- Note for the team: the iStaging name "SIide Gate 2" has a typo; LiveTour shows a cookie banner on first load; the tour's public data includes the owner's e-mail address.
 
 ## User decisions (2026-12-09)
 

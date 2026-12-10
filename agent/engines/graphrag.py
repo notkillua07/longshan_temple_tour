@@ -12,7 +12,7 @@ import numpy as np
 from rank_bm25 import BM25Okapi
 
 from agent.config import GRAPH_MAX_TRIPLES
-from agent.engines.base import RULES, finalize, scene_context
+from agent.engines.base import RULES, finalize, relevant_scene, scene_context
 from agent.kg import STRUCTURAL_RELATIONS, Edge, KnowledgeGraph, get_kg
 from agent.knowledge import KnowledgeBase, get_kb
 from agent.llm import LLM, get_llm
@@ -197,6 +197,7 @@ class GraphRAGEngine:
 
     def answer(self, question: str, scene: str | None = None, history: list[Turn] | None = None) -> AgentResult:
         t0 = time.perf_counter()
+        scene = relevant_scene(self.kg, question, scene)
         ctx = self.retrieve(question, scene)
         if not ctx.facts:
             text = "I don't know: I found nothing about that in the temple's knowledge graph."

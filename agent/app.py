@@ -20,7 +20,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from agent.config import settings
-from agent.kg import get_kg
+from agent.kg import REVERSED_PHRASES, get_kg, relation_phrase
 from agent.knowledge import get_kb
 from agent.gemini import gemini_available
 from agent.llm import llm_status
@@ -133,7 +133,27 @@ def health() -> dict:
 
 @app.get("/config")
 def config() -> dict:
-    return {"livetour_url": settings.livetour_url}
+    return {
+        "livetour_url": settings.livetour_url,
+        "default_llm": settings.answer_llm,
+        "models": {"local": settings.agent_model, "gemini": settings.gemini_model if gemini_available() else None},
+    }
+
+
+@app.get("/labels")
+def labels() -> dict:
+    """Readable names for the ids and relations in `hops`, so the page can show paths in words.
+
+    `reversed` words a relation from its other end, so that `hall <-enshrinedIn- deity` can be read
+    from left to right: "hall houses deity".
+    """
+    kg = get_kg()
+    relations = sorted({e.rel for e in kg.edges})
+    return {
+        "nodes": kg.labels,
+        "relations": {r: relation_phrase(r) for r in relations},
+        "reversed": {r: REVERSED_PHRASES[r] for r in relations if r in REVERSED_PHRASES},
+    }
 
 
 @app.get("/scenes")

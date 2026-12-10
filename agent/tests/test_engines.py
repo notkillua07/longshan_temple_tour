@@ -47,3 +47,23 @@ def test_graph_never_expands_through_the_temple_node():
 def test_an_unknown_answer_cites_nothing():
     r = RAGEngine(llm=FakeLLM("I don't know who painted the ceiling.\nSources: [B]")).answer("Who painted the ceiling of the main hall?")
     assert r.sources == [] and "Sources:" not in r.answer
+
+
+ELSEWHERE = "tianshang-shengmu-hall-1"
+
+
+@pytest.mark.parametrize("engine", [RAGEngine, GraphRAGEngine])
+def test_the_visitors_place_is_left_out_of_unrelated_questions(engine):
+    """Standing in one hall, a question about another got "I don't know" because the prompt
+    described the wrong hall."""
+    llm = FakeLLM()
+    engine(llm=llm).answer("Which hall is Wenchang Dijun in?", scene=ELSEWHERE)
+    assert "The visitor is looking at" not in llm.prompts[0]
+
+
+@pytest.mark.parametrize("question", ["Who is this goddess?", "Is Wenchang Dijun here?", "What can I see?"])
+@pytest.mark.parametrize("engine", [RAGEngine, GraphRAGEngine])
+def test_the_visitors_place_is_used_when_the_question_needs_it(engine, question):
+    llm = FakeLLM()
+    engine(llm=llm).answer(question, scene=ELSEWHERE)
+    assert "The visitor is looking at the tour panorama 'Tianshang Shengmu Hall 1'" in llm.prompts[0]

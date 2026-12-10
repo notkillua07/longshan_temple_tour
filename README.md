@@ -1,6 +1,6 @@
 # Longshan Temple Tour Agent
 
-A virtual tour guide for Bangka Lungshan Temple in Taipei. A web page shows the 360° tour next to a chat panel; visitors ask questions in English and get short answers with their sources. The guide answers only from the temple's knowledge base and knowledge graph, and says so when it doesn't know.
+A virtual tour guide for Bangka Lungshan Temple in Taipei. The 360° tour fills the page, and a round robot button opens an AI guide on top of it; visitors ask questions in English and get short answers with their sources. The guide answers only from the temple's knowledge base and knowledge graph, and says so when it doesn't know.
 
 The project compares three ways of giving a language model that knowledge:
 
@@ -63,7 +63,13 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git. 
    uv run python -m http.server 5500 --directory web
    ```
 
-Useful addresses: `http://localhost:5500/?scene=tianshang-shengmu-hall-1` opens the guide at one scene (for the "Ask the guide" tags inside the tour), and `?tour=off` leaves out the 360° tour. Without a `LIVETOUR_URL` the left side says the tour is coming soon; the guide works either way.
+Useful addresses: `http://localhost:5500/?scene=tianshang-shengmu-hall-1` opens the guide at one scene (for the "Ask the guide" tags inside the tour), and `?tour=off` leaves out the 360° tour. Without a `LIVETOUR_URL` the page says the tour is coming soon; the guide works either way.
+
+**When the tour changes in iStaging** (panoramas added, replaced or renamed), run this once so that the guide can still open the right panorama. It matches them to the scenes by name and prints the result for you to check:
+
+```
+uv run python -m agent.tour_map
+```
 
 To ask without the page:
 

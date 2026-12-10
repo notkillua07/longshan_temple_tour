@@ -106,6 +106,39 @@ RELATION_PHRASES = {
     "depictsSpace": "shows",
 }
 
+# The same relations read from the other end: object, phrase, subject (for showing paths)
+REVERSED_PHRASES = {
+    "attendantOf": "has the attendant",
+    "hasAttendant": "is an attendant of",
+    "enshrinedIn": "houses",
+    "blessesFor": "is a blessing given by",
+    "recommendedFor": "is best prayed for in",
+    "memberOf": "has the member",
+    "locatedIn": "contains",
+    "partOf": "includes",
+    "hasPart": "is part of",
+    "affected": "was affected by",
+    "leadsTo": "is reached from",
+    "adjacentTo": "is next to",
+    "hosts": "is held at",
+    "depictsCharactersFrom": "gives the characters for",
+    "servantOf": "has the servant",
+    "originatedFrom": "is the origin of",
+    "materialFrom": "supplied material for",
+    "madeBy": "made",
+    "castBy": "cast",
+    "moldMadeBy": "made the mold for",
+    "mountOf": "has the horse (mount)",
+    "depictsDeity": "is depicted by",
+    "survived": "was survived by",
+    "spiritDividedFrom": "gave part of its spirit to",
+    "participant": "took part in",
+    "ledBy": "led",
+    "creator": "created",
+    "attendee": "attended",
+    "depictsSpace": "is shown in",
+}
+
 
 def local(uri: object) -> str:
     s = str(uri)

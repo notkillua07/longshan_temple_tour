@@ -1,0 +1,77 @@
+{
+  "tour": "cfd55da3-fcc0-412a-9f1c-93eebf409abd",
+  "panoramas": {
+    "outside-temple": {
+      "id": "53d44ebb-89e3-465f-958d-17494f8c0f9a",
+      "name": "Outside"
+    },
+    "main-gate-front-yard": {
+      "id": "922957e7-0769-4191-9ef7-f807d6549545",
+      "name": "Main Gate (Front Yard)"
+    },
+    "tiger-gate-exit": {
+      "id": "05272440-3fdd-4f66-8ee7-c74267b5f819",
+      "name": "Tiger Gate (Exit)"
+    },
+    "dragon-gate-entrance": {
+      "id": "8503c636-5ca0-4ce1-8b87-fe989105d3f0",
+      "name": "Dragon Gate (Entrance)"
+    },
+    "offerings-entrance": {
+      "id": "ff6f8480-4269-41fc-a653-05c24d1c52c2",
+      "name": "Entrance (Place to Buy Offerings)"
+    },
+    "mid-right": {
+      "id": "06c150e6-2179-4485-b267-f2a5faa87f92",
+      "name": "Mid-Right"
+    },
+    "mid-central-praying-area": {
+      "id": "a2e4561d-71da-4fe5-83c3-154276fd7f7e",
+      "name": "Mid-Central Praying Area"
+    },
+    "wenchang-huatuo-hall": {
+      "id": "1f9e70f3-68aa-487d-a643-2dab7578eaf8",
+      "name": "Wenchang Dijun - Huatuo Hall"
+    },
+    "tianshang-shengmu-hall-1": {
+      "id": "c75f17dc-c034-42f1-b8ce-21dbda98ae46",
+      "name": "Tianshang Shengmu Hall 1"
+    },
+    "tianshang-shengmu-hall-2": {
+      "id": "fed59fcd-4ad9-44fa-9ba1-a7a2f6b041ae",
+      "name": "Tianshang Shengmu Hall 2"
+    },
+    "tianshang-shengmu-hall-3": {
+      "id": "72379a63-2a22-4c8b-b48a-3b64f2ae3a7e",
+      "name": "Tianshang Shengmu Hall 3"
+    },
+    "guansheng-yuelao-hall": {
+      "id": "4ef0edeb-535d-4fa7-b9c4-f9a58d1f9bb8",
+      "name": "Guan Sheng Dijun - Yue Lao Hall"
+    },
+    "left-middle-hallway": {
+      "id": "e74842cd-8f2d-4976-a63a-775948bee359",
+      "name": "Left-Middle Hallway"
+    },
+    "mid-left": {
+      "id": "96e6debb-fe64-4013-8537-582b189ca367",
+      "name": "Mid-Left"
+    },
+    "souvenir-shop": {
+      "id": "0f07aa77-002f-40d2-853a-e0f281f678e9",
+      "name": "Souvenir Shop"
+    },
+    "side-gate-1": {
+      "id": "4848efac-ed16-45e2-8db3-1590eca99981",
+      "name": "Side Gate"
+    },
+    "side-gate-2": {
+      "id": "8aaf81de-f572-425a-9e0e-769a0cd7fb14",
+      "name": "SIide Gate 2"
+    },
+    "side-gate-3": {
+      "id": "b5625a38-8280-436e-b5bc-2d998fc42246",
+      "name": "Side Gate 3"
+    }
+  }
+}

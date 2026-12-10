@@ -7,7 +7,7 @@ from __future__ import annotations
 import time
 
 from agent.config import RAG_TOP_K
-from agent.engines.base import CITE_RULE, RULES, finalize, scene_context
+from agent.engines.base import CITE_RULE, RULES, finalize, relevant_scene, scene_context
 from agent.kg import KnowledgeGraph, get_kg
 from agent.knowledge import Chunk, KnowledgeBase, get_kb
 from agent.llm import LLM, get_llm
@@ -42,6 +42,7 @@ class RAGEngine:
 
     def answer(self, question: str, scene: str | None = None, history: list[Turn] | None = None) -> AgentResult:
         t0 = time.perf_counter()
+        scene = relevant_scene(self.kg, question, scene)
         chunks = self.retrieve(question, scene)
         messages = [
             {"role": "system", "content": RAG_SYSTEM},

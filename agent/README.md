@@ -81,11 +81,14 @@ Then:
 3. Run `uv run pytest`. Some tests check facts of the current graph, such as 1,423 triples and 18 scenes; update them if the change is intended.
 4. Run the evaluation again. Verdicts in `eval/review_notes.json` belong to exact answers, so changed answers need a new review.
 
-The code knows a few node ids by name: `lungshan_temple` and `lungshan_jinan` (`kg.py`), the incense, bell and drum nodes (`CLAIM_SCENE_NODES` in `router.py`), and the blessing domains (`DOMAIN_KEYWORDS` in `config.py`). If a rebuilt graph renames them, change them there. A new relation works without changes, but gets a nicer sentence if you add it to `RELATION_PHRASES` in `kg.py`.
+The code knows a few node ids by name: `lungshan_temple` and `lungshan_jinan` (`kg.py`), the incense, bell and drum nodes (`CLAIM_SCENE_NODES` in `router.py`), and the blessing domains (`DOMAIN_KEYWORDS` in `config.py`). If a rebuilt graph renames them, change them there. A new relation needs an entry in `REVERSED_PHRASES` in `kg.py`, and gets a nicer sentence if you also add it to `RELATION_PHRASES`.
 
 ## Worth knowing
 
 - **Sort anything read from the graph before it reaches a prompt.** rdflib returns triples in a different order in every run, which once made answers change between restarts. `tests/test_reproducible_prompts.py` guards this.
 - **Cropping the cache:** in transformers 5, `DynamicCache.crop(n)` takes a *negative* number of tokens to remove. The CAG repository's older code no longer works.
 - **Blessing domains link only through the word list**, so "weather" in an off-topic question doesn't reach the graph's weather domain.
+- **The prompt mentions the visitor's scene only when the question needs it** ("this", "here", or nothing named; `relevant_scene()` in `engines/base.py`). Describing the wrong hall made CAG answer "I don't know" about another one.
+- **The page shows paths in words** from `GET /labels`. A new relation also needs an entry in `REVERSED_PHRASES` in `kg.py`, for steps read against the arrow; a test reminds you.
+- **The tour runs in an iframe and can't report where the visitor is.** The page can only open it at a panorama (`web/tour_map.json`), which reloads it. A visitor who walks around inside the tour has to pick the scene in the guide, or use an "Ask the guide" tag with `?scene=`.
 - **GraphRAG looks two steps from the entities in the question.** Facts further away (evaluation question Q5) are out of its reach, and it doesn't read claims; the router covers those with rule 4.
