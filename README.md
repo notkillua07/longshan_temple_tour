@@ -161,7 +161,7 @@ On the five questions used in the slides, Gemini 3.5 Flash-Lite got 5 (CAG), 5 (
 | `agent/` | Router, engines, API and tests ([guide for developers](agent/README.md)) |
 | `web/` | The tour page (plain HTML, CSS and JavaScript) |
 | `eval/` | Evaluation, graph analysis and their results |
-| `docs/` | [Demo script](docs/demo_script.md), [CAG write-up](docs/cag_progress.md), screenshots |
+| `docs/` | [Demo script](docs/demo_script.md), [CAG write-up](docs/cag_progress.md), [report figures and brochure checks](docs/report/README.md), [Neo4j setup](docs/neo4j/README.md), screenshots |
 | `longshan_ontology_kg/` | Knowledge base, ontology, knowledge graph and tour scenes (read-only input) |
 
 Temple facts come from the temple's English brochure and the public sources listed in [longshan_knowledge.md](longshan_ontology_kg/data/longshan_knowledge.md).

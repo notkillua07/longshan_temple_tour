@@ -153,6 +153,11 @@ Next stages after 4.4: 4.5 evaluation + graph ML (pace Gemini calls: 5/min), 4.6
 - **Bug fixed: the visitor's scene misled the engines.** It was in every prompt; with Gemini, CAG said "I don't know" to Q3 every time the scene was another hall. `relevant_scene()` now includes it only when needed. Eval runs had no scene, so the results stand.
 - Note for the team: the iStaging name "SIide Gate 2" has a typo; LiveTour shows a cookie banner on first load; the tour's public data includes the owner's e-mail address.
 
+### Report material (2026-12-11)
+- User verified stage 4.7 and pushed; `main` and `feature/longshan-tour-agent` were both at `34bd779` on GitHub. Pushing from this session fails (no valid GitHub login in the shell): the user pushes with GitHub Desktop.
+- `docs/report/README.md`: figures and text for the report. Neo4j data model and full graph (`scripts/neo4j_figures.py`, drawn from the live database with Graphviz), two Neo4j Browser screenshots. `docs/neo4j/`: `load.cypher` (5.26+, dynamic labels) and instructions; 140 nodes / 354 relationships verified. Claims and fact-to-source links are not in the CSV export, so not in Neo4j.
+- **The brochure was not OCRed as far as this project shows.** The original extraction happened in the user's claude.ai chat, which is not available here; never report numbers for it. The PDF (`Downloads/4DB0DA...英文.pdf`, the temple's, not committed) is born-digital with a text layer (2,772 words), so "OCR accuracy" doesn't apply. Five hall names and the deity-to-hall assignment exist only in the map picture. Checked: 16/16 numbers, 27/27 hall assignments; cross-check OCR (`scripts/brochure_ocr.py`, RapidOCR) CER 0.45% at 150 dpi.
+
 ## User decisions (2026-12-09)
 
 1. **Model:** use `Qwen/Qwen2.5-1.5B-Instruct` on this laptop (set in local `.env` as `AGENT_MODEL`; the code default stays the brief's `Qwen/Qwen2.5-3B-Instruct`). In fp16 it needs ~3.1 GB, which fits the 6 GB GPU without 4-bit.

@@ -1,0 +1,442 @@
+{
+ "pdf": {
+  "pages": 2,
+  "creator": "Adobe InDesign 19.4 (Windows)",
+  "page_size_pt": [
+   1752,
+   609
+  ],
+  "text_layer_words": 2772,
+  "reference_blocks": 42,
+  "reference_words": 2576
+ },
+ "ocr": {
+  "100": {
+   "seconds": 51.5,
+   "lines": 447,
+   "cer": 0.0141,
+   "wer": 0.019,
+   "median_confidence": 0.995,
+   "worst_blocks": [
+    [
+     0.32,
+     "1 Guanyin Bodhisattva 2 Mañjuśrī 3 Samantabhadra 4 Skanda 5 Samghārāma",
+     "Deities in the front hall 1 Guanyin Bodhisattva 2Mañijuśrī ) Samantabh"
+    ],
+    [
+     0.129,
+     "In temple architecture, an imperial gate is the path for deities. Ther",
+     "In temple architecture, an imperial gate is the path for deities. Ther"
+    ],
+    [
+     0.093,
+     "Sanguan Dadi is also called as \"Sanjie Gong\" (Lord of the Three Realms",
+     "Sanguan Dadi is also called as \"Sanjie Gong\" (Lord of the Three Realms"
+    ],
+    [
+     0.088,
+     "Huatuo Xianshi, aka Yuanhua, lived during in the Eastern Han dynasty i",
+     "Huatuo Xianshi, aka Yuanhua, lived during in the Eastern Han dynasty i"
+    ]
+   ]
+  },
+  "150": {
+   "seconds": 61.6,
+   "lines": 450,
+   "cer": 0.0045,
+   "wer": 0.0089,
+   "median_confidence": 0.995,
+   "worst_blocks": [
+    [
+     0.333,
+     "1 Guanyin Bodhisattva 2 Mañjuśrī 3 Samantabhadra 4 Skanda 5 Samghārāma",
+     "Deities in the front hall )Guanyin Bodhisattva2Mañjuśrī )Samantabhadra"
+    ],
+    [
+     0.068,
+     "11 Fudezhengshen 12 Chenghuang Ye 13 Long Ye 14 Shuixian Zunwang 15 Ta",
+     "11 Fudezhengshen Chenghuang Ye Long Ye 14Shuixian Zunwang 15 Taiyang X"
+    ],
+    [
+     0.045,
+     "7 Da Kui Xingjun 8 Wenchang Dijun 9 Ma Ye 10 Ziyang Fuzi",
+     ") Da Kui Xingjun Wenchang Dijun 9 Ma Ye 10 Ziyang Fuzi"
+    ],
+    [
+     0.037,
+     "Being the only molded copper pillar with dragon patterns in Taiwan, it",
+     "Being the only molded copper pillar with dragon patterns in Taiwan, it"
+    ]
+   ]
+  },
+  "200": {
+   "seconds": 64.6,
+   "lines": 456,
+   "cer": 0.0058,
+   "wer": 0.012,
+   "median_confidence": 0.996,
+   "worst_blocks": [
+    [
+     0.333,
+     "1 Guanyin Bodhisattva 2 Mañjuśrī 3 Samantabhadra 4 Skanda 5 Samghārāma",
+     "Deities in the front hall Guanyin Bodhisattva2Mañjuśrī Samantabhadra S"
+    ],
+    [
+     0.114,
+     "7 Da Kui Xingjun 8 Wenchang Dijun 9 Ma Ye 10 Ziyang Fuzi",
+     "Da Kui Xingjun Wenchang Dijun )Ma Ye Ziyang Fuzi"
+    ],
+    [
+     0.108,
+     "11 Fudezhengshen 12 Chenghuang Ye 13 Long Ye 14 Shuixian Zunwang 15 Ta",
+     "Fudezhengshen Chenghuang Ye Long Ye 14 Shuixian Zunwang Taiyang Xingju"
+    ],
+    [
+     0.037,
+     "Being the only molded copper pillar with dragon patterns in Taiwan, it",
+     "Being the only molded copper pillar with dragon patterns in Taiwan, it"
+    ]
+   ]
+  },
+  "300": {
+   "seconds": 78.5,
+   "lines": 462,
+   "cer": 0.0065,
+   "wer": 0.0128,
+   "median_confidence": 0.996,
+   "worst_blocks": [
+    [
+     0.347,
+     "1 Guanyin Bodhisattva 2 Mañjuśrī 3 Samantabhadra 4 Skanda 5 Samghārāma",
+     "Deities in the front hall Guanyin Bodhisattva Mañjuśrī Samantabhadra S"
+    ],
+    [
+     0.135,
+     "11 Fudezhengshen 12 Chenghuang Ye 13 Long Ye 14 Shuixian Zunwang 15 Ta",
+     "Fudezhengshen Chenghuang Ye Long Ye Shuixian Zunwang Taiyang Xingjun T"
+    ],
+    [
+     0.114,
+     "7 Da Kui Xingjun 8 Wenchang Dijun 9 Ma Ye 10 Ziyang Fuzi",
+     "Da Kui Xingjun Wenchang Dijun Ma Ye Ziyang Fuzi"
+    ],
+    [
+     0.037,
+     "Being the only molded copper pillar with dragon patterns in Taiwan, it",
+     "Being the only molded copper pillar with dragon patterns in Taiwan, it"
+    ]
+   ]
+  }
+ },
+ "best_dpi": 150,
+ "only_in_ocr": [
+  {
+   "page": 1,
+   "text": "龍山寺",
+   "confidence": 1.0,
+   "at": [
+    138,
+    31,
+    153,
+    61
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Lungshan Temple",
+   "confidence": 0.96,
+   "at": [
+    126,
+    65,
+    165,
+    73
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Guan Sheng",
+   "confidence": 1.0,
+   "at": [
+    24,
+    94,
+    72,
+    106
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Tianshang Shengmu Hall",
+   "confidence": 1.0,
+   "at": [
+    103,
+    98,
+    193,
+    109
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Wenchang",
+   "confidence": 1.0,
+   "at": [
+    230,
+    93,
+    272,
+    106
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Di Jun Hall",
+   "confidence": 0.94,
+   "at": [
+    29,
+    104,
+    70,
+    114
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Dijun Halī",
+   "confidence": 0.96,
+   "at": [
+    233,
+    104,
+    271,
+    114
+   ]
+  },
+  {
+   "page": 1,
+   "text": "順風耳",
+   "confidence": 1.0,
+   "at": [
+    115,
+    116,
+    125,
+    137
+   ]
+  },
+  {
+   "page": 1,
+   "text": "千里眼",
+   "confidence": 1.0,
+   "at": [
+    161,
+    116,
+    169,
+    137
+   ]
+  },
+  {
+   "page": 1,
+   "text": "籤詩座",
+   "confidence": 0.9,
+   "at": [
+    45,
+    133,
+    63,
+    141
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Yuelao",
+   "confidence": 1.0,
+   "at": [
+    19,
+    140,
+    48,
+    153
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Huatuo",
+   "confidence": 1.0,
+   "at": [
+    252,
+    141,
+    280,
+    153
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Hall",
+   "confidence": 1.0,
+   "at": [
+    24,
+    150,
+    43,
+    162
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Hall",
+   "confidence": 1.0,
+   "at": [
+    258,
+    150,
+    276,
+    162
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Yuantong Hall",
+   "confidence": 0.99,
+   "at": [
+    118,
+    217,
+    168,
+    227
+   ]
+  },
+  {
+   "page": 1,
+   "text": "釋迦出山像",
+   "confidence": 0.99,
+   "at": [
+    104,
+    231,
+    132,
+    238
+   ]
+  },
+  {
+   "page": 1,
+   "text": "●解籤處",
+   "confidence": 0.88,
+   "at": [
+    254,
+    227,
+    276,
+    234
+   ]
+  },
+  {
+   "page": 1,
+   "text": "開山庭",
+   "confidence": 0.95,
+   "at": [
+    69,
+    276,
+    76,
+    293
+   ]
+  },
+  {
+   "page": 1,
+   "text": "觀光服務處",
+   "confidence": 1.0,
+   "at": [
+    20,
+    299,
+    30,
+    333
+   ]
+  },
+  {
+   "page": 1,
+   "text": "香販賣處",
+   "confidence": 0.97,
+   "at": [
+    269,
+    301,
+    279,
+    329
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Sanchuan Hall",
+   "confidence": 1.0,
+   "at": [
+    115,
+    311,
+    176,
+    321
+   ]
+  },
+  {
+   "page": 1,
+   "text": "●觀音菩薩籤詩座",
+   "confidence": 1.0,
+   "at": [
+    64,
+    326,
+    106,
+    333
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Exit",
+   "confidence": 1.0,
+   "at": [
+    33,
+    340,
+    46,
+    348
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Entrance",
+   "confidence": 1.0,
+   "at": [
+    245,
+    340,
+    270,
+    348
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Location",
+   "confidence": 0.97,
+   "at": [
+    211,
+    592,
+    230,
+    598
+   ]
+  },
+  {
+   "page": 1,
+   "text": "Your",
+   "confidence": 1.0,
+   "at": [
+    214,
+    587,
+    226,
+    592
+   ]
+  },
+  {
+   "page": 1,
+   "text": "**",
+   "confidence": 0.89,
+   "at": [
+    519,
+    422,
+    572,
+    472
+   ]
+  },
+  {
+   "page": 1,
+   "text": "OSAT",
+   "confidence": 0.66,
+   "at": [
+    1672,
+    555,
+    1707,
+    571
+   ]
+  }
+ ]
+}
