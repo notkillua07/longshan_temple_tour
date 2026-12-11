@@ -38,6 +38,9 @@ AMBIGUOUS_RE = re.compile(
     re.I,
 )
 
+# "This goddess" points at what the visitor is looking at; "she" is whoever was just talked about.
+POINTING_RE = re.compile(r"\b(this|these)\b", re.I)
+
 CLAIM_TOPICS = {
     "openingHours": "the opening hours",
     "incense": "incense",
@@ -125,17 +128,15 @@ def add_location(kg: KnowledgeGraph, kb: KnowledgeBase, result: AgentResult, lin
     place = kg.place_of(target)
     side = kg.side_of(target)
     scenes = kg.scenes_for([target], limit=1)
-    if not (place or scenes):
-        return
     bits = []
     if place and place != target:
-        bits.append(f"{kg.label(target)} is in {kg.label(place)}")
-    elif place:
-        bits.append(f"{kg.label(target)} is here")
-    if side in SIDE_NAMES and bits:
-        bits[-1] += f", {SIDE_NAMES[side]}"
+        bits.append(f"{kg.label(target)} is in {kg.label(place)}" + (f", {SIDE_NAMES[side]}" if side in SIDE_NAMES else ""))
+    elif place and side in SIDE_NAMES:
+        bits.append(f"{kg.label(target)} is {SIDE_NAMES[side]}")
     if scenes:
         bits.append(f"in the tour, open the panorama '{kg.scene_by_id[scenes[0]]['label']}'")
+    if not bits:
+        return
     line = "Where to find it: " + "; ".join(bits) + "."
     body, _, _ = result.answer.partition("\n\nSources:")
     tags = kb.order_tags([*result.sources, *kg.sources_for([target, place] if place else [target]), *(["TOUR"] if scenes else [])])
@@ -207,13 +208,15 @@ class Router:
             return Decision(1, mode, q, link)
 
         ambiguous = bool(AMBIGUOUS_RE.search(q)) and not link.entities and not link.domains
-        scene_ok = scene in self.kg.scene_by_id
+        # the street view shows the whole temple, which doesn't tell who "this goddess" is
+        scene_ok = self.kg.scene_spaces(scene) not in ([], [TEMPLE_ID])
         prev = next((t for t in reversed(history or []) if not t.clarify and t.engine != "refusal"), None)
         resolved_by = None
         prop = claim_property(q)  # from the visitor's own words, before any context is added
-        if ambiguous and scene_ok:
+        history_ok = prev is not None and self._names_something(core(prev.question))
+        if ambiguous and scene_ok and (POINTING_RE.search(q) or not history_ok):
             resolved_by = "scene"
-        elif ambiguous and prev is not None and self._names_something(core(prev.question)):
+        elif ambiguous and history_ok:
             resolved_by = "history"
             q = f'{q} (Context: the previous question was "{core(prev.question)}")'
             link = self.kg.link(q)

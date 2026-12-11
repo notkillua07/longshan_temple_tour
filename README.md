@@ -122,7 +122,9 @@ All in `.env` (never commit it). Everything has a default except the keys and th
 | `GEMINI_MAX_WAIT` | `0` | Seconds to wait when Gemini's per-minute limit is hit |
 | `API_URL` | `http://localhost:8000` | For scripts that call the API |
 
-The page has its own setting for the API address, in [web/config.js](web/config.js).
+The page has its own settings in [web/config.js](web/config.js): the API address, and the scene where the tour and the guide start.
+
+**Example questions** for visitors to click are in [web/hints.json](web/hints.json): `general` ones, and extra ones for each scene, which are shown first when the visitor is there. After changing them, run `uv run pytest agent/tests/test_hints.py` (it checks that none would be refused), and ask each new question once to see whether the answer is good.
 
 ## Tests and evaluation
 

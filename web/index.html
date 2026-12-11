@@ -29,6 +29,8 @@
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></g></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.8-6-6.8-11A6.8 6.8 0 0 1 12 3.2 6.8 6.8 0 0 1 18.8 10c0 5-6.8 11-6.8 11z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 17v-1.6c0-.9-.5-1.6-1.2-2.3A5.9 5.9 0 0 1 12 3.2a5.9 5.9 0 0 1 4 9.9c-.7.7-1.2 1.4-1.2 2.3V17z"/><path d="M10 20.6h4"/></g></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M4.2 11.3 19 4.6c.7-.3 1.4.4 1.1 1.1l-6.6 14.7c-.3.8-1.5.7-1.7-.1l-1.5-5.7-5.9-1.6c-.9-.2-1-1.4-.2-1.7z" fill="currentColor"/></symbol>
   </svg>
 
@@ -76,6 +78,14 @@
         <p>Ask about the temple's history, its deities and where to find them, or where to pray.</p>
         <div id="suggestions" class="suggestions" role="group" aria-label="Example questions"></div>
       </div>
+    </div>
+
+    <!-- example questions, always in reach once the welcome text is gone -->
+    <div id="hints" class="hints" role="group" aria-label="Example questions" hidden>
+      <span class="hints-label"><svg aria-hidden="true"><use href="#i-bulb"/></svg>Try asking</span>
+      <button id="hints-back" class="hints-arrow back" type="button" aria-label="Previous questions" hidden><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+      <div id="hint-row" class="hint-row"></div>
+      <button id="hints-next" class="hints-arrow next" type="button" aria-label="More questions" hidden><svg aria-hidden="true"><use href="#i-right"/></svg></button>
     </div>
 
     <form id="ask-form" class="ask">

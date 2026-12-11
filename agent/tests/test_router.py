@@ -172,3 +172,33 @@ def test_history_without_a_figure_or_place_does_not_resolve(router, previous):
 def test_context_does_not_trigger_the_claims_route(router):
     history = [Turn(question="When does Mazu's hall open?", answer="...", engine="claims")]
     assert router.decide("Who is she?", history=history).route == "cag"
+
+
+# ------------------------------------------------------------------ a scene is always selected on the page
+MAZU_ASKED = [Turn(question="Who is Mazu?", answer="...", engine="cag")]
+
+
+def test_street_view_does_not_say_who_is_meant(router):
+    """The page starts at "Outside the temple": no statue to point at there, so ask back."""
+    assert rule(router, "Who is this goddess?", scene="outside-temple") == (3, "clarify")
+
+
+@pytest.mark.parametrize("scene", ["outside-temple", "guansheng-yuelao-hall"])
+def test_she_means_whoever_was_just_asked_about(router, scene):
+    assert router.decide("Where is she?", scene=scene, history=MAZU_ASKED).link.ids == ["mazu"]
+
+
+def test_pointing_at_a_statue_means_the_scene(router):
+    """ "This god" in Yue Lao's hall isn't Mazu, even right after a question about her."""
+    d = router.decide("Who is this god?", scene="guansheng-yuelao-hall", history=MAZU_ASKED)
+    assert d.note == "resolved by scene" and "previous question" not in d.question
+
+
+def test_she_means_the_scene_if_nobody_was_named(router):
+    history = [Turn(question="When was the temple founded?", answer="...", engine="cag")]
+    assert router.decide("Who is she?", scene="tianshang-shengmu-hall-1", history=history).note == "resolved by scene"
+
+
+def test_no_location_line_that_says_nothing(router):
+    """The restroom's place is the restroom itself: "Restroom (B1) is here" helps nobody."""
+    assert "is here" not in router.ask("Where is the restroom?", scene="side-gate-1").answer

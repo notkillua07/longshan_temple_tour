@@ -1,0 +1,82 @@
+{
+  "general": [
+    "When was the temple founded?",
+    "Where is Yue Lao?",
+    "I have exams next week, where should I pray?",
+    "What are the opening hours?",
+    "How do I worship here?",
+    "What happened to the temple in World War II?",
+    "Can I burn incense here?",
+    "Who is the main deity of the temple?"
+  ],
+  "scenes": {
+    "main-gate-front-yard": [
+      "When was the copper dragon pillar made?",
+      "What is carved on the front wall?"
+    ],
+    "tiger-gate-exit": [
+      "Which gate do I leave through?"
+    ],
+    "dragon-gate-entrance": [
+      "Which gate do I enter through?"
+    ],
+    "offerings-entrance": [
+      "What can I offer to the gods?"
+    ],
+    "mid-right": [
+      "What is special about the Bell Tower?",
+      "When do they strike the bell and the drum?"
+    ],
+    "mid-central-praying-area": [
+      "Who is worshipped in the main hall?",
+      "What is special about the main hall's ceiling?"
+    ],
+    "wenchang-huatuo-hall": [
+      "Who is Huatuo?",
+      "Which deity here has a horse?",
+      "What do people pray to Wenchang Dijun for?"
+    ],
+    "tianshang-shengmu-hall-1": [
+      "Who is this goddess?",
+      "Who are Mazu's two servants?",
+      "Which goddesses here protect women in childbirth?"
+    ],
+    "tianshang-shengmu-hall-2": [
+      "Who is this goddess?",
+      "Who are Mazu's two servants?",
+      "Which goddesses here protect women in childbirth?"
+    ],
+    "tianshang-shengmu-hall-3": [
+      "Who is this goddess?",
+      "Who are Mazu's two servants?",
+      "Which goddesses here protect women in childbirth?"
+    ],
+    "guansheng-yuelao-hall": [
+      "How do I get one of Yue Lao's red threads?",
+      "Who is Guan Sheng Di Jun?",
+      "Who attends Ksitigarbha?"
+    ],
+    "left-middle-hallway": [
+      "What is in the west wing?"
+    ],
+    "mid-left": [
+      "What is special about the Drum Tower?",
+      "When do they strike the bell and the drum?"
+    ],
+    "souvenir-shop": [
+      "Which gate do I leave through?"
+    ],
+    "side-gate-1": [
+      "Where is the restroom?",
+      "How do I get one of Yue Lao's red threads?"
+    ],
+    "side-gate-2": [
+      "Where is the restroom?",
+      "How do I get one of Yue Lao's red threads?"
+    ],
+    "side-gate-3": [
+      "Where is the restroom?",
+      "How do I get one of Yue Lao's red threads?"
+    ]
+  }
+}

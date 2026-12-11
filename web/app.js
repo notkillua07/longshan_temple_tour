@@ -7,21 +7,16 @@
   const LIVETOUR_PARAMS = "ui=true&hideLTName=true&hideComment=true&panobar=false";
   const MODES = ["cag", "rag", "graphrag"];
   const HOPS_SHOWN = 4;
-  const SUGGESTIONS = [
-    "When was the temple founded?",
-    "Where is Yue Lao?",
-    "Who is this goddess?",
-    "I have exams next week, where should I pray?",
-    "What are the opening hours?",
-    "Who attends the goddess of childbirth, and who else in that hall protects women in childbirth?",
-  ];
+  const WELCOME_HINTS = 6;
+  const START_SCENE = window.TOUR_CONFIG && window.TOUR_CONFIG.startScene || "";
 
   const $ = (id) => document.getElementById(id);
   const els = {
     frame: $("tour-frame"), empty: $("tour-empty"), moving: $("tour-moving"), guide: $("guide"),
     scene: $("scene-select"), llm: $("llm-select"), compare: $("compare-toggle"),
     messages: $("messages"), form: $("ask-form"), question: $("question"), send: $("send"),
-    suggestions: $("suggestions"), welcome: $("welcome"), close: $("close-guide"),
+    suggestions: $("suggestions"), hints: $("hints"), hintRow: $("hint-row"), hintsBack: $("hints-back"), hintsNext: $("hints-next"),
+    welcome: $("welcome"), close: $("close-guide"),
     fab: $("fab"), dot: $("fab-dot"), teaser: $("teaser"), settings: $("settings"), settingsBtn: $("settings-btn"),
   };
 
@@ -32,6 +27,8 @@
   let models = { local: "", gemini: null };
   let defaultLlm = "local";
   let busy = false;
+  let hints = { general: [], scenes: {} }; // example questions (hints.json)
+  const askedQuestions = new Set();
   const sessionId = (() => {
     const key = "longshan-session";
     let id = sessionStorage.getItem(key);
@@ -45,13 +42,14 @@
   // ---------------------------------------------------------------- start-up
   async function init() {
     wireEvents();
-    renderSuggestions();
     getJSON("/labels").then((l) => { labels = l; }).catch(() => {}); // without it paths show raw ids
-    await Promise.all([loadConfig(), loadScenes()]);
+    await Promise.all([loadConfig(), loadScenes(), loadHints()]);
     const fromUrl = new URLSearchParams(location.search).get("scene");
     if (fromUrl) {
       setScene(fromUrl);
       openGuide(); // opened from an "Ask the guide" tag inside a panorama
+    } else {
+      selectScene(START_SCENE); // not in the address: reloading the page shouldn't open the guide
     }
     if (tourUrl) showInTour(els.scene.value);
     else openGuide(); // nothing to look at yet, so start with the guide
@@ -136,6 +134,7 @@
       scenes = [];
       addError(`Could not load the scene list from ${API}/scenes.`);
     }
+    if (scenes.length) els.scene.replaceChildren(); // the visitor is always somewhere: no "(choose a scene)"
     for (const s of scenes) {
       const opt = document.createElement("option");
       opt.value = s.id;
@@ -144,11 +143,18 @@
     }
   }
 
+  const knownScene = (id) => scenes.some((s) => s.id === id);
+
+  function selectScene(id) {
+    if (!knownScene(id)) id = knownScene(START_SCENE) ? START_SCENE : "";
+    if (id) els.scene.value = id; // otherwise the menu keeps its first entry
+    renderHints();
+  }
+
   function setScene(id) {
-    const known = scenes.some((s) => s.id === id);
-    els.scene.value = known ? id : "";
+    selectScene(id);
     const url = new URL(location.href);
-    if (known) url.searchParams.set("scene", id); else url.searchParams.delete("scene");
+    if (knownScene(id)) url.searchParams.set("scene", id); else url.searchParams.delete("scene");
     history.replaceState(null, "", url);
   }
 
@@ -181,6 +187,10 @@
     els.close.addEventListener("click", closeGuide);
     $("teaser-open").addEventListener("click", () => openGuide(true));
     $("teaser-close").addEventListener("click", () => { els.teaser.hidden = true; });
+    els.hintsBack.addEventListener("click", () => scrollHints(-1));
+    els.hintsNext.addEventListener("click", () => scrollHints(1));
+    els.hintRow.addEventListener("scroll", updateHintArrows, { passive: true });
+    new ResizeObserver(updateHintArrows).observe(els.hintRow);
     els.settingsBtn.addEventListener("click", () => {
       els.settings.hidden = !els.settings.hidden;
       els.settingsBtn.setAttribute("aria-expanded", String(!els.settings.hidden));
@@ -214,14 +224,45 @@
     els.fab.setAttribute("aria-label", open ? "Close the AI guide" : "Open the AI guide");
   }
 
-  function renderSuggestions() {
-    for (const q of SUGGESTIONS) {
-      const b = document.createElement("button");
+  // ---------------------------------------------------------------- example questions
+  async function loadHints() {
+    try {
+      hints = await (await fetch("hints.json")).json();
+    } catch { /* the guide works without them */ }
+  }
+
+  // Questions about the place the visitor is at come first, the ones already asked come last.
+  function currentHints() {
+    const all = [...new Set([...(hints.scenes[els.scene.value] || []), ...hints.general])];
+    return [...all.filter((q) => !askedQuestions.has(q)), ...all.filter((q) => askedQuestions.has(q))];
+  }
+
+  // Shown as a list in the welcome text, and from the first question on as a row above the input.
+  function renderHints() {
+    const button = (q) => {
+      const b = el("button", "", q);
       b.type = "button";
-      b.textContent = q;
+      b.disabled = busy;
       b.addEventListener("click", () => ask(q));
-      els.suggestions.append(b);
-    }
+      return b;
+    };
+    const questions = currentHints();
+    els.suggestions.replaceChildren(...questions.slice(0, WELCOME_HINTS).map(button));
+    els.hintRow.replaceChildren(...questions.map(button));
+    els.hintRow.scrollLeft = 0;
+    els.hints.hidden = !els.welcome.hidden || !questions.length;
+    updateHintArrows();
+  }
+
+  function scrollHints(direction) {
+    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    els.hintRow.scrollBy({ left: direction * els.hintRow.clientWidth * .75, behavior: smooth ? "smooth" : "auto" });
+  }
+
+  function updateHintArrows() {
+    const { scrollLeft, clientWidth, scrollWidth } = els.hintRow;
+    els.hintsBack.hidden = scrollLeft < 4;
+    els.hintsNext.hidden = scrollLeft + clientWidth > scrollWidth - 4;
   }
 
   // ---------------------------------------------------------------- asking
@@ -229,6 +270,7 @@
     if (busy) return;
     els.question.value = "";
     els.welcome.hidden = true;
+    askedQuestions.add(question);
     const asked = addUser(question);
     const scene = els.scene.value || null;
     const llm = els.llm.value || null;
@@ -322,7 +364,7 @@
   function setBusy(on) {
     busy = on;
     els.send.disabled = on;
-    for (const b of els.suggestions.children) b.disabled = on;
+    renderHints();
   }
 
   // ---------------------------------------------------------------- rendering

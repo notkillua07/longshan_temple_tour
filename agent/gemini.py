@@ -28,6 +28,9 @@ MAX_OUTPUT_TOKENS = 2048  # includes the model's thinking tokens, so leave room
 CACHE_TTL = "3600s"
 
 
+BUSY_DELAYS = (1, 3, 6)  # seconds before trying again when Google's servers are overloaded (503)
+
+
 class GeminiLLM:
     """Same `chat(messages)` interface as agent.llm.LLM, backed by the Gemini API."""
 
@@ -76,8 +79,10 @@ class GeminiLLM:
         return _answer_text(resp)
 
     def _generate(self, contents, config):
-        """Call the API; on a rate limit (429) wait and retry while the wait fits in `max_wait`."""
+        """Call the API; on a rate limit (429) wait and retry while the wait fits in `max_wait`.
+        Short "high demand" errors (503) are always tried again a few times."""
         waited = self.last_wait = 0.0
+        busy_delays = list(BUSY_DELAYS)
         while True:
             try:
                 return self.client.models.generate_content(model=self.model_name, contents=contents, config=config)
@@ -89,6 +94,15 @@ class GeminiLLM:
                         f"Gemini's daily free quota for {self.model_name} is used up (free tier: about 20 requests a day "
                         f"per model).{when} Use the local model, another Gemini model (GEMINI_MODEL), or a key with billing."
                     ) from exc
+                if "503" in str(exc) and "UNAVAILABLE" in str(exc):
+                    if not busy_delays:
+                        raise EngineUnavailable(f"Gemini ({self.model_name}) is very busy right now. Please ask again in a minute.") from exc
+                    delay = busy_delays.pop(0)
+                    log.info("Gemini is overloaded; trying again in %d s", delay)
+                    time.sleep(delay)
+                    waited += delay
+                    self.last_wait = waited
+                    continue
                 delay = _retry_delay(exc)
                 if delay is not None and waited + delay <= self.max_wait:
                     log.info("Gemini rate limit; retrying in %.0f s", delay)

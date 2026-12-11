@@ -1,6 +1,6 @@
 # Demo script (3 minutes)
 
-One person talks, one person clicks. Type or paste the questions exactly as written; they were all tested.
+One person talks, one person clicks. Type or paste the questions exactly as written; they were all tested. The first four are also in the guide's example questions, so you can click them (use the small arrow to see more).
 
 ## Before you start
 
@@ -35,6 +35,6 @@ One person talks, one person clicks. Type or paste the questions exactly as writ
 ## If someone asks
 
 - **"Can you show the cache?"** Stop the API and close the browser (the local model needs the memory), then run `uv run python -m agent.cli --mode cag "When was the temple founded?" "When was the temple founded?"`. Point out the 9,110 tokens of knowledge, the cache loaded from disk in under a second, and the cache length that is back to 9,110 after each answer.
-- **"What if I ask something unclear?"** On a freshly loaded page with **(choose a scene)** selected, ask **What about the other one?** The guide asks back. Answer **The other servant of Mazu, not Qianliyan**, and it finishes the question: Shunfenger.
+- **"What if I ask something unclear?"** On a freshly loaded http://localhost:5500 (it starts at **Outside the temple**), ask **What about the other one?** The guide asks back. Answer **The other servant of Mazu, not Qianliyan**, and it finishes the question: Shunfenger.
 - **"Does it make things up?"** It is told to answer only from the knowledge, and the strong model said "I don't know" when a fact was missing. The small Qwen model did invent names in our test, which is why we read every answer instead of trusting a score.
 - **"Why not only Gemini?"** The cache in the paper has to be on our own machine to build, measure and reset it. Gemini is an optional extra for better wording.

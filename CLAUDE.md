@@ -158,6 +158,13 @@ Next stages after 4.4: 4.5 evaluation + graph ML (pace Gemini calls: 5/min), 4.6
 - `docs/report/README.md`: figures and text for the report. Neo4j data model and full graph (`scripts/neo4j_figures.py`, drawn from the live database with Graphviz), two Neo4j Browser screenshots. `docs/neo4j/`: `load.cypher` (5.26+, dynamic labels) and instructions; 140 nodes / 354 relationships verified. Claims and fact-to-source links are not in the CSV export, so not in Neo4j.
 - **The brochure was not OCRed as far as this project shows.** The original extraction happened in the user's claude.ai chat, which is not available here; never report numbers for it. The PDF (`Downloads/4DB0DA...英文.pdf`, the temple's, not committed) is born-digital with a text layer (2,772 words), so "OCR accuracy" doesn't apply. Five hall names and the deity-to-hall assignment exist only in the map picture. Checked: 16/16 numbers, 27/27 hall assignments; cross-check OCR (`scripts/brochure_ocr.py`, RapidOCR) CER 0.45% at 150 dpi.
 
+### Hints, default scene, button fix (2026-12-12, awaiting user verification)
+- The professor asked for **example questions that are always there to click**. `web/hints.json` (team-editable: `general` + per scene). The welcome text lists six; from the first question on, a "Try asking" row sits above the input (desktop and phone). Order: hints of the current scene, general ones, already asked ones last. `agent/tests/test_hints.py`: every hint in every scene is never refused or answered with a question. All were also asked to Gemini flash-lite and read; weak ones were replaced (dragon pillars: the answer mixed the bronze pair with the copper pillar; "five Wenchang": the brochure names only four "and others").
+- **Default scene** `outside-temple` (`startScene` in `web/config.js`), because the tour starts there; "(choose a scene)" is gone. Consequence: a scene is now always selected, so the router had to change: the street view doesn't resolve "this goddess", and "she / the other one" goes to the conversation first, "this/these" to the scene first.
+- **Button bug (reported by the user):** text of the "Go to: ..." buttons touched the edge when it wrapped, because `border-radius: 999px` grows with the height. Fixed radius 18px. Use a fixed radius on every button whose text can wrap.
+- Gemini 503 "high demand" is retried after 1, 3 and 6 s (`BUSY_DELAYS`), then a readable message; two hints had failed that way.
+- "Where is X?" no longer adds "X is here" when X is itself a place.
+
 ## User decisions (2026-12-09)
 
 1. **Model:** use `Qwen/Qwen2.5-1.5B-Instruct` on this laptop (set in local `.env` as `AGENT_MODEL`; the code default stays the brief's `Qwen/Qwen2.5-3B-Instruct`). In fp16 it needs ~3.1 GB, which fits the 6 GB GPU without 4-bit.

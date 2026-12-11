@@ -32,7 +32,7 @@ How the agent picks an answer, and how to extend it. To install and run it, see 
 Two additions are built in code so that they don't depend on the model:
 
 - "Where is ...?" answers get a line with the hall, the side of the temple and the tour scene to open.
-- "This goddess" in a scene is completed with the hall's namesake before the question reaches the engine.
+- "This goddess" in a scene is completed with the hall's namesake before the question reaches the engine. "She" or "the other one" means whoever the previous question named, and only otherwise the scene. "Outside the temple", where the page starts, never decides who is meant.
 
 To see why a question went where it did:
 
