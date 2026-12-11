@@ -7,7 +7,6 @@
   const LIVETOUR_PARAMS = "ui=true&hideLTName=true&hideComment=true&panobar=false";
   const MODES = ["cag", "rag", "graphrag"];
   const HOPS_SHOWN = 4;
-  const WELCOME_HINTS = 6;
   const START_SCENE = window.TOUR_CONFIG && window.TOUR_CONFIG.startScene || "";
 
   const $ = (id) => document.getElementById(id);
@@ -190,6 +189,7 @@
     els.hintsBack.addEventListener("click", () => scrollHints(-1));
     els.hintsNext.addEventListener("click", () => scrollHints(1));
     els.hintRow.addEventListener("scroll", updateHintArrows, { passive: true });
+    scrollWithMouse(els.hintRow);
     new ResizeObserver(updateHintArrows).observe(els.hintRow);
     els.settingsBtn.addEventListener("click", () => {
       els.settings.hidden = !els.settings.hidden;
@@ -247,7 +247,7 @@
       return b;
     };
     const questions = currentHints();
-    els.suggestions.replaceChildren(...questions.slice(0, WELCOME_HINTS).map(button));
+    els.suggestions.replaceChildren(...questions.map(button));
     els.hintRow.replaceChildren(...questions.map(button));
     els.hintRow.scrollLeft = 0;
     els.hints.hidden = !els.welcome.hidden || !questions.length;
@@ -257,6 +257,40 @@
   function scrollHints(direction) {
     const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     els.hintRow.scrollBy({ left: direction * els.hintRow.clientWidth * .75, behavior: smooth ? "smooth" : "auto" });
+  }
+
+  // Touch screens scroll a row by themselves; with a mouse, let the wheel and dragging do it.
+  function scrollWithMouse(row) {
+    row.addEventListener("wheel", (e) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // zooming, or already sideways
+      row.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 30 : 1); // Firefox may count in lines
+      e.preventDefault();
+    }, { passive: false });
+
+    let from = null; // where the drag began
+    let dragged = false;
+    row.addEventListener("pointerdown", (e) => {
+      dragged = false;
+      const onScrollbar = e.offsetY > row.clientHeight && e.target === row;
+      if (e.pointerType === "mouse" && e.button === 0 && !onScrollbar) from = { x: e.clientX, left: row.scrollLeft };
+    });
+    addEventListener("pointermove", (e) => {
+      if (!from) return;
+      if (!dragged && Math.abs(e.clientX - from.x) < 6) return; // a click with a slightly moving hand
+      dragged = true;
+      row.classList.add("dragging");
+      row.scrollLeft = from.left - (e.clientX - from.x);
+    });
+    for (const end of ["pointerup", "pointercancel"]) {
+      addEventListener(end, () => {
+        from = null;
+        row.classList.remove("dragging");
+        setTimeout(() => { dragged = false; }); // after the click that follows
+      });
+    }
+    row.addEventListener("click", (e) => { // letting go after a drag must not ask the question
+      if (dragged) e.stopPropagation();
+    }, { capture: true });
   }
 
   function updateHintArrows() {
